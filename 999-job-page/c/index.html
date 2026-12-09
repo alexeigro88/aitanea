@@ -289,7 +289,8 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .facts dt{font-size:13px;line-height:18px;color:var(--meta)}
 .facts dd{margin:0;font-size:14px;line-height:20px;font-weight:500}
 .foot{font-size:12px;color:var(--hint);margin:0 4px}
-.help{display:none}
+.hbar{display:none}
+.subacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 /* один экран: телефон и панель масштабируются под высоту окна */
 @media (min-width:901px){
   html,body{overflow:hidden}
@@ -307,7 +308,10 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
   .phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}
   .panel{position:fixed;inset:auto 12px 12px 12px;width:auto;z-index:50;max-height:80dvh;overflow-y:auto;display:none}
   .panel.open{display:grid}
-  .help{display:grid;place-items:center;position:fixed;right:14px;bottom:76px;width:44px;height:44px;border-radius:50%;background:#1c1f26;color:#fff;z-index:51;font-weight:700}
+  /* «?» — в своей полосе над экраном: не перекрывает кнопки, тосты и шторки */
+  .hbar{display:flex;align-items:center;gap:8px;height:36px;flex:none;padding:0 10px 0 17px;background:#1c1f26;color:#c9ccd4;font-size:13px;line-height:16px}
+  .hbar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .help{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:14px;line-height:1;flex:none}
 }
 
 /* ---------- C: новое с прошлого визита и подписка ---------- */
@@ -358,6 +362,7 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 
 <div class="stage">
   <div class="phone" id="phone">
+    <div class="hbar"><span>Прототип · C · Новое с прошлого визита</span><button class="help" id="help" aria-label="Гипотеза и сценарии">?</button></div>
     <div class="screen" id="screen"></div>
     <nav class="mnav" aria-label="Навигация приложения">
       <button class="on" data-nav="home" aria-label="Главная"><svg><use href="#i-home"/></svg></button>
@@ -387,7 +392,6 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
       <div class="log" id="log"><div><span>Пока пусто</span></div></div>
     </div>
   </aside>
-  <button class="help" id="help" aria-label="Сценарии">?</button>
 </div>
 
 <script>
@@ -469,15 +473,15 @@ function card(v){
     '<div class="line">Кишинёв'+(v.d!=='Кишинёв'?', '+esc(v.d):'')+' · '+esc(v.fresh)+'</div>'+pay+
     '<div class="tags">'+TAGX(v)+v.tags.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>'+
     (v.cm?'<a class="more" data-co="'+esc(v.co)+'">'+esc(v.cm)+'</a>':'')+
-    '<div class="act"><button class="btn pri grow" data-call="'+v.id+'">Позвонить</button>'+(isApplied(v.id)?'<button class="btn sec fix89 sent" data-apply="'+v.id+'" aria-label="Отклик отправлен">'+ico('check')+'Отклик</button>':'<button class="btn sec fix89" data-apply="'+v.id+'">Отклик</button>')+'</div></article>';
+    '<div class="act"><button class="btn pri grow" data-call="'+v.id+'">Позвонить</button>'+(isApplied(v.id)?'<button class="btn sec fix89 sent" data-apply="'+v.id+'" aria-label="Отклик отправлен">Отклик</button>':'<button class="btn sec fix89" data-apply="'+v.id+'">Отклик</button>')+'</div></article>';
 }
 function chipsRow(){
   var c=S.chips,f=S.rubric?1:0;
   var nf=activeFilters();
-  return '<div class="chips">'+(nf?'<button class="chip clr" data-fclear aria-label="Сбросить фильтры">'+ico('x')+'Сбросить · '+nf+'</button>':'')+
-   '<button class="chip'+(c.zp?' on':'')+'" data-chip="zp">'+(c.zp?ico('check'):'')+'Зарплата указана</button>'+
-   '<button class="chip'+(c.ne?' on':'')+'" data-chip="ne">'+(c.ne?ico('check'):'')+'Без опыта</button>'+
-   '<button class="chip'+(c.rm?' on':'')+'" data-chip="rm">'+(c.rm?ico('check'):'')+'Удалённо</button></div>';
+  return '<div class="chips">'+(nf?'<button class="chip clr" data-fclear aria-label="Сбросить фильтры">Сбросить ('+nf+')</button>':'')+
+   '<button class="chip'+(c.zp?' on':'')+'" data-chip="zp">'+'Зарплата указана</button>'+
+   '<button class="chip'+(c.ne?' on':'')+'" data-chip="ne">'+'Без опыта</button>'+
+   '<button class="chip'+(c.rm?' on':'')+'" data-chip="rm">'+'Удалённо</button></div>';
 }
 function filterV(list){var c=S.chips;return list.filter(function(v){return (!c.zp||v.zp)&&(!c.ne||v.ne)&&(!c.rm||v.rm);});}
 function fsel(list,obj,rmOn){return list.filter(function(x){return x[0]==='rm'?rmOn:obj[x[0]];});}
@@ -505,7 +509,7 @@ function home(){
 function homeNow(){
   var h='<div class="bar"><span class="logo"><span class="dots"><i></i><i></i><i></i></span>Работа</span><span class="sp"></span><span class="avatar">АГ</span></div>';
   h+='<div class="tabs"><span class="on">Вакансии<small>4 896</small></span><span data-resume style="cursor:pointer">Резюме<small>527</small></span></div>';
-  h+='<div class="srow"><button class="field" data-go="search">'+ico('search')+'Поиск по объявлениям</button></div>';
+  h+='<div class="srow"><button class="field" data-go="search">Поиск по объявлениям</button></div>';
   h+='<div class="now">'+ico('warn')+'<span>Так сейчас: рубрика «Транспорт, автобизнес» выбрана по умолчанию, лента — ниже сетки рубрик, первая вакансия через ~1,4 экрана.</span></div>';
   h+='<div class="sec"><h4>Рубрики</h4></div><div class="catgrid">'+RUBRICS.slice(1).map(function(r,i){return '<button class="cat'+(i==0?' sel':'')+'" data-nowcat="1"><b>'+r[0]+'</b><span>'+fmt(r[1])+'</span></button>';}).join('')+'</div>';
   h+='<div class="pad" style="padding-top:12px"><button class="btn pri big" style="width:100%" data-nowcat="1">Показать 1 281 объявление</button></div>';
@@ -557,9 +561,9 @@ function results(){
   return h;
 }
 function nowCat(){
-  var h='<div class="srow" style="padding-top:8px"><button class="sq" data-go="home" aria-label="Назад" style="background:none;width:32px">'+ico('back')+'</button><button class="field" data-go="search">'+ico('search')+'Поиск по объявлениям</button></div>';
+  var h='<div class="srow" style="padding-top:8px"><button class="sq" data-go="home" aria-label="Назад" style="background:none;width:32px">'+ico('back')+'</button><button class="field" data-go="search">Поиск по объявлениям</button></div>';
   h+='<div class="now">'+ico('warn')+'<span>Так сейчас: запрос потерян. Открыта вся рубрика «Транспорт, автобизнес» — вакансии водителей вперемешку с автосервисом и продажей авто.</span></div>';
-  h+='<div class="count"><b>Транспорт, автобизнес · 1 281</b></div>';
+  h+='<div class="count"><b>Транспорт, автобизнес</b><span>1 281 объявление</span></div>';
   h+='<div class="catgrid">'+[['Водители',412],['Автосервис',236],['Продажа авто',198],['Логистика',171],['Шиномонтаж',64],['Мойка',58]].map(function(r){return '<div class="cat"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join('')+'</div>';
   h+='<div class="sec"><h4>Объявления</h4></div><div class="list">'+[V[3],V[8]].map(card).join('')+'</div><div style="height:24px"></div>';
   return h;
@@ -567,7 +571,7 @@ function nowCat(){
 function nowGlobal(){
   var h='<div class="srow" style="padding-top:8px"><button class="sq" data-go="home" aria-label="Назад" style="background:none;width:32px">'+ico('back')+'</button><button class="field" data-go="search">'+ico('search')+'<span style="color:var(--text)">'+esc(S.q)+'</span></button></div>';
   h+='<div class="now">'+ico('warn')+'<span>Так сейчас: опечатка уводит из «Работы» в общий поиск 999. Вакансий в выдаче нет.</span></div>';
-  h+='<div class="count"><b>Поиск по всему 999 · 3 объявления</b></div><div class="list mixed">'+
+  h+='<div class="count"><b>Поиск по всему 999</b><span>3 объявления</span></div><div class="list mixed">'+
    [['Видеорегистратор для водителя','Электроника','650 MDL'],['Чехлы на сиденья «Водитель»','Автотовары','420 MDL'],['Книга «Вадитель» (редкое издание)','Книги','90 MDL']].map(function(x){return '<div class="vm"><div class="vm-top"><h3>'+x[0]+'</h3></div><div class="co">'+x[1]+'</div><div class="pay">'+x[2]+'</div></div>';}).join('')+'</div>';
   ev('ноль результатов в «Работе»',S.q,true);
   return h;
@@ -587,20 +591,20 @@ function vacancy(){
   h+='<div class="vsec"><h4>Знание языков</h4><ul><li>Румынский</li><li>Русский</li></ul></div>';
   h+='<div class="vsec"><h4>Дополнительно</h4><ul><li>Вакансия напрямую от работодателя</li></ul></div>';
   h+='<div class="vsec"><h4>Адрес</h4><p class="line" style="color:var(--text)">Кишинёв мун., Кишинёв, '+esc(v.d)+'</p><button class="vmap" data-map="vac">'+ico('pin')+'</button><a class="link" data-map="vac">Показать на карте</a></div>';
-  h+='<div class="vsec"><div class="author"><span class="ava">'+esc(v.co.charAt(0))+'</span><div><b>'+esc(v.co)+'</b>'+(v.v?'<span class="ver">'+ico('verified')+'Проверено</span>':'')+'<small>На сайте '+(3+v.id%7)+' '+plural(3+v.id%7,'год','года','лет')+'</small></div></div>'+(v.cm?'<a class="link" data-co="'+esc(v.co)+'">'+esc(v.cm)+'</a>':'')+'</div>';
+  h+='<div class="vsec"><div class="author"><span class="ava">'+esc(v.co.charAt(0))+'</span><div><b>'+esc(v.co)+'</b>'+(v.v?'<span class="ver">'+ico('verified')+'Проверено</span>':'')+'</div></div>'+(v.cm?'<a class="link" data-co="'+esc(v.co)+'">'+esc(v.cm)+'</a>':'')+'</div>';
   h+='<div class="vsec"><h4>Спросить работодателя</h4><div class="asks">'+['Какой график работы?','Какая зарплата?','Можно без опыта?','Где находится место работы?'].map(function(q){return '<button class="chip" data-ask="'+q+'">'+q+'</button>';}).join('')+'</div></div>';
-  h+='<div class="vsec"><dl class="vdl meta"><dt>Обновлено</dt><dd>'+(v.f?'Сегодня, 15:10':'7 дек. 2026, 11:40')+'</dd><dt>Тип предложения</dt><dd>Вакансия</dd><dt>Отклики</dt><dd>'+(v.id%5+1)+'</dd><dt>Просмотры</dt><dd>'+fmt(900+v.id*731)+' (сегодня '+(12+v.id*3)+')</dd></dl><a class="link" style="color:var(--red)" data-report>Пожаловаться</a></div>';
+  h+='<div class="vsec"><dl class="vdl meta"><dt>Тип предложения</dt><dd>Вакансия</dd></dl><a class="link" style="color:var(--red)" data-report>Пожаловаться</a></div>';
   h+='<div class="vsec"><div class="adnative"><b>Здесь может быть ваша реклама</b><button class="btn pri" data-buyad>Купить рекламу</button></div></div>';
   var key=(S.back==='results'&&S.p)?S.p:v.p,REL={'водитель':['курьер'],'курьер':['водитель'],'кладовщик':['водитель'],'продавец':['оператор'],'оператор':['продавец'],'бухгалтер':['оператор'],'охранник':['кладовщик'],'повар':['продавец']};
   var same=V.filter(function(x){return x.id!==v.id&&x.p===key;}),rel=V.filter(function(x){return x.id!==v.id&&x.p!==key&&(REL[key]||[]).indexOf(x.p)>=0;});
   var sim=same.concat(rel).slice(0,4),pk=PROFS.filter(function(x){return x.k===key;})[0];
   var mini=function(x){return '<button data-vac="'+x.id+'"><b>'+esc(x.t)+'</b><span class="pp">'+(x.pay?esc(x.pay):'Зарплата не указана')+'</span><span>'+esc(x.co)+' · '+esc(x.d)+' · '+esc(x.fresh)+'</span></button>';};
   if(sim.length){
-    h+='<div class="vsec"><h4>Похожие вакансии</h4><p class="note" style="margin:-4px 0 0">'+(S.back==='results'&&S.p?'По вашему поиску «'+esc(key)+'»':'Та же профессия и рядом по смыслу')+'</p><div class="pop">'+sim.map(mini).join('')+'</div>'+(pk?'<button class="btn sec big" style="width:100%" data-crumb="'+key+'">Все вакансии «'+esc(pk.n)+'» · '+fmt(pk.c)+'</button>':'')+'</div>';
+    h+='<div class="vsec"><h4>Похожие вакансии</h4><p class="note" style="margin:-4px 0 0">'+(S.back==='results'&&S.p?'По вашему поиску «'+esc(key)+'»':'Та же профессия и рядом по смыслу')+'</p><div class="pop">'+sim.map(mini).join('')+'</div>'+(pk?'<button class="btn sec big" style="width:100%" data-crumb="'+key+'">Все вакансии «'+esc(pk.n)+'» '+fmt(pk.c)+'</button>':'')+'</div>';
   } else {
     h+='<div class="vsec"><h4>Популярные вакансии</h4><div class="pop">'+V.filter(function(x){return x.id!==v.id;}).slice(0,4).map(mini).join('')+'</div></div>';
   }
-  h+='<div class="sticky"><button class="btn pri big grow" data-call="'+v.id+'">Позвонить</button>'+(isApplied(v.id)?'<button class="btn sec big grow sent" data-apply="'+v.id+'">'+ico('check')+'Отклик отправлен</button>':'<button class="btn sec big grow" data-apply="'+v.id+'">Откликнуться</button>')+'</div></div>';
+  h+='<div class="sticky"><button class="btn pri big grow" data-call="'+v.id+'">Позвонить</button>'+(isApplied(v.id)?'<button class="btn sec big grow sent" data-apply="'+v.id+'">Отклик отправлен</button>':'<button class="btn sec big grow" data-apply="'+v.id+'">Откликнуться</button>')+'</div></div>';
   return h;
 }
 
@@ -646,7 +650,7 @@ function closeSheet(){sheet.classList.remove('on');dim.classList.remove('on');}
 function filtersSheet(){
   var n=rcount(),c=S.chips,f=S.f;
   function one(k,list,cur){return '<div class="fchips">'+list.map(function(x,i){return '<button class="chip'+(cur===i?' on':'')+'" data-fk="'+k+'" data-fv="'+i+'">'+x[0]+(x.small?'':'')+'</button>';}).join('')+'</div>';}
-  function many(k,list,obj){return '<div class="fchips">'+list.map(function(x){var on=x[0]==='rm'?c.rm:obj[x[0]];return '<button class="chip'+(on?' on':'')+'" data-fm="'+k+'" data-fv="'+x[0]+'">'+(on?ico('check'):'')+x[1]+'</button>';}).join('')+'</div>';}
+  function many(k,list,obj){return '<div class="fchips">'+list.map(function(x){var on=x[0]==='rm'?c.rm:obj[x[0]];return '<button class="chip'+(on?' on':'')+'" data-fm="'+k+'" data-fv="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';}
   var rub='<div class="fchips">'+RUBRICS.map(function(r,i){return '<button class="chip'+(S.rubric===i?' on':'')+'" data-fk="rub" data-fv="'+i+'">'+r[0]+' <small>'+fmt(r[1])+'</small></button>';}).join('')+'</div>';
   openSheet('<div class="row"><h3>Фильтры</h3><button data-close aria-label="Закрыть">'+ico('x')+'</button></div>'+
    '<div class="fsec"><span class="note">Город</span>'+one('city',FCITY,f.city)+'</div>'+
@@ -703,15 +707,15 @@ V.push(
   {id:21,p:'водитель',t:'Водитель кат. C на эвакуатор',co:'Авто Помощь',v:1,pay:'18 000 – 23 000 MDL',per:'в месяц',tags:['Сменный график','Опыт от 2 лет'],d:'Ботаника',fresh:'Вчера',zp:1,ne:0,rm:0,q:['водитель категории c']}
 );
 var NEWIDS=[1,15,16,17,14,4,18,19,7,20,9,21],SEEN=0,SUB=null,TMP=null;
-var SAVED={since:'5 декабря',q:'Водитель кат. C',city:'Кишинёв',pay:'от 15 000 MDL',last:'вчера, 18:40'};
-var FREQ=['Сразу, как появятся','Раз в день, 9:00','Раз в неделю, пн 9:00'];
+var SAVED={since:'5 декабря',q:'Водитель кат. C',city:'Кишинёв',pay:'от 15 000 MDL'};
+var FREQ=['Сразу, как появятся','Раз в день'];
 function isNew(id){return NEWIDS.indexOf(id)>=0;}
 function NEWV(){return NEWIDS.map(function(id){return V.filter(function(x){return x.id===id;})[0];});}
 function qText(){return SAVED.q+' · '+SAVED.city+' · '+SAVED.pay;}
 function HOMEX(){
   var n=SEEN?0:NEWIDS.length,h='<div class="sec" style="padding-top:24px"><h4>С прошлого визита</h4></div><div class="since">';
   h+='<span class="since-l">'+(n?'Новое по вашему поиску с '+SAVED.since:'Новых пока нет — вы всё посмотрели')+'</span><b class="since-t">'+esc(SAVED.q)+'</b><span class="since-p">'+esc(SAVED.city+', '+SAVED.pay)+'</span>';
-  h+='<div class="since-a"><button class="btn pri big grow" data-shownew>'+(n?'Показать '+n+' новых':'Открыть поиск')+'</button><button class="btn sec big grow" data-subsheet>'+(SUB?ico('check')+'Подписка':'Подписаться')+'</button></div></div>';
+  h+='<div class="since-a"><button class="btn pri big grow" data-shownew>'+(n?'Показать '+n+' новых':'Открыть поиск')+'</button><button class="btn sec big grow" data-subsheet>'+(SUB?'Подписка':'Подписаться')+'</button></div></div>';
   h+='<div class="was"><span>Вы искали:</span>'+['Кассир','Курьер'].map(function(x){return '<a data-sq="'+x.toLowerCase()+'">'+x+'</a>';}).join('')+'</div>';
   if(n)h+='<div class="sec" style="padding-top:20px"><h4>Новые для вас</h4></div><div class="list">'+NEWV().slice(0,3).map(card).join('')+'</div><div class="pad" style="padding-top:12px"><button class="btn sec big" style="width:100%" data-shownew>Показать все '+n+' новых</button></div>';
   return h;
@@ -725,29 +729,27 @@ function news(){done('shownew');SEEN=1;var l=NEWV(),h=pageHead('Новое с п
   h+='<div class="qline">'+ico('search')+'<span>'+esc(qText())+'</span></div>';
   h+='<div class="count"><b>'+l.length+' новых</b><span>с '+SAVED.since+'</span></div>';
   if(!SUB)h+='<div class="subcta"><span>Не пропускайте новые — пришлём, как появятся</span><button class="btn sec" data-subsheet>Подписаться на поиск</button></div>';
-  h+='<div class="list">'+l.map(card).join('')+'</div><p class="note" style="text-align:center;padding:14px 24px 24px">Это все новые. Остальные 386 по поиску — <a class="link" data-oldall>в общей выдаче</a></p>';
+  h+='<div class="list">'+l.map(card).join('')+'</div><p class="note" style="text-align:center;padding:14px 24px 24px">Это все новые. Остальные 400 по поиску — <a class="link" data-oldall>в общей выдаче</a></p>';
   return h;}
 function mysearch(){done('mysearch');var h=pageHead('Мои поиски');
   h+='<div class="cts" style="padding:8px 17px"><div class="ms"><b>'+esc(SAVED.q)+'</b><span>'+esc(SAVED.city+' · '+SAVED.pay)+'</span><span class="'+(SUB?'on':'')+'">'+(SUB?'Подписка: '+SUB.freq.charAt(0).toLowerCase()+SUB.freq.slice(1):'Без подписки')+'</span><div class="ms-a"><button class="btn sec" data-shownew>Открыть</button>'+(SUB?'<button class="btn sec" data-subsheet>Изменить</button><button class="btn sec" data-unsub style="color:var(--red)">Отписаться</button>':'<button class="btn pri" data-subsheet>Подписаться</button>')+'</div></div></div>';
   return h+'<p class="note pad" style="padding:8px 17px">Поиски сохраняются сами, когда вы ищете из аккаунта. Здесь — подписки и отписка.</p>';}
 var VIEWSX={news:news,mysearch:mysearch};
-function subSheet(){TMP=JSON.parse(JSON.stringify(SUB||{freq:FREQ[1],push:1,mail:0}));renderSub();ev('окно подписки открыто');}
-function renderSub(){openSheet('<div class="row"><h3>'+(SUB?'Подписка на поиск':'Подписаться на поиск')+'</h3><button data-close aria-label="Закрыть">'+ico('x')+'</button></div>'+
+function subSheet(){TMP=JSON.parse(JSON.stringify(SUB||{freq:FREQ[1]}));renderSub();ev('окно подписки открыто');}
+function renderSub(){openSheet('<div class="row"><h3>'+(SUB?'Подписка на поиск':'Присылать новые?')+'</h3><button data-close aria-label="Закрыть">'+ico('x')+'</button></div>'+
   '<div class="since-q" style="margin:0">'+ico('search')+'<span>'+esc(qText())+'</span></div>'+
-  '<div class="fsec"><span class="note">Как часто</span><div>'+FREQ.map(function(f){return '<button class="opt'+(TMP.freq===f?' on':'')+'" data-freq="'+f+'"><span>'+f+'</span><span class="radio"></span></button>';}).join('')+'</div></div>'+
-  '<div class="fsec"><span class="note">Куда</span><button class="fswitch'+(TMP.push?' on':'')+'" data-ch="push"><span>Push в приложении</span><i></i></button><button class="fswitch'+(TMP.mail?' on':'')+'" data-ch="mail"><span>Письмо на почту</span><i></i></button></div>'+
-  '<button class="btn pri big" data-subsave>'+(SUB?'Сохранить':'Подписаться')+'</button>'+
-  '<span class="note">Отписаться можно в любой момент в «Мои поиски»</span>');}
+  '<div class="fsec"><span class="note">Как часто</span><div>'+FREQ.map(function(f){return '<button class="opt'+(TMP.freq===f?' on':'')+'" data-freq="'+f+'" aria-pressed="'+(TMP.freq===f)+'"><span>'+f+'</span><span class="radio"></span></button>';}).join('')+'</div></div>'+
+  '<div class="subacts">'+(SUB?'<button class="btn pri big" data-subsave>Сохранить</button><button class="btn sec big" data-unsub>Отписаться</button>':'<button class="btn pri big" data-subsave>Подписаться</button><button class="btn sec big" data-close>Не сейчас</button>')+'</div>'+
+  '<span class="note">Уведомления придут в приложении. Отписаться можно в любой момент в «Мои поиски».</span>');}
 function HYP(t,d,e){
   if(d.nav==='profile'){closeSheet();go('mysearch');return true;}
   if(d.shownew!==undefined){ev('клик «Показать новые»',SEEN?'повторно':NEWIDS.length+' новых');go('news');return true;}
   if(d.subsheet!==undefined){subSheet();return true;}
   if(d.freq){TMP.freq=d.freq;var st=sheet.scrollTop;renderSub();sheet.scrollTop=st;return true;}
-  if(d.ch){TMP[d.ch]=TMP[d.ch]?0:1;var st2=sheet.scrollTop;renderSub();sheet.scrollTop=st2;return true;}
-  if(d.subsave!==undefined){var first=!SUB;SUB=TMP;closeSheet();done('sub');if(SUB.freq!==FREQ[1])done('freq');ev(first?'подписка оформлена':'подписка изменена',SUB.freq+(SUB.push?' · push':'')+(SUB.mail?' · почта':''));
+  if(d.subsave!==undefined){var first=!SUB;SUB=TMP;closeSheet();done('sub');if(SUB.freq!==FREQ[1])done('freq');ev(first?'подписка оформлена':'подписка изменена',SUB.freq);
     toast(first?'Подписка оформлена':'Подписка сохранена',['Мои поиски',function(){go('mysearch');}]);go(S.view,true);return true;}
-  if(d.unsub!==undefined){SUB=null;done('unsub');ev('отписка от поиска');toast('Подписка отключена');go(S.view,true);return true;}
-  if(d.oldall!==undefined){S.p='водитель';S.q='водитель кат. c';S.cnt=386;S.sub=null;S.corr=null;ev('общая выдача из «Новое»');go('results');return true;}
+  if(d.unsub!==undefined){SUB=null;closeSheet();done('unsub');ev('отписка от поиска');toast('Подписка отключена');go(S.view,true);return true;}
+  if(d.oldall!==undefined){S.p='водитель';S.q='водитель кат. c';S.cnt=400;S.sub=null;S.corr=null;ev('общая выдача из «Новое»');go('results');return true;}
   return false;
 }
 function TASKX(t){
@@ -755,7 +757,7 @@ function TASKX(t){
   if(t==='mysearch'||t==='unsub'){go('mysearch');if(t==='mysearch')toast('«Мои поиски» — во вкладке профиля');if(t==='unsub'&&!SUB)toast('Сначала подпишитесь, потом отпишитесь');return;}
   go('home');if(t==='sub'||t==='freq')subSheet();
 }
-function INITX(){ev('вернувшийся пользователь','последний визит '+SAVED.last);}
+function INITX(){ev('вернувшийся пользователь','новое по поиску с '+SAVED.since);}
 
 // ---------- навигация ----------
 var VIEWS={home:home,search:search,results:results,nowCat:nowCat,nowGlobal:nowGlobal,vacancy:vacancy,favs:favs,msgs:msgs};

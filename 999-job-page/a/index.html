@@ -289,7 +289,7 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .facts dt{font-size:13px;line-height:18px;color:var(--meta)}
 .facts dd{margin:0;font-size:14px;line-height:20px;font-weight:500}
 .foot{font-size:12px;color:var(--hint);margin:0 4px}
-.help{display:none}
+.hbar{display:none}
 /* один экран: телефон и панель масштабируются под высоту окна */
 @media (min-width:901px){
   html,body{overflow:hidden}
@@ -307,7 +307,10 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
   .phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}
   .panel{position:fixed;inset:auto 12px 12px 12px;width:auto;z-index:50;max-height:80dvh;overflow-y:auto;display:none}
   .panel.open{display:grid}
-  .help{display:grid;place-items:center;position:fixed;right:14px;bottom:76px;width:44px;height:44px;border-radius:50%;background:#1c1f26;color:#fff;z-index:51;font-weight:700}
+  /* «?» — в своей полосе над экраном: не перекрывает кнопки, тосты и шторки */
+  .hbar{display:flex;align-items:center;gap:8px;height:36px;flex:none;padding:0 10px 0 17px;background:#1c1f26;color:#c9ccd4;font-size:13px;line-height:16px}
+  .hbar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .help{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:14px;line-height:1;flex:none}
 }
 </style>
 </head>
@@ -337,6 +340,7 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 
 <div class="stage">
   <div class="phone" id="phone">
+    <div class="hbar"><span>Прототип · A · Найти быстрее</span><button class="help" id="help" aria-label="Гипотеза и сценарии">?</button></div>
     <div class="screen" id="screen"></div>
     <nav class="mnav" aria-label="Навигация приложения">
       <button class="on" data-nav="home" aria-label="Главная"><svg><use href="#i-home"/></svg></button>
@@ -378,7 +382,6 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
       <div class="log" id="log"><div><span>Пока пусто</span></div></div>
     </div>
   </aside>
-  <button class="help" id="help" aria-label="Сценарии">?</button>
 </div>
 
 <script>
@@ -460,15 +463,15 @@ function card(v){
     '<div class="line">Кишинёв'+(v.d!=='Кишинёв'?', '+esc(v.d):'')+' · '+esc(v.fresh)+'</div>'+pay+
     '<div class="tags">'+v.tags.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>'+
     (v.cm?'<a class="more" data-co="'+esc(v.co)+'">'+esc(v.cm)+'</a>':'')+
-    '<div class="act"><button class="btn pri grow" data-call="'+v.id+'">Позвонить</button>'+(isApplied(v.id)?'<button class="btn sec fix89 sent" data-apply="'+v.id+'" aria-label="Отклик отправлен">'+ico('check')+'Отклик</button>':'<button class="btn sec fix89" data-apply="'+v.id+'">Отклик</button>')+'</div></article>';
+    '<div class="act"><button class="btn pri grow" data-call="'+v.id+'">Позвонить</button>'+(isApplied(v.id)?'<button class="btn sec fix89 sent" data-apply="'+v.id+'" aria-label="Отклик отправлен">Отклик</button>':'<button class="btn sec fix89" data-apply="'+v.id+'">Отклик</button>')+'</div></article>';
 }
 function chipsRow(){
   var c=S.chips,f=S.rubric?1:0;
   var nf=activeFilters();
-  return '<div class="chips">'+(nf?'<button class="chip clr" data-fclear aria-label="Сбросить фильтры">'+ico('x')+'Сбросить · '+nf+'</button>':'')+
-   '<button class="chip'+(c.zp?' on':'')+'" data-chip="zp">'+(c.zp?ico('check'):'')+'Зарплата указана</button>'+
-   '<button class="chip'+(c.ne?' on':'')+'" data-chip="ne">'+(c.ne?ico('check'):'')+'Без опыта</button>'+
-   '<button class="chip'+(c.rm?' on':'')+'" data-chip="rm">'+(c.rm?ico('check'):'')+'Удалённо</button></div>';
+  return '<div class="chips">'+(nf?'<button class="chip clr" data-fclear aria-label="Сбросить фильтры">Сбросить ('+nf+')</button>':'')+
+   '<button class="chip'+(c.zp?' on':'')+'" data-chip="zp">'+'Зарплата указана</button>'+
+   '<button class="chip'+(c.ne?' on':'')+'" data-chip="ne">'+'Без опыта</button>'+
+   '<button class="chip'+(c.rm?' on':'')+'" data-chip="rm">'+'Удалённо</button></div>';
 }
 function filterV(list){var c=S.chips;return list.filter(function(v){return (!c.zp||v.zp)&&(!c.ne||v.ne)&&(!c.rm||v.rm);});}
 function fsel(list,obj,rmOn){return list.filter(function(x){return x[0]==='rm'?rmOn:obj[x[0]];});}
@@ -495,7 +498,7 @@ function home(){
 function homeNow(){
   var h='<div class="bar"><span class="logo"><span class="dots"><i></i><i></i><i></i></span>Работа</span><span class="sp"></span><span class="avatar">АГ</span></div>';
   h+='<div class="tabs"><span class="on">Вакансии<small>4 896</small></span><span data-resume style="cursor:pointer">Резюме<small>527</small></span></div>';
-  h+='<div class="srow"><button class="field" data-go="search">'+ico('search')+'Поиск по объявлениям</button></div>';
+  h+='<div class="srow"><button class="field" data-go="search">Поиск по объявлениям</button></div>';
   h+='<div class="now">'+ico('warn')+'<span>Так сейчас: рубрика «Транспорт, автобизнес» выбрана по умолчанию, лента — ниже сетки рубрик, первая вакансия через ~1,4 экрана.</span></div>';
   h+='<div class="sec"><h4>Рубрики</h4></div><div class="catgrid">'+RUBRICS.slice(1).map(function(r,i){return '<button class="cat'+(i==0?' sel':'')+'" data-nowcat="1"><b>'+r[0]+'</b><span>'+fmt(r[1])+'</span></button>';}).join('')+'</div>';
   h+='<div class="pad" style="padding-top:12px"><button class="btn pri big" style="width:100%" data-nowcat="1">Показать 1 281 объявление</button></div>';
@@ -547,9 +550,9 @@ function results(){
   return h;
 }
 function nowCat(){
-  var h='<div class="srow" style="padding-top:8px"><button class="sq" data-go="home" aria-label="Назад" style="background:none;width:32px">'+ico('back')+'</button><button class="field" data-go="search">'+ico('search')+'Поиск по объявлениям</button></div>';
+  var h='<div class="srow" style="padding-top:8px"><button class="sq" data-go="home" aria-label="Назад" style="background:none;width:32px">'+ico('back')+'</button><button class="field" data-go="search">Поиск по объявлениям</button></div>';
   h+='<div class="now">'+ico('warn')+'<span>Так сейчас: запрос потерян. Открыта вся рубрика «Транспорт, автобизнес» — вакансии водителей вперемешку с автосервисом и продажей авто.</span></div>';
-  h+='<div class="count"><b>Транспорт, автобизнес · 1 281</b></div>';
+  h+='<div class="count"><b>Транспорт, автобизнес</b><span>1 281 объявление</span></div>';
   h+='<div class="catgrid">'+[['Водители',412],['Автосервис',236],['Продажа авто',198],['Логистика',171],['Шиномонтаж',64],['Мойка',58]].map(function(r){return '<div class="cat"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join('')+'</div>';
   h+='<div class="sec"><h4>Объявления</h4></div><div class="list">'+[V[3],V[8]].map(card).join('')+'</div><div style="height:24px"></div>';
   return h;
@@ -557,7 +560,7 @@ function nowCat(){
 function nowGlobal(){
   var h='<div class="srow" style="padding-top:8px"><button class="sq" data-go="home" aria-label="Назад" style="background:none;width:32px">'+ico('back')+'</button><button class="field" data-go="search">'+ico('search')+'<span style="color:var(--text)">'+esc(S.q)+'</span></button></div>';
   h+='<div class="now">'+ico('warn')+'<span>Так сейчас: опечатка уводит из «Работы» в общий поиск 999. Вакансий в выдаче нет.</span></div>';
-  h+='<div class="count"><b>Поиск по всему 999 · 3 объявления</b></div><div class="list mixed">'+
+  h+='<div class="count"><b>Поиск по всему 999</b><span>3 объявления</span></div><div class="list mixed">'+
    [['Видеорегистратор для водителя','Электроника','650 MDL'],['Чехлы на сиденья «Водитель»','Автотовары','420 MDL'],['Книга «Вадитель» (редкое издание)','Книги','90 MDL']].map(function(x){return '<div class="vm"><div class="vm-top"><h3>'+x[0]+'</h3></div><div class="co">'+x[1]+'</div><div class="pay">'+x[2]+'</div></div>';}).join('')+'</div>';
   ev('ноль результатов в «Работе»',S.q,true);
   return h;
@@ -576,20 +579,20 @@ function vacancy(){
   h+='<div class="vsec"><h4>Знание языков</h4><ul><li>Румынский</li><li>Русский</li></ul></div>';
   h+='<div class="vsec"><h4>Дополнительно</h4><ul><li>Вакансия напрямую от работодателя</li></ul></div>';
   h+='<div class="vsec"><h4>Адрес</h4><p class="line" style="color:var(--text)">Кишинёв мун., Кишинёв, '+esc(v.d)+'</p><button class="vmap" data-map="vac">'+ico('pin')+'</button><a class="link" data-map="vac">Показать на карте</a></div>';
-  h+='<div class="vsec"><div class="author"><span class="ava">'+esc(v.co.charAt(0))+'</span><div><b>'+esc(v.co)+'</b>'+(v.v?'<span class="ver">'+ico('verified')+'Проверено</span>':'')+'<small>На сайте '+(3+v.id%7)+' '+plural(3+v.id%7,'год','года','лет')+'</small></div></div>'+(v.cm?'<a class="link" data-co="'+esc(v.co)+'">'+esc(v.cm)+'</a>':'')+'</div>';
+  h+='<div class="vsec"><div class="author"><span class="ava">'+esc(v.co.charAt(0))+'</span><div><b>'+esc(v.co)+'</b>'+(v.v?'<span class="ver">'+ico('verified')+'Проверено</span>':'')+'</div></div>'+(v.cm?'<a class="link" data-co="'+esc(v.co)+'">'+esc(v.cm)+'</a>':'')+'</div>';
   h+='<div class="vsec"><h4>Спросить работодателя</h4><div class="asks">'+['Какой график работы?','Какая зарплата?','Можно без опыта?','Где находится место работы?'].map(function(q){return '<button class="chip" data-ask="'+q+'">'+q+'</button>';}).join('')+'</div></div>';
-  h+='<div class="vsec"><dl class="vdl meta"><dt>Обновлено</dt><dd>'+(v.f?'Сегодня, 15:10':'7 дек. 2026, 11:40')+'</dd><dt>Тип предложения</dt><dd>Вакансия</dd><dt>Отклики</dt><dd>'+(v.id%5+1)+'</dd><dt>Просмотры</dt><dd>'+fmt(900+v.id*731)+' (сегодня '+(12+v.id*3)+')</dd></dl><a class="link" style="color:var(--red)" data-report>Пожаловаться</a></div>';
+  h+='<div class="vsec"><dl class="vdl meta"><dt>Тип предложения</dt><dd>Вакансия</dd></dl><a class="link" style="color:var(--red)" data-report>Пожаловаться</a></div>';
   h+='<div class="vsec"><div class="adnative"><b>Здесь может быть ваша реклама</b><button class="btn pri" data-buyad>Купить рекламу</button></div></div>';
   var key=(S.back==='results'&&S.p)?S.p:v.p,REL={'водитель':['курьер'],'курьер':['водитель'],'кладовщик':['водитель'],'продавец':['оператор'],'оператор':['продавец'],'бухгалтер':['оператор'],'охранник':['кладовщик'],'повар':['продавец']};
   var same=V.filter(function(x){return x.id!==v.id&&x.p===key;}),rel=V.filter(function(x){return x.id!==v.id&&x.p!==key&&(REL[key]||[]).indexOf(x.p)>=0;});
   var sim=same.concat(rel).slice(0,4),pk=PROFS.filter(function(x){return x.k===key;})[0];
   var mini=function(x){return '<button data-vac="'+x.id+'"><b>'+esc(x.t)+'</b><span class="pp">'+(x.pay?esc(x.pay):'Зарплата не указана')+'</span><span>'+esc(x.co)+' · '+esc(x.d)+' · '+esc(x.fresh)+'</span></button>';};
   if(sim.length){
-    h+='<div class="vsec"><h4>Похожие вакансии</h4><p class="note" style="margin:-4px 0 0">'+(S.back==='results'&&S.p?'По вашему поиску «'+esc(key)+'»':'Та же профессия и рядом по смыслу')+'</p><div class="pop">'+sim.map(mini).join('')+'</div>'+(pk?'<button class="btn sec big" style="width:100%" data-crumb="'+key+'">Все вакансии «'+esc(pk.n)+'» · '+fmt(pk.c)+'</button>':'')+'</div>';
+    h+='<div class="vsec"><h4>Похожие вакансии</h4><p class="note" style="margin:-4px 0 0">'+(S.back==='results'&&S.p?'По вашему поиску «'+esc(key)+'»':'Та же профессия и рядом по смыслу')+'</p><div class="pop">'+sim.map(mini).join('')+'</div>'+(pk?'<button class="btn sec big" style="width:100%" data-crumb="'+key+'">Все вакансии «'+esc(pk.n)+'» '+fmt(pk.c)+'</button>':'')+'</div>';
   } else {
     h+='<div class="vsec"><h4>Популярные вакансии</h4><div class="pop">'+V.filter(function(x){return x.id!==v.id;}).slice(0,4).map(mini).join('')+'</div></div>';
   }
-  h+='<div class="sticky"><button class="btn pri big grow" data-call="'+v.id+'">Позвонить</button>'+(isApplied(v.id)?'<button class="btn sec big grow sent" data-apply="'+v.id+'">'+ico('check')+'Отклик отправлен</button>':'<button class="btn sec big grow" data-apply="'+v.id+'">Откликнуться</button>')+'</div></div>';
+  h+='<div class="sticky"><button class="btn pri big grow" data-call="'+v.id+'">Позвонить</button>'+(isApplied(v.id)?'<button class="btn sec big grow sent" data-apply="'+v.id+'">Отклик отправлен</button>':'<button class="btn sec big grow" data-apply="'+v.id+'">Откликнуться</button>')+'</div></div>';
   return h;
 }
 
@@ -635,7 +638,7 @@ function closeSheet(){sheet.classList.remove('on');dim.classList.remove('on');}
 function filtersSheet(){
   var n=rcount(),c=S.chips,f=S.f;
   function one(k,list,cur){return '<div class="fchips">'+list.map(function(x,i){return '<button class="chip'+(cur===i?' on':'')+'" data-fk="'+k+'" data-fv="'+i+'">'+x[0]+(x.small?'':'')+'</button>';}).join('')+'</div>';}
-  function many(k,list,obj){return '<div class="fchips">'+list.map(function(x){var on=x[0]==='rm'?c.rm:obj[x[0]];return '<button class="chip'+(on?' on':'')+'" data-fm="'+k+'" data-fv="'+x[0]+'">'+(on?ico('check'):'')+x[1]+'</button>';}).join('')+'</div>';}
+  function many(k,list,obj){return '<div class="fchips">'+list.map(function(x){var on=x[0]==='rm'?c.rm:obj[x[0]];return '<button class="chip'+(on?' on':'')+'" data-fm="'+k+'" data-fv="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';}
   var rub='<div class="fchips">'+RUBRICS.map(function(r,i){return '<button class="chip'+(S.rubric===i?' on':'')+'" data-fk="rub" data-fv="'+i+'">'+r[0]+' <small>'+fmt(r[1])+'</small></button>';}).join('')+'</div>';
   openSheet('<div class="row"><h3>Фильтры</h3><button data-close aria-label="Закрыть">'+ico('x')+'</button></div>'+
    '<div class="fsec"><span class="note">Город</span>'+one('city',FCITY,f.city)+'</div>'+

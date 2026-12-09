@@ -289,7 +289,7 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .facts dt{font-size:13px;line-height:18px;color:var(--meta)}
 .facts dd{margin:0;font-size:14px;line-height:20px;font-weight:500}
 .foot{font-size:12px;color:var(--hint);margin:0 4px}
-.help{display:none}
+.hbar{display:none}
 /* один экран: телефон и панель масштабируются под высоту окна */
 @media (min-width:901px){
   html,body{overflow:hidden}
@@ -307,7 +307,10 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
   .phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}
   .panel{position:fixed;inset:auto 12px 12px 12px;width:auto;z-index:50;max-height:80dvh;overflow-y:auto;display:none}
   .panel.open{display:grid}
-  .help{display:grid;place-items:center;position:fixed;right:14px;bottom:76px;width:44px;height:44px;border-radius:50%;background:#1c1f26;color:#fff;z-index:51;font-weight:700}
+  /* «?» — в своей полосе над экраном: не перекрывает кнопки, тосты и шторки */
+  .hbar{display:flex;align-items:center;gap:8px;height:36px;flex:none;padding:0 10px 0 17px;background:#1c1f26;color:#c9ccd4;font-size:13px;line-height:16px}
+  .hbar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .help{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:14px;line-height:1;flex:none}
 }
 
 /* ---------- B: контакты и шторка после звонка ---------- */
@@ -316,7 +319,7 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .ctv{display:grid;gap:8px;padding:0 17px}
 .ctc{flex:0 0 268px;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px;align-content:start;background:#fff;cursor:pointer;min-width:0}
 .ctv .ctc{flex:none}
-.ctc b{font-size:16px;line-height:22px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctc b{font-size:16px;line-height:22px;font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .ctl{font-size:13px;line-height:18px;color:var(--meta)}
 .ctl.ok{color:var(--green);font-weight:500}.ctl.cb,.ctl.na{color:var(--blue);font-weight:500}
 .ctm{font-size:14px;line-height:20px;color:var(--meta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -380,6 +383,7 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 
 <div class="stage">
   <div class="phone" id="phone">
+    <div class="hbar"><span>Прототип · B · Контакт не теряется</span><button class="help" id="help" aria-label="Гипотеза и сценарии">?</button></div>
     <div class="screen" id="screen"></div>
     <nav class="mnav" aria-label="Навигация приложения">
       <button class="on" data-nav="home" aria-label="Главная"><svg><use href="#i-home"/></svg></button>
@@ -402,14 +406,13 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
     </div>
     <div class="card">
       <b class="ph">Попробуйте</b>
-      <ol class="tasks" id="tasks"><li data-t="call">Позвонить и ответить на шторку</li><li data-t="ok">«Договорились» — с датой встречи</li><li data-t="cb">«Перезвонить позже» — напоминание</li><li data-t="contacts">Открыть «Мои контакты»</li><li data-t="trace">Вакансия помнит звонок</li><li data-t="apply1">Отклик: имя и телефон уже из аккаунта</li></ol>
+      <ol class="tasks" id="tasks"><li data-t="call">Позвонить и ответить на шторку</li><li data-t="ok">«Договорились» — итог звонка</li><li data-t="cb">«Перезвонить позже»</li><li data-t="contacts">Открыть «Мои контакты»</li><li data-t="trace">Вакансия помнит звонок</li><li data-t="apply1">Отклик: имя и телефон уже из аккаунта</li></ol>
     </div>
     <div class="card">
       <b class="ph">События для аналитики</b>
       <div class="log" id="log"><div><span>Пока пусто</span></div></div>
     </div>
   </aside>
-  <button class="help" id="help" aria-label="Сценарии">?</button>
 </div>
 
 <script>
@@ -491,15 +494,15 @@ function card(v){
     '<div class="line">Кишинёв'+(v.d!=='Кишинёв'?', '+esc(v.d):'')+' · '+esc(v.fresh)+'</div>'+pay+
     '<div class="tags">'+TAGX(v)+v.tags.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>'+
     (v.cm?'<a class="more" data-co="'+esc(v.co)+'">'+esc(v.cm)+'</a>':'')+
-    '<div class="act"><button class="btn pri grow" data-call="'+v.id+'">Позвонить</button>'+(isApplied(v.id)?'<button class="btn sec fix89 sent" data-apply="'+v.id+'" aria-label="Отклик отправлен">'+ico('check')+'Отклик</button>':'<button class="btn sec fix89" data-apply="'+v.id+'">Отклик</button>')+'</div></article>';
+    '<div class="act"><button class="btn pri grow" data-call="'+v.id+'">Позвонить</button>'+(isApplied(v.id)?'<button class="btn sec fix89 sent" data-apply="'+v.id+'" aria-label="Отклик отправлен">Отклик</button>':'<button class="btn sec fix89" data-apply="'+v.id+'">Отклик</button>')+'</div></article>';
 }
 function chipsRow(){
   var c=S.chips,f=S.rubric?1:0;
   var nf=activeFilters();
-  return '<div class="chips">'+(nf?'<button class="chip clr" data-fclear aria-label="Сбросить фильтры">'+ico('x')+'Сбросить · '+nf+'</button>':'')+
-   '<button class="chip'+(c.zp?' on':'')+'" data-chip="zp">'+(c.zp?ico('check'):'')+'Зарплата указана</button>'+
-   '<button class="chip'+(c.ne?' on':'')+'" data-chip="ne">'+(c.ne?ico('check'):'')+'Без опыта</button>'+
-   '<button class="chip'+(c.rm?' on':'')+'" data-chip="rm">'+(c.rm?ico('check'):'')+'Удалённо</button></div>';
+  return '<div class="chips">'+(nf?'<button class="chip clr" data-fclear aria-label="Сбросить фильтры">Сбросить ('+nf+')</button>':'')+
+   '<button class="chip'+(c.zp?' on':'')+'" data-chip="zp">'+'Зарплата указана</button>'+
+   '<button class="chip'+(c.ne?' on':'')+'" data-chip="ne">'+'Без опыта</button>'+
+   '<button class="chip'+(c.rm?' on':'')+'" data-chip="rm">'+'Удалённо</button></div>';
 }
 function filterV(list){var c=S.chips;return list.filter(function(v){return (!c.zp||v.zp)&&(!c.ne||v.ne)&&(!c.rm||v.rm);});}
 function fsel(list,obj,rmOn){return list.filter(function(x){return x[0]==='rm'?rmOn:obj[x[0]];});}
@@ -527,7 +530,7 @@ function home(){
 function homeNow(){
   var h='<div class="bar"><span class="logo"><span class="dots"><i></i><i></i><i></i></span>Работа</span><span class="sp"></span><span class="avatar">АГ</span></div>';
   h+='<div class="tabs"><span class="on">Вакансии<small>4 896</small></span><span data-resume style="cursor:pointer">Резюме<small>527</small></span></div>';
-  h+='<div class="srow"><button class="field" data-go="search">'+ico('search')+'Поиск по объявлениям</button></div>';
+  h+='<div class="srow"><button class="field" data-go="search">Поиск по объявлениям</button></div>';
   h+='<div class="now">'+ico('warn')+'<span>Так сейчас: рубрика «Транспорт, автобизнес» выбрана по умолчанию, лента — ниже сетки рубрик, первая вакансия через ~1,4 экрана.</span></div>';
   h+='<div class="sec"><h4>Рубрики</h4></div><div class="catgrid">'+RUBRICS.slice(1).map(function(r,i){return '<button class="cat'+(i==0?' sel':'')+'" data-nowcat="1"><b>'+r[0]+'</b><span>'+fmt(r[1])+'</span></button>';}).join('')+'</div>';
   h+='<div class="pad" style="padding-top:12px"><button class="btn pri big" style="width:100%" data-nowcat="1">Показать 1 281 объявление</button></div>';
@@ -560,6 +563,7 @@ function results(){
   list=V.filter(function(v){return p?v.p===p:(v.t.toLowerCase().indexOf(S.q.toLowerCase())>=0||v.co.toLowerCase().indexOf(S.q.toLowerCase())>=0);});
   if(S.sub){var sub=S.sub;var l2=list.filter(function(v){return v.q.indexOf(sub)>=0;});if(l2.length)list=l2.concat(list.filter(function(v){return l2.indexOf(v)<0;}));}
   list=filterV(list);
+  list=list.filter(function(v){return hiddenB().indexOf(v.id)<0;});
   if(S.sort==='pay')list=list.slice().sort(function(a,b){return payNum(b)-payNum(a);});
   base=S.cnt!=null?S.cnt:(p?PROFS.filter(function(x){return x.k===p;})[0].c:list.length);
   var n=S.cnt!=null||p?scaled(base):list.length;
@@ -579,9 +583,9 @@ function results(){
   return h;
 }
 function nowCat(){
-  var h='<div class="srow" style="padding-top:8px"><button class="sq" data-go="home" aria-label="Назад" style="background:none;width:32px">'+ico('back')+'</button><button class="field" data-go="search">'+ico('search')+'Поиск по объявлениям</button></div>';
+  var h='<div class="srow" style="padding-top:8px"><button class="sq" data-go="home" aria-label="Назад" style="background:none;width:32px">'+ico('back')+'</button><button class="field" data-go="search">Поиск по объявлениям</button></div>';
   h+='<div class="now">'+ico('warn')+'<span>Так сейчас: запрос потерян. Открыта вся рубрика «Транспорт, автобизнес» — вакансии водителей вперемешку с автосервисом и продажей авто.</span></div>';
-  h+='<div class="count"><b>Транспорт, автобизнес · 1 281</b></div>';
+  h+='<div class="count"><b>Транспорт, автобизнес</b><span>1 281 объявление</span></div>';
   h+='<div class="catgrid">'+[['Водители',412],['Автосервис',236],['Продажа авто',198],['Логистика',171],['Шиномонтаж',64],['Мойка',58]].map(function(r){return '<div class="cat"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join('')+'</div>';
   h+='<div class="sec"><h4>Объявления</h4></div><div class="list">'+[V[3],V[8]].map(card).join('')+'</div><div style="height:24px"></div>';
   return h;
@@ -589,7 +593,7 @@ function nowCat(){
 function nowGlobal(){
   var h='<div class="srow" style="padding-top:8px"><button class="sq" data-go="home" aria-label="Назад" style="background:none;width:32px">'+ico('back')+'</button><button class="field" data-go="search">'+ico('search')+'<span style="color:var(--text)">'+esc(S.q)+'</span></button></div>';
   h+='<div class="now">'+ico('warn')+'<span>Так сейчас: опечатка уводит из «Работы» в общий поиск 999. Вакансий в выдаче нет.</span></div>';
-  h+='<div class="count"><b>Поиск по всему 999 · 3 объявления</b></div><div class="list mixed">'+
+  h+='<div class="count"><b>Поиск по всему 999</b><span>3 объявления</span></div><div class="list mixed">'+
    [['Видеорегистратор для водителя','Электроника','650 MDL'],['Чехлы на сиденья «Водитель»','Автотовары','420 MDL'],['Книга «Вадитель» (редкое издание)','Книги','90 MDL']].map(function(x){return '<div class="vm"><div class="vm-top"><h3>'+x[0]+'</h3></div><div class="co">'+x[1]+'</div><div class="pay">'+x[2]+'</div></div>';}).join('')+'</div>';
   ev('ноль результатов в «Работе»',S.q,true);
   return h;
@@ -609,20 +613,20 @@ function vacancy(){
   h+='<div class="vsec"><h4>Знание языков</h4><ul><li>Румынский</li><li>Русский</li></ul></div>';
   h+='<div class="vsec"><h4>Дополнительно</h4><ul><li>Вакансия напрямую от работодателя</li></ul></div>';
   h+='<div class="vsec"><h4>Адрес</h4><p class="line" style="color:var(--text)">Кишинёв мун., Кишинёв, '+esc(v.d)+'</p><button class="vmap" data-map="vac">'+ico('pin')+'</button><a class="link" data-map="vac">Показать на карте</a></div>';
-  h+='<div class="vsec"><div class="author"><span class="ava">'+esc(v.co.charAt(0))+'</span><div><b>'+esc(v.co)+'</b>'+(v.v?'<span class="ver">'+ico('verified')+'Проверено</span>':'')+'<small>На сайте '+(3+v.id%7)+' '+plural(3+v.id%7,'год','года','лет')+'</small></div></div>'+(v.cm?'<a class="link" data-co="'+esc(v.co)+'">'+esc(v.cm)+'</a>':'')+'</div>';
+  h+='<div class="vsec"><div class="author"><span class="ava">'+esc(v.co.charAt(0))+'</span><div><b>'+esc(v.co)+'</b>'+(v.v?'<span class="ver">'+ico('verified')+'Проверено</span>':'')+'</div></div>'+(v.cm?'<a class="link" data-co="'+esc(v.co)+'">'+esc(v.cm)+'</a>':'')+'</div>';
   h+='<div class="vsec"><h4>Спросить работодателя</h4><div class="asks">'+['Какой график работы?','Какая зарплата?','Можно без опыта?','Где находится место работы?'].map(function(q){return '<button class="chip" data-ask="'+q+'">'+q+'</button>';}).join('')+'</div></div>';
-  h+='<div class="vsec"><dl class="vdl meta"><dt>Обновлено</dt><dd>'+(v.f?'Сегодня, 15:10':'7 дек. 2026, 11:40')+'</dd><dt>Тип предложения</dt><dd>Вакансия</dd><dt>Отклики</dt><dd>'+(v.id%5+1)+'</dd><dt>Просмотры</dt><dd>'+fmt(900+v.id*731)+' (сегодня '+(12+v.id*3)+')</dd></dl><a class="link" style="color:var(--red)" data-report>Пожаловаться</a></div>';
+  h+='<div class="vsec"><dl class="vdl meta"><dt>Тип предложения</dt><dd>Вакансия</dd></dl><a class="link" style="color:var(--red)" data-report>Пожаловаться</a></div>';
   h+='<div class="vsec"><div class="adnative"><b>Здесь может быть ваша реклама</b><button class="btn pri" data-buyad>Купить рекламу</button></div></div>';
   var key=(S.back==='results'&&S.p)?S.p:v.p,REL={'водитель':['курьер'],'курьер':['водитель'],'кладовщик':['водитель'],'продавец':['оператор'],'оператор':['продавец'],'бухгалтер':['оператор'],'охранник':['кладовщик'],'повар':['продавец']};
   var same=V.filter(function(x){return x.id!==v.id&&x.p===key;}),rel=V.filter(function(x){return x.id!==v.id&&x.p!==key&&(REL[key]||[]).indexOf(x.p)>=0;});
   var sim=same.concat(rel).slice(0,4),pk=PROFS.filter(function(x){return x.k===key;})[0];
   var mini=function(x){return '<button data-vac="'+x.id+'"><b>'+esc(x.t)+'</b><span class="pp">'+(x.pay?esc(x.pay):'Зарплата не указана')+'</span><span>'+esc(x.co)+' · '+esc(x.d)+' · '+esc(x.fresh)+'</span></button>';};
   if(sim.length){
-    h+='<div class="vsec"><h4>Похожие вакансии</h4><p class="note" style="margin:-4px 0 0">'+(S.back==='results'&&S.p?'По вашему поиску «'+esc(key)+'»':'Та же профессия и рядом по смыслу')+'</p><div class="pop">'+sim.map(mini).join('')+'</div>'+(pk?'<button class="btn sec big" style="width:100%" data-crumb="'+key+'">Все вакансии «'+esc(pk.n)+'» · '+fmt(pk.c)+'</button>':'')+'</div>';
+    h+='<div class="vsec"><h4>Похожие вакансии</h4><p class="note" style="margin:-4px 0 0">'+(S.back==='results'&&S.p?'По вашему поиску «'+esc(key)+'»':'Та же профессия и рядом по смыслу')+'</p><div class="pop">'+sim.map(mini).join('')+'</div>'+(pk?'<button class="btn sec big" style="width:100%" data-crumb="'+key+'">Все вакансии «'+esc(pk.n)+'» '+fmt(pk.c)+'</button>':'')+'</div>';
   } else {
     h+='<div class="vsec"><h4>Популярные вакансии</h4><div class="pop">'+V.filter(function(x){return x.id!==v.id;}).slice(0,4).map(mini).join('')+'</div></div>';
   }
-  h+='<div class="sticky"><button class="btn pri big grow" data-call="'+v.id+'">Позвонить</button>'+(isApplied(v.id)?'<button class="btn sec big grow sent" data-apply="'+v.id+'">'+ico('check')+'Отклик отправлен</button>':'<button class="btn sec big grow" data-apply="'+v.id+'">Откликнуться</button>')+'</div></div>';
+  h+='<div class="sticky"><button class="btn pri big grow" data-call="'+v.id+'">Позвонить</button>'+(isApplied(v.id)?'<button class="btn sec big grow sent" data-apply="'+v.id+'">Отклик отправлен</button>':'<button class="btn sec big grow" data-apply="'+v.id+'">Откликнуться</button>')+'</div></div>';
   return h;
 }
 
@@ -668,7 +672,7 @@ function closeSheet(){sheet.classList.remove('on');dim.classList.remove('on');}
 function filtersSheet(){
   var n=rcount(),c=S.chips,f=S.f;
   function one(k,list,cur){return '<div class="fchips">'+list.map(function(x,i){return '<button class="chip'+(cur===i?' on':'')+'" data-fk="'+k+'" data-fv="'+i+'">'+x[0]+(x.small?'':'')+'</button>';}).join('')+'</div>';}
-  function many(k,list,obj){return '<div class="fchips">'+list.map(function(x){var on=x[0]==='rm'?c.rm:obj[x[0]];return '<button class="chip'+(on?' on':'')+'" data-fm="'+k+'" data-fv="'+x[0]+'">'+(on?ico('check'):'')+x[1]+'</button>';}).join('')+'</div>';}
+  function many(k,list,obj){return '<div class="fchips">'+list.map(function(x){var on=x[0]==='rm'?c.rm:obj[x[0]];return '<button class="chip'+(on?' on':'')+'" data-fm="'+k+'" data-fv="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';}
   var rub='<div class="fchips">'+RUBRICS.map(function(r,i){return '<button class="chip'+(S.rubric===i?' on':'')+'" data-fk="rub" data-fv="'+i+'">'+r[0]+' <small>'+fmt(r[1])+'</small></button>';}).join('')+'</div>';
   openSheet('<div class="row"><h3>Фильтры</h3><button data-close aria-label="Закрыть">'+ico('x')+'</button></div>'+
    '<div class="fsec"><span class="note">Город</span>'+one('city',FCITY,f.city)+'</div>'+
@@ -715,71 +719,80 @@ var tt;function toast(t,act){
 
 
 // ---------- гипотеза B · Контакт не теряется ----------
-var CT=[{id:1,st:'pend',when:'',tm:'вчера'},{id:10,st:'ok',when:'чт, 10 дек, 11:00',tm:'вчера'},{id:6,st:'cb',when:'после 14:00',tm:'вчера'}];
-var CT0=JSON.parse(JSON.stringify(CT)),SV={shown:0,ans:0},PICK={};
-var STL={pend:'Вы звонили',ok:'Договорились',cb:'Перезвонить',no:'Не подошло',na:'Не дозвонился',ap:'Отклик отправлен'};
+// контакты из макета (как в десктопном прототипе): вопрос, итог, напоминание. Дат и времени, которых нет в макете, не показываем.
+var CT=[
+  {k:'c1',vid:1,st:'pend',when:'Вы звонили вчера',title:'Водитель кат. C · Вектор Транс',base:'Водитель кат. C · Вектор Транс'},
+  {k:'c2',vid:null,st:'ok',when:'Вы звонили 5 декабря',title:'Кладовщик · Метпром'},
+  {k:'c3',vid:6,st:'na',when:'Не дозвонились вчера',title:'Перезвонить в «Склад Плюс»'}
+];
+var SV={shown:0,ans:0};
+var STL={pend:'Вы звонили',ok:'Договорились о встрече',cb:'Перезвонить позже',no:'Не подошло',na:'Не дозвонились',ap:'Отклик отправлен'};
 function vOf(id){return V.filter(function(x){return x.id===id;})[0];}
-function ctOf(id){return CT.filter(function(c){return c.id===id;})[0];}
-function nowT(){var d=new Date();return 'сегодня, '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
-function ctLine(c){return c.st==='pend'?'Вы звонили '+c.tm+' — договорились?':c.st==='ok'?'Собеседование '+c.when:c.st==='cb'?'Перезвонить '+c.when:c.st==='na'?'Не дозвонились — набрать ещё раз':c.st==='ap'?'Отклик отправлен, ждём ответа':'Не подошло — скрыли из подборок';}
-function ctSet(id,st,when){var c=ctOf(id);if(!c){c={id:id};CT.unshift(c);}c.st=st;c.when=when||'';c.tm=nowT();}
-function ctTop(c){return c.st==='pend'?'<span class="ctl">Вы звонили '+esc(c.tm)+'</span>':'<span class="ctl '+c.st+'">'+(c.st==='cb'?'Перезвонить '+esc(c.when):STL[c.st])+'</span>';}
-function ctBottom(c){if(c.st==='pend')return '<div class="ctq"><span>Договорились?</span><button class="cty" data-yes="'+c.id+'">Да</button><button class="ctn" data-no="'+c.id+'">Нет</button></div>';
-  if(c.st==='cb'||c.st==='na')return '<div class="ctq"><span>Вы звонили '+esc(c.tm)+'</span><button class="cty" data-call="'+c.id+'">Позвонить</button></div>';
-  return '<span class="ctm">Вы звонили '+esc(c.tm)+(c.st==='ok'?' · собеседование '+esc(c.when):'')+'</span>';}
-function ctRow(c){var v=vOf(c.id);return '<div class="ctc" data-vac="'+v.id+'">'+ctTop(c)+'<b>'+esc(v.t.replace('категории','кат.'))+' · '+esc(v.co)+'</b>'+ctBottom(c)+'</div>';}
+function ctOf(vid){return CT.filter(function(c){return c.vid===vid;})[0];}
+function ctByK(k){return CT.filter(function(c){return c.k===k;})[0];}
+function ctLine(c){return {pend:'Вы звонили — договорились?',ok:'Договорились о встрече',cb:'Перезвонить позже',na:'Не дозвонились — набрать ещё раз',no:'Не подошло — скрыли из подборок',ap:'Отклик отправлен, ждём ответа'}[c.st];}
+// когда звонили — не выдумываем: оставляем то, что было в карточке («вчера», «5 декабря»), после нового звонка — просто «Вы звонили»
+function ctSet(vid,st){var c=ctOf(vid),v=vOf(vid);if(!c){c={k:'v'+vid,vid:vid,when:''};CT.unshift(c);}c.st=st;
+  if(st==='ap')c.when='Вы откликнулись';else if(st==='na'){if(c.when.indexOf('Не дозвонились')!==0)c.when='Не дозвонились';}else if(c.when.indexOf('Вы звонили')!==0)c.when='Вы звонили';
+  c.title=st==='na'?'Перезвонить в «'+v.co+'»':c.base||v.t.replace('категории','кат.')+' · '+v.co;return c;}
+function ctTop(c){return c.st==='pend'?'<span class="ctl">'+esc(c.when)+'</span>':'<span class="ctl '+c.st+'">'+esc(c.st==='na'?c.when:STL[c.st])+'</span>';}
+function ctBottom(c){if(c.st==='pend')return '<div class="ctq"><span>Договорились?</span><button class="cty" data-yes="'+c.k+'">Да</button><button class="ctn" data-no="'+c.k+'">Нет</button></div>';
+  if((c.st==='cb'||c.st==='na')&&c.vid)return '<div class="ctq"><span>'+(c.st==='cb'?esc(c.when):'')+'</span><button class="cty" data-call="'+c.vid+'">Позвонить</button></div>';
+  return '<span class="ctm">'+esc(c.st==='ap'?'Ответ придёт в «Сообщения»':c.st==='no'?'Скрыли из подборок':c.when)+'</span>';}
+function ctRow(c){return '<div class="ctc"'+(c.vid?' data-vac="'+c.vid+'"':' style="cursor:default"')+'>'+ctTop(c)+'<b>'+esc(c.title)+'</b>'+ctBottom(c)+'</div>';}
 function ctSorted(){var o={pend:0,ok:1,cb:2,na:3,ap:4,no:5};return CT.slice().sort(function(a,b){return o[a.st]-o[b.st];});}
-function forYou(){var ps=[],ids=CT.map(function(c){return c.id;});CT.forEach(function(c){var p=vOf(c.id).p;if(ps.indexOf(p)<0)ps.push(p);});return V.filter(function(x){return ps.indexOf(x.p)>=0&&ids.indexOf(x.id)<0;}).slice(0,3);}
+// «Не подошло» — вакансию больше не показываем в подборках и ленте (как в десктопе)
+function hiddenB(){return CT.filter(function(c){return c.st==='no'&&c.vid;}).map(function(c){return c.vid;});}
+function forYou(){var ps=[],ids=CT.map(function(c){return c.vid;});CT.forEach(function(c){if(!c.vid||c.st==='no')return;var p=vOf(c.vid).p;if(ps.indexOf(p)<0)ps.push(p);});return V.filter(function(x){return ps.indexOf(x.p)>=0&&ids.indexOf(x.id)<0;}).slice(0,3);}
 function HOMEX(){if(!CT.length)return '';var h='<div class="sec" style="padding-top:24px"><h4>Мои контакты</h4><a data-go="contacts">Все '+CT.length+' '+plural(CT.length,'контакт','контакта','контактов')+'</a></div><div class="ctr">'+ctSorted().map(ctRow).join('')+'</div>';
   var fy=forYou();if(fy.length)h+='<div class="sec" style="padding-top:24px"><h4>Для вас</h4></div><p class="note pad" style="margin:-6px 0 12px;font-size:14px">Похоже на вакансии, куда вы звонили</p><div class="list">'+fy.map(card).join('')+'</div>';
   return h;}
-function FEEDX(l){var f=forYou().map(function(x){return x.id;});return l.filter(function(v){return f.indexOf(v.id)<0;});}
+function FEEDX(l){var f=forYou().map(function(x){return x.id;}),hd=hiddenB();return l.filter(function(v){return f.indexOf(v.id)<0&&hd.indexOf(v.id)<0;});}
 function CARDTOP(v){return '';}
 function TAGX(v){return '';}
 function CARDMID(v){var c=ctOf(v.id);return c?'<div class="trace '+c.st+'">'+ico(c.st==='ok'?'check':c.st==='ap'?'send':c.st==='pend'?'phone':'clock')+'<span>'+esc(ctLine(c))+'</span></div>':'';}
 function VACX(v){var c=ctOf(v.id);if(!c)return '';done('trace');
-  if(c.st==='pend')return '<div class="vtrace pend"><b>Вы звонили '+esc(c.tm)+'</b>'+ctBottom(c)+'</div>';
-  var det=c.st==='ok'?'Договорились: собеседование '+c.when:c.st==='ap'?'Ждём ответа работодателя — он придёт в «Сообщения»':ctLine(c);
-  return '<div class="vtrace '+c.st+'"><b>'+(c.st==='ap'?'Вы откликнулись':'Вы звонили')+' '+esc(c.tm)+'</b><span>'+esc(det)+'</span>'+(c.st!=='ap'?'<button class="link" data-resurvey="'+v.id+'">Изменить итог</button>':'')+'</div>';}
+  if(c.st==='pend')return '<div class="vtrace pend"><b>'+esc(c.when)+'</b>'+ctBottom(c)+'</div>';
+  var det=c.st==='ap'?'Ждём ответа работодателя — он придёт в «Сообщения»':STL[c.st];if(c.when.indexOf(det)===0)det='';
+  return '<div class="vtrace '+c.st+'"><b>'+esc(c.st==='ap'?'Вы откликнулись':c.when)+'</b>'+(det?'<span>'+esc(det)+'</span>':'')+(c.st!=='ap'?'<button class="link" data-resurvey="'+v.id+'">Изменить итог</button>':'')+'</div>';}
 function contacts(){done('contacts');var h=pageHead('Мои контакты');
   if(!CT.length)return h+'<div class="empty2">'+ico('phone')+'<b>Контактов пока нет</b>Позвоните по вакансии — здесь останется след звонка</div>';
-  return h+'<p class="note pad" style="padding:4px 17px 12px">Звонки и отклики с итогом. Напомним, если договорились перезвонить или о встрече.</p><div class="ctv">'+ctSorted().map(ctRow).join('')+'</div><div style="height:24px"></div>';}
+  return h+'<p class="note pad" style="padding:4px 17px 12px">Звонки и отклики с итогом. Ответы видите только вы.</p><div class="ctv">'+ctSorted().map(ctRow).join('')+'</div><div style="height:24px"></div>';}
 var VIEWSX={contacts:contacts};
-function survey(id,step){
-  var v=vOf(id);S.svId=id;if(step==='neg')S.svFrom='neg';else if(!step)S.svFrom=null;S.svStep=step||null;
-  if(!step){openSheet('<div class="row"><h3>Как прошёл звонок?</h3><button data-skip aria-label="Закрыть">'+ico('x')+'</button></div><p class="note" style="margin:-6px 0 0;font-size:14px">'+esc(v.co)+' · '+esc(v.t)+'</p><div>'+
-    [['ok','Договорились о встрече'],['cb','Перезвонить позже'],['na','Не дозвонился'],['no','Не подошло']].map(function(o){return '<button class="opt" data-ans="'+o[0]+'"><span>'+o[1]+'</span>'+ico('chev')+'</button>';}).join('')+
-    '</div><button class="link" data-skip style="justify-self:center;color:var(--meta)">Пропустить</button><span class="note">Ответ видите только вы. Звонок сохранится в «Моих контактах».</span>');return;}
-  function chips(g,list,def){PICK[g]=list[def];return '<div class="fchips">'+list.map(function(x,i){return '<button class="chip'+(i===def?' on':'')+'" data-pick="'+g+'" data-val="'+x+'">'+x+'</button>';}).join('')+'</div>';}
-  if(step==='ok')openSheet('<div class="row"><button class="sback" data-svback aria-label="Назад">'+ico('back')+'</button><h3 style="flex:1">Когда собеседование?</h3><button data-close aria-label="Закрыть">'+ico('x')+'</button></div><p class="note" style="margin:-6px 0 0;font-size:14px">'+esc(v.co)+'</p><div class="fsec"><span class="note">День</span>'+chips('d',['завтра','чт, 10 дек','пт, 11 дек','пн, 14 дек'],1)+'</div><div class="fsec"><span class="note">Время</span>'+chips('t',['10:00','11:00','14:00','16:00'],1)+'</div><button class="btn pri big" data-save="ok">Сохранить</button><span class="note">Напомним за час до встречи</span>');
-  if(step==='neg'){openSheet('<div class="row"><button class="sback" data-svback aria-label="Назад">'+ico('back')+'</button><h3 style="flex:1">Что дальше?</h3><button data-close aria-label="Закрыть">'+ico('x')+'</button></div><p class="note" style="margin:-6px 0 0;font-size:14px">'+esc(v.co)+' · '+esc(v.t)+'</p><div>'+[['cb','Перезвонить позже'],['na','Не дозвонился'],['no','Не подошло']].map(function(o){return '<button class="opt" data-ans="'+o[0]+'"><span>'+o[1]+'</span>'+ico('chev')+'</button>';}).join('')+'</div>');return;}
-  if(step==='cb')openSheet('<div class="row"><button class="sback" data-svback aria-label="Назад">'+ico('back')+'</button><h3 style="flex:1">Когда перезвонить?</h3><button data-close aria-label="Закрыть">'+ico('x')+'</button></div><p class="note" style="margin:-6px 0 0;font-size:14px">'+esc(v.co)+'</p>'+chips('d',['через час','после 14:00','завтра утром','в понедельник'],1)+'<button class="btn pri big" data-save="cb">Напомнить</button><span class="note">Напоминание придёт push-уведомлением</span>');
+// опрос после звонка: ответ сразу записывает итог — без выбора дат и времени (их нет в макетах)
+function survey(id,neg){
+  var v=vOf(id);S.svId=id;
+  var opts=[['ok','Договорились о встрече'],['cb','Перезвонить позже'],['na','Не дозвонился'],['no','Не подошло']].filter(function(o){return !neg||o[0]!=='ok';});
+  openSheet('<div class="row">'+(neg?'<button class="sback" data-svback aria-label="Назад">'+ico('back')+'</button><h3 style="flex:1">Что дальше?</h3>':'<h3>Как прошёл звонок?</h3>')+'<button data-skip aria-label="Закрыть">'+ico('x')+'</button></div><p class="note" style="margin:-6px 0 0;font-size:14px">'+esc(v.co)+' · '+esc(v.t)+'</p><div>'+
+    opts.map(function(o){return '<button class="opt" data-ans="'+o[0]+'"><span>'+o[1]+'</span>'+ico('chev')+'</button>';}).join('')+
+    '</div><button class="link" data-skip style="justify-self:center;color:var(--meta)">Пропустить</button><span class="note">Ответ видите только вы. Звонок сохранится в «Моих контактах».</span>');
 }
 function metricB(){var el=document.getElementById('mlive');if(!el)return;var p=SV.shown?Math.round(SV.ans/SV.shown*100):0;
   el.className='mlive'+(SV.shown&&p>=25?' pass':'');
-  el.innerHTML='<div class="bar2"><i style="width:'+p+'%"></i><u></u></div><span>'+(SV.shown?'Сейчас '+p+'% · '+SV.ans+' из '+SV.shown+' '+plural(SV.shown,'звонка','звонков','звонков'):'Позвоните, чтобы увидеть долю ответов')+'</span>';}
-function answered(id,st,when){if(!S.svCounted){SV.ans++;S.svCounted=1;}ctSet(id,st,when);ev('ответ на шторку',STL[st]+(when?' · '+when:''));if(st==='ok')done('ok');if(st==='cb')done('cb');done('call');metricB();closeSheet();
+  el.innerHTML='<div class="bar2"><i style="width:'+p+'%"></i><u></u></div><span>'+(SV.shown?'Сейчас '+p+'% ('+SV.ans+' из '+SV.shown+' '+plural(SV.shown,'звонка','звонков','звонков')+')':'Позвоните, чтобы увидеть долю ответов')+'</span>';}
+function answered(id,st){if(!S.svCounted){SV.ans++;S.svCounted=1;}ctSet(id,st);ev('ответ на шторку',STL[st]);if(st==='ok')done('ok');if(st==='cb')done('cb');done('call');metricB();closeSheet();
   toast(st==='no'?'Понятно. Больше не покажем эту вакансию в подборках':'Сохранили в «Моих контактах»',st==='no'?null:['Открыть',function(){go('contacts');}]);go(S.view,true);}
 function HYP(t,d,e){
-  if(d.dial!==undefined){var id=S.callId;closeSheet();ev('звонок начат','вакансия '+id);addMsg(id,'Вы звонили','Звонок');
+  if(d.dial!==undefined){var id=S.callId;closeSheet();ev('звонок начат','вакансия '+id);addMsg(id,'Вы звонили','Звонок');var c0=ctOf(id);if(c0&&c0.st!=='ap'){c0.when='Вы звонили';if(c0.st!=='ok')ctSet(id,'pend');}
     var c=document.getElementById('calling'),v=vOf(id);c.querySelector('b').textContent=v.co;c.classList.add('on');
     setTimeout(function(){c.classList.remove('on');ev('возврат в приложение после звонка');SV.shown++;S.svCounted=0;ev('шторка показана','вакансия '+id);survey(id);metricB();},1800);return true;}
-  if(d.ans){if(d.ans==='ok'||d.ans==='cb'){survey(S.svId,d.ans);}else answered(S.svId,d.ans);return true;}
-  if(d.pick){t.parentNode.querySelectorAll('.chip').forEach(function(b){b.classList.toggle('on',b===t);});PICK[d.pick]=d.val;return true;}
-  if(d.save){answered(S.svId,d.save,d.save==='ok'?PICK.d+', '+PICK.t:PICK.d);return true;}
-  if(d.svback!==undefined){survey(S.svId,S.svFrom==='neg'&&S.svStep==='cb'?'neg':null);return true;}
+  if(d.ans){answered(S.svId,d.ans);return true;}
+  if(d.svback!==undefined){survey(S.svId);return true;}
   if(d.skip!==undefined){closeSheet();if(S.svId&&!ctOf(S.svId))ctSet(S.svId,'pend');ev('шторка пропущена','контакт ждёт ответа');metricB();go(S.view,true);return true;}
-  if(d.yes){e.stopPropagation();S.svCounted=1;ev('ответ с главной','договорились');survey(+d.yes,'ok');return true;}
-  if(d.no){e.stopPropagation();S.svCounted=1;ev('ответ с главной','не договорились');survey(+d.no,'neg');return true;}
+  if(d.yes){e.stopPropagation();var cy=ctByK(d.yes);S.svCounted=1;ev('ответ с главной','договорились');
+    if(cy.vid)answered(cy.vid,'ok');else{cy.st='ok';done('ok');go(S.view,true);}return true;}
+  if(d.no){e.stopPropagation();var cn=ctByK(d.no);S.svCounted=1;ev('ответ с главной','не договорились');
+    if(cn.vid)survey(cn.vid,1);else{cn.st='no';go(S.view,true);}return true;}
   if(d.resurvey){S.svCounted=1;survey(+d.resurvey);return true;}
-  if(d.sendapply!==undefined){if(S.applyId&&!ctOf(S.applyId))ctSet(S.applyId,'ap');done('apply1');return false;}
+  if(d.sendapply!==undefined){if(S.applyId&&(!ctOf(S.applyId)||ctOf(S.applyId).st==='pend'))ctSet(S.applyId,'ap');done('apply1');return false;}
   return false;
 }
 function TASKX(t){
   if(t==='contacts'){go('contacts');return;}
   go('home');
-  if(t==='call'||t==='ok'||t==='cb')toast('Откройте вакансию и нажмите «Позвонить»');
-  if(t==='trace')toast('Откройте «Склад Плюс» в «Моих контактах» — вакансия помнит звонок');
+  if(t==='call'||t==='cb')toast('Откройте вакансию и нажмите «Позвонить»');
+  if(t==='ok')toast('Нажмите «Да» в «Моих контактах» или позвоните и выберите «Договорились о встрече»');
+  if(t==='trace')toast('Откройте «Вектор Транс» в «Моих контактах» — вакансия помнит звонок');
   if(t==='apply1')toast('Нажмите «Отклик» в карточке — анкету заполнять не нужно');
 }
 function INITX(){document.getElementById('phone').insertAdjacentHTML('beforeend','<div class="calling" id="calling"><span>Звонок…</span><b></b><span>+373 69 ••• •••</span><i>'+ico('phone')+'</i></div>');metricB();}
