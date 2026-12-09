@@ -152,7 +152,7 @@ p,h1,h2,h3,h4{margin:0}
 .prof:hover{border-color:var(--border-brand)}
 .prof b{font-size:14px;line-height:20px;font-weight:500}
 .prof strong{font-size:14px;line-height:20px;font-weight:600}
-.prof span{font-size:12px;line-height:16px;color:var(--text-secondary)}
+.prof span{font-size:12px;line-height:16px;color:var(--text-brand);font-weight:500}
 
 .feed{display:flex;flex-direction:column;gap:16px}
 .fhead{display:flex;align-items:center;gap:12px}
