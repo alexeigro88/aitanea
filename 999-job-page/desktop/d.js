@@ -123,7 +123,6 @@ function header(){
    '<button class="ibtn" data-hmsg aria-label="Сообщения">'+ico('chat')+'<i class="nb" id="nbMsg" hidden></i></button>'+
    '<span class="wallet">'+ico('wallet')+'0 MDL</span><button class="ava" data-ava aria-label="Аккаунт">ИП</button></div></div>'+
    '<div class="hdr-m"><button class="brand" data-go="home"><svg viewBox="0 0 48 31"><use href="#logo999"/></svg>Работа</button>'+
-   '<nav class="nav"><a class="on" data-go="home">Вакансии</a><a data-stub="резюме">Резюме</a><a data-stub="компании">Компании</a><a data-chipnav="ab">За рубежом</a><a data-map="nav">На карте</a></nav>'+
    '<span class="sp"></span><div class="entry"><button class="btn sec" data-cv>Создать CV</button><button class="btn pri" data-post>Разместить вакансию</button></div></div></header>';
 }
 
@@ -326,7 +325,6 @@ function snap(){var o={};KEYS.forEach(function(k){o[k]=S[k];});return o;}
 function render(keep){
   var hd=$('hdr');if(hd)hd.innerHTML=header();
   view.innerHTML=VIEWS[S.view]();if(!keep)window.scrollTo(0,0);
-  document.querySelectorAll('.nav a').forEach(function(a){a.classList.toggle('on',a.dataset.go==='home'&&['home','results','vacancy'].indexOf(S.view)>=0);});
   var hf=document.querySelector('[data-hfav]'),hm=document.querySelector('[data-hmsg]');if(hf)hf.classList.toggle('on',S.view==='favs');if(hm)hm.classList.toggle('on',S.view==='msgs');
   badge('nbFav',Object.keys(S.fav).length);badge('nbMsg',unread());
   renderSugg();
