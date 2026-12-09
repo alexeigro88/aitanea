@@ -708,7 +708,7 @@ function applySheet(id){
   openSheet('<div class="row"><h3>Откликнуться</h3><button data-close aria-label="Закрыть">'+ico('x')+'</button></div>'+
    '<p style="margin:0">'+esc(v.t)+' · '+esc(v.co)+'</p><div class="numbox"><span class="note">Отправим работодателю</span><b style="font-size:17px">Алексей Г. · +373 69 ••• •12</b></div>'+
    '<label class="letter"><span class="letter-h"><span>Сопроводительное письмо</span><small>необязательно</small></span><textarea id="letter" rows="4" maxlength="500" placeholder="Коротко о себе: опыт, когда готовы выйти, удобное время для звонка"></textarea><span class="letter-c" id="letterC">0 / 500</span></label>'+
-   '<button class="btn pri big" data-sendapply>Отправить отклик</button><span class="note">Имя и телефон уже есть в аккаунте</span>');
+   '<button class="btn pri big" data-sendapply>Отправить отклик</button>');
   var ta=document.getElementById('letter'),lc=document.getElementById('letterC');
   ta.addEventListener('input',function(){lc.textContent=ta.value.length+' / 500';});
 }
