@@ -162,7 +162,7 @@ function tile(v){
 // ---------- правая колонка ----------
 function wmap(){return '<button class="wmap" data-map="rail"><span class="pin" style="left:42px;top:40px">8</span><span class="pin" style="left:150px;top:122px">48</span><span class="pin" style="left:240px;top:36px">67</span><span class="pin" style="left:90px;top:130px">21</span><span class="cta">Вакансии на карте</span></button>';}
 function bemp(){return '<div class="bemp"><small>Работодателям</small><b>Ищете сотрудников?</b><p>Разместите вакансию за 2 минуты — кандидаты позвонят сами.</p><button class="btn pri" data-post>Разместить вакансию</button><a data-stub="база резюме">Найти в базе резюме</a></div>';}
-function ad600(){return '<div class="ad600"><div class="ah"><b>Реклама</b><span>300×600</span></div><div class="am"><p>Здесь может быть ваша реклама</p><button class="btn pri h32" data-buyad>Купить рекламу</button></div><i></i></div>';}
+function ad600(){return '<div class="ad600"><div class="ah"><b>Реклама</b><span>300×600</span></div><div class="am"><p>Здесь может быть ваша реклама</p><button class="btn pri" data-buyad>Купить рекламу</button></div><i></i></div>';}
 var TOPS=[['ЕС','Евро Старт',79,'#dc2626'],['БТ','Биржа Труда',68,'#0369a1'],['АР','Агентство Работы',59,'#1f2937'],['ТС','Труд Сервис',54,'#111827'],['ВТ','Вектор Транс',31,'#e11d48']];
 function rail(top){
   return '<aside class="rail">'+(top||'')+wmap()+bemp()+ad600()+
@@ -294,6 +294,7 @@ function vacancy(){
   h+='<section class="vsec"><h3>Требования к кандидату</h3><dl class="vdl"><dt>Образование</dt><dd>Не требуется или не указано</dd><dt>Опыт работы</dt><dd>'+(exp?esc(exp.replace('Опыт ','')):(v.ne?'Нет опыта':'Не указан'))+'</dd><dt>Знание языков</dt><dd>Румынский, русский</dd><dt>Дополнительно</dt><dd>Вакансия напрямую от работодателя</dd></dl></section>';
   h+='<section class="vsec"><h3>Спросить работодателя</h3><div class="fchips">'+['Какой график работы?','Какая зарплата?','Можно без опыта?','Где находится место работы?'].map(function(q){return '<button class="chip" data-ask="'+q+'">'+q+'</button>';}).join('')+'</div></section>';
   h+='<section class="vsec author"><span class="lg">'+esc(v.co.charAt(0))+'</span><div><div class="co big">'+esc(v.co)+(v.v?'<span class="ver">'+ico('verified','s16')+'Проверено</span>':'')+'</div>'+(v.cm?'<a class="more" data-co="'+esc(v.co)+'">'+esc(v.cm)+'</a>':'')+'</div><span class="sp"></span><a class="report" data-report>Пожаловаться</a></section>';
+  h+='<div class="adnative"><b>Здесь может быть ваша реклама</b><button class="btn pri" data-buyad>Купить рекламу</button></div>';
   var key=(S.back==='results'&&S.p)?S.p:v.p;
   var same=V.filter(function(x){return x.id!==v.id&&x.p===key&&!x.hide;}),rel=V.filter(function(x){return x.id!==v.id&&x.p!==key&&!x.hide&&(REL[key]||[]).indexOf(x.p)>=0;});
   var sim=same.concat(rel);if(sim.length<3)sim=sim.concat(HOMEIDS.map(vOf).filter(function(x){return x.id!==v.id&&sim.indexOf(x)<0;}));
