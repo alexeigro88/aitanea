@@ -296,24 +296,7 @@ main h1{line-height:1.14}
 .me a:hover::after{transform:scaleX(1)}
 .me a:focus{outline:none}.me a:focus-visible{box-shadow:0 0 0 3px rgba(143,176,255,.45)}
 .st .bar{margin:0}
-
-/* первый экран: обзор без кнопок, удобнее читать */
-.lead{max-width:1000px}
-.wrap>.bar{margin-top:clamp(4px,1.6vh,16px)}
-.bar h2{font-size:clamp(18px,2.6vh,24px)}
-#grid .card{gap:0}
-#grid .facts{margin-bottom:0}
-#grid .card h3{display:flex;align-items:center;gap:12px}
-#grid .card h3::before{flex:none;width:32px;height:32px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700}
-#grid .card:nth-child(1) h3::before{content:"A"}
-#grid .card:nth-child(2) h3::before{content:"B"}
-#grid .card:nth-child(3) h3::before{content:"C"}
-.next{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.next .down{height:clamp(40px,5vh,48px);padding:0 20px;border:1px solid var(--line);border-radius:12px;font-size:16px;color:var(--text);background:var(--panel)}
-.next .down::after{display:none}
-.next .down:hover{border-color:var(--blue-h);color:var(--text)}
-.next .down span{color:var(--eyebrow)}
-.next small{font-size:15px;color:var(--soft)}
+.wrap>.bar{margin-top:clamp(12px,3.4vh,36px)}
 </style>
 </head>
 <body>
@@ -322,7 +305,7 @@ main h1{line-height:1.14}
 
   <div class="head">
     <h1>Главная «Работы»: три гипотезы, <br>которые можно потрогать</h1>
-    <p class="lead">Разобрал сайт и приложение 999, нашёл, где люди теряются по пути к вакансии, и предложил три гипотезы с метриками. Каждую можно открыть в Figma или потрогать в прототипе — ссылки в конце страницы.</p>
+    <p class="lead">Разобрал сайт и приложение 999, нашёл, где люди теряются по пути к вакансии, и предложил три гипотезы с метриками. Каждую можно открыть в Figma или потрогать в прототипе.</p>
   </div>
 
 
@@ -332,10 +315,8 @@ main h1{line-height:1.14}
 
   <div class="grid" id="grid"></div>
 
-  <div class="next"><a class="down" href="#story">Как я пришёл к этим гипотезам <span>↓</span></a><small>Сначала — путь от проблемы к гипотезам, в конце — прототипы и макеты</small></div>
-
   <div class="foot">
-    <span></span>
+    <a class="down" href="#story">Как я пришёл к этим гипотезам <span>↓</span></a>
     <span>Alexei Grosul · Product Designer · декабрь 2026</span>
   </div>
 </main>
