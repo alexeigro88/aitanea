@@ -13,79 +13,94 @@
 <div class="dim" id="dim"></div><div class="modal" id="modal" role="dialog" aria-modal="true"></div><div class="toast" id="toast" role="status"></div>
 <aside class="hpanel" id="hp" aria-label="Панель прототипа"><div class="hp-top"><b>Панель прототипа</b><button id="hpClose" aria-label="Закрыть панель">✕</button></div>
 <section class="hcard" id="hp-about"><h1>B · Контакт не теряется</h1><p>После звонка спрашиваем «Как прошёл звонок?» — и звонок оставляет след.</p><dl class="facts"><div><dt>Метрика</dt><dd>≥25% ответов на шторку<div class="mlive" id="mlive"></div></dd></div><div><dt>Видна за дни</dt><dd>Доля ответов «Как прошёл звонок?»</dd></div><div><dt>Не должно упасть</dt><dd>Число звонков</dd></div><div><dt>Проверка</dt><dd>Шторка на Android, 2 недели → «Мои контакты» при ≥25%</dd></div></dl></section>
-<section class="hcard" id="hp-tasks"><div class="ph">Попробуйте</div><ol class="tasks" id="tasks"><li data-t="call">«Телефон» в карточке вакансии</li><li data-t="vacphone">«Телефон» на странице вакансии</li><li data-t="ok">«Договорились?» → «Да»</li><li data-t="no">«Договорились?» → «Нет»</li><li data-t="contacts">Открыть все контакты</li><li data-t="apply1">Отклик в один клик</li></ol></section>
+<section class="hcard" id="hp-tasks"><div class="ph">Попробуйте</div><ol class="tasks" id="tasks"><li data-t="call">Позвонить и ответить «Как прошёл звонок?»</li><li data-t="vacphone">«Телефон» на странице вакансии</li><li data-t="ok">«Договорились» — итог звонка</li><li data-t="cb">«Перезвонить позже»</li><li data-t="no">«Нет» / «Не подошло»</li><li data-t="contacts">Открыть «Мои контакты»</li><li data-t="trace">Вакансия помнит звонок</li><li data-t="apply1">Отклик: имя и телефон уже из аккаунта</li></ol></section>
 <section class="hcard grow" id="hp-log"><div class="ph">События аналитики</div><div class="log" id="log"><div>Здесь появятся события — как в мобильном прототипе</div></div></section></aside>
 <script>
-// B · Контакт не теряется — «Мои контакты» на главной (макет D · B-1, блок 130:11160) и вопрос «Договорились?» в карточке контакта
+// B · Контакт не теряется — «Мои контакты» (макет D · B-1, 130:11160), опрос «Как прошёл звонок?» (как шторка мобильного B, 128:13748)
 (function(){
 var D=function(){return window.__D;};
-// контакты из макета: вопрос, итог, напоминание. Даты — только те, что есть в макете.
+// контакты из макета: вопрос, итог, напоминание. Дат и времени, которых нет в макете, не показываем.
 var CT=[
   {k:'c1',vid:1,st:'pend',when:'Вы звонили вчера',title:'Водитель кат. C · Вектор Транс'},
   {k:'c2',vid:null,st:'ok',when:'Вы звонили 5 декабря',title:'Кладовщик · Метпром'},
   {k:'c3',vid:6,st:'na',when:'Не дозвонились вчера',title:'Перезвонить в «Склад Плюс»'}
 ];
-var SV={shown:1,ans:0};
+var STL={pend:'Вы звонили',ok:'Договорились о встрече',cb:'Перезвонить позже',na:'Не дозвонились',no:'Не подошло',ap:'Отклик отправлен'};
+var SV={shown:0,ans:0},SVC=0,SVID=null;
 function ctOf(vid){return CT.filter(function(c){return c.vid===vid;})[0];}
+function ctSet(vid,st){var d=D(),c=ctOf(vid),v=d.vOf(vid);if(!c){c={k:'v'+vid,vid:vid,title:v.t+' · '+v.co};CT.unshift(c);}c.st=st;c.when=st==='ap'?'Вы откликнулись':'Вы звонили';if(st==='na')c.title='Перезвонить в «'+v.co+'»';else c.title=v.t+' · '+v.co;return c;}
 function metricB(){var el=document.getElementById('mlive');if(!el)return;var d=D(),p=SV.shown?Math.round(SV.ans/SV.shown*100):0;
   el.className='mlive'+(SV.shown&&p>=25?' pass':'');
-  el.innerHTML='<div class="bar2"><i style="width:'+p+'%"></i><u></u></div><span>Сейчас '+p+'% · '+SV.ans+' из '+SV.shown+' '+d.plural(SV.shown,'вопроса','вопросов','вопросов')+'</span>';}
+  el.innerHTML='<div class="bar2"><i style="width:'+p+'%"></i><u></u></div><span>'+(SV.shown?'Сейчас '+p+'% · '+SV.ans+' из '+SV.shown+' '+d.plural(SV.shown,'звонка','звонков','звонков'):'Позвоните, чтобы увидеть долю ответов')+'</span>';}
+function phoneBtn(vid){var d=D();return d.S.phone[vid]?'<button class="btn h36 phone-on" data-dial="'+vid+'">'+d.phoneNum(vid)+'</button>':'<button class="btn h36 sec" data-phone="'+vid+'">Телефон</button>';}
 function ctCard(c){
-  var d=D(),e=d.esc,h='';
-  if(c.st==='na'){
-    return '<div class="ctc rem"'+(c.vid?' data-ctv="'+c.vid+'"':'')+'><span class="cs">'+e(c.when)+'</span><span class="ct">'+e(c.title)+'</span><div class="cr">'+
-      (d.S.phone[c.vid]?'<button class="btn h36 phone-on" data-phone="'+c.vid+'">'+d.phoneNum(c.vid)+'</button>':'<button class="btn h36 sec" data-phone="'+c.vid+'">Телефон</button>')+'</div></div>';}
-  var st={pend:['',e(c.when)],ok:[' ok','Договорились о встрече'],no:['','Не договорились'],ap:['','Отклик отправлен']}[c.st];
-  h='<div class="ctc"'+(c.vid?' data-ctv="'+c.vid+'"':'')+'><span class="cs'+st[0]+'">'+st[1]+'</span><span class="ct">'+e(c.title)+'</span>';
+  var d=D(),e=d.esc,h,at=c.vid?' data-ctv="'+c.vid+'"':'';
+  if(c.st==='na'||c.st==='cb')
+    return '<div class="ctc rem"'+at+'><span class="cs">'+e(c.st==='cb'?'Перезвонить позже':c.when)+'</span><span class="ct">'+e(c.title)+'</span><div class="cr">'+phoneBtn(c.vid)+'</div></div>';
+  var st={pend:['',e(c.when)],ok:[' ok',STL.ok],no:['',STL.no],ap:['',STL.ap]}[c.st];
+  h='<div class="ctc"'+at+'><span class="cs'+st[0]+'">'+st[1]+'</span><span class="ct">'+e(c.title)+'</span>';
   if(c.st==='pend')h+='<div class="cr"><span>Договорились?</span><button class="btn h36 sec" data-yes="'+c.k+'">Да</button><button class="btn h36 neutral" data-no="'+c.k+'">Нет</button></div>';
-  else h+='<div class="cr"><span class="cm">'+e(c.st==='ap'?'Ответ придёт в «Сообщения»':c.when)+'</span></div>';
+  else h+='<div class="cr"><span class="cm">'+e(c.st==='ap'?'Ответ придёт в «Сообщения»':c.st==='no'?'Скрыли из подборок':c.when)+'</span></div>';
   return h+'</div>';
 }
 function allW(n){return 'Все '+n+' '+D().plural(n,'контакт','контакта','контактов');}
 function block(){return '<section class="ctb"><div class="ttl"><h2>Мои контакты</h2><a data-contacts>'+allW(CT.length)+'</a></div><div class="ctrow">'+CT.slice(0,3).map(ctCard).join('')+'</div></section>';}
+function hidden(){return CT.filter(function(c){return c.st==='no'&&c.vid;}).map(function(c){return c.vid;});}
 function contacts(){
-  var d=D();
-  return '<div class="body"><main class="main"><div class="pghead"><h1>Мои контакты</h1><p>Вакансии, куда вы звонили или откликались. Ответы видите только вы.</p></div>'+
-   '<section class="ctb"><div class="ttl"><h2>'+allW(CT.length)+'</h2><a data-go="home">На главную</a></div><div class="ctrow">'+CT.map(ctCard).join('')+'</div></section>'+
-   '<section class="feed">'+d.feedHead('Для вас','Похоже на вакансии, куда вы звонили')+[1,2,22].map(d.vOf).map(d.card).join('')+'</section></main>'+d.rail()+'</div>';
+  var d=D();d.done('contacts');
+  return d.pageWrap('Мои контакты','Звонки и отклики с итогом. Ответы видите только вы.',
+   '<section class="ctb"><div class="ttl"><h2>'+allW(CT.length)+'</h2></div><div class="ctrow">'+CT.map(ctCard).join('')+'</div></section>'+
+   '<section class="feed"><div class="fhead"><h2>Для вас</h2><span class="fsub">Похоже на вакансии, куда вы звонили</span></div>'+[1,2,22].filter(function(id){return hidden().indexOf(id)<0;}).map(d.vOf).map(d.card).join('')+'</section>');
 }
-function answer(k,st){var c=CT.filter(function(x){return x.k===k;})[0];if(!c||c.st!=='pend')return;
-  var d=D();c.st=st;SV.ans++;
-  d.ev('ответ с главной',st==='ok'?'договорились':'не договорились');
-  d.done(st);metricB();
-  d.toast('Ответ сохранён в «Моих контактах»');d.render(true);}
+// опрос после звонка: варианты — как в мобильной шторке; без выбора дат и времени (их нет в макетах)
+function survey(vid,neg){
+  var d=D(),v=d.vOf(vid);SVID=vid;
+  var opts=[['ok','Договорились о встрече','pri'],['cb','Перезвонить позже','sec'],['na','Не дозвонился','sec'],['no','Не подошло','neutral']].filter(function(o){return !neg||o[0]!=='ok';});
+  d.openModal('<div class="mh"><div><h3>'+(neg?'Что не так?':'Как прошёл звонок?')+'</h3><p>'+d.esc(v.co)+' · '+d.esc(v.t)+'</p></div><button class="x" data-skip aria-label="Закрыть">'+d.ico('x')+'</button></div>'+
+   '<div class="macts">'+opts.map(function(o){return '<button class="btn '+o[2]+'" data-ans="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div>'+
+   '<button class="link-m" data-skip>Пропустить</button><p class="mhint">Ответ видите только вы. Звонок сохранится в «Моих контактах».</p>','survey');
+}
+function answered(st){
+  var d=D();if(!SVC){SV.ans++;SVC=1;}ctSet(SVID,st);
+  d.ev('ответ на шторку',STL[st]);if(st==='ok')d.done('ok');if(st==='cb')d.done('cb');if(st==='no')d.done('no');d.done('call');metricB();d.closeModal();
+  d.toast(st==='no'?'Понятно. Больше не покажем эту вакансию в подборках':'Сохранили в «Моих контактах»',st==='no'?null:['Открыть',function(){d.go('contacts');}]);d.render(true);
+}
 window.HYPX={
   POPHOME:true,
   HDRX:function(){return '<button class="hbtn" data-contacts>Мои контакты <small>'+CT.length+'</small></button>';},
   HOMEMAIN:block,
   FEEDTITLE:function(){return ['Для вас','Похоже на вакансии, куда вы звонили'];},
+  FEEDX:function(l){var h=hidden();return l.filter(function(v){return h.indexOf(v.id)<0;});},
+  CARDMID:function(v){var c=ctOf(v.id);if(!c)return '';var t={pend:'Вы звонили — договорились?',ok:'Договорились о встрече',cb:'Перезвонить позже',na:'Не дозвонились — набрать ещё раз',no:'Не подошло',ap:'Отклик отправлен, ждём ответа'}[c.st];return '<div class="trace '+c.st+'">'+t+'</div>';},
+  VACX:function(v){var c=ctOf(v.id),d=D();if(!c)return '';d.done('trace');
+    var det=c.st==='pend'?'Договорились?':c.st==='ap'?'Ждём ответа работодателя — он придёт в «Сообщения»':STL[c.st];
+    return '<div class="vtrace '+c.st+'"><b>'+(c.st==='ap'?'Вы откликнулись':c.when)+'</b><span>'+det+'</span>'+(c.st==='pend'?'<div class="cr"><button class="btn h36 sec" data-yes="'+c.k+'">Да</button><button class="btn h36 neutral" data-no="'+c.k+'">Нет</button></div>':c.st!=='ap'?'<button class="link-m" data-resurvey="'+v.id+'">Изменить итог</button>':'')+'</div>';},
   VACRAIL:function(){return '<div class="hint1"><b>Неудобно звонить?</b><span>Откликнитесь в одно касание — имя и телефон уже есть в аккаунте.</span></div>';},
   VIEWSX:{contacts:contacts},
-  ONPHONE:function(id){
-    var d=D(),c=ctOf(id),v=d.vOf(id);
-    if(d.S.view==='vacancy')d.done('vacphone');
-    if(c&&c.st==='na'){c.st='pend';c.when='Вы смотрели телефон';}
-    else if(!c){CT.unshift({k:'v'+id,vid:id,st:'pend',when:'Вы смотрели телефон',title:v.t+' · '+v.co});}
-    else return;
-    SV.shown++;metricB();
-    d.toast('Вопрос «Договорились?» — в «Моих контактах»',['Открыть',function(){d.done('contacts');d.go('contacts');}]);
-    var hb=document.querySelector('.hbtn small');if(hb)hb.textContent=CT.length;
-    if(d.S.view==='home'||d.S.view==='contacts')d.render(true);
-  },
-  ONAPPLY:function(id){var d=D(),v=d.vOf(id),c=ctOf(id);if(c)c.st='ap';else CT.unshift({k:'a'+id,vid:id,st:'ap',when:'',title:v.t+' · '+v.co});d.done('apply1');},
+  ONPHONE:function(id){var d=D();if(d.S.view==='vacancy')d.done('vacphone');},
+  // «набрать» показанный номер: как в мобильном — после возврата со звонка спрашиваем «Как прошёл звонок?»
+  ONDIAL:function(id){var d=D(),v=d.vOf(id);if(!ctOf(id)||ctOf(id).st!=='ok')ctSet(id,'pend');
+    d.toast('Звоним в «'+v.co+'»… Прототип: звонок не совершается');
+    setTimeout(function(){d.ev('возврат в приложение после звонка');SV.shown++;SVC=0;d.ev('шторка показана','вакансия '+id);metricB();survey(id);d.render(true);},1500);return true;},
+  ONAPPLY:function(id){var c=ctOf(id);if(!c||c.st==='pend')ctSet(id,'ap');D().done('apply1');},
+  ONDIM:function(){if(SVID&&document.querySelector('.modal.survey.on')){D().ev('шторка пропущена','контакт ждёт ответа');}},
   HYP:function(t,dd,e){
     var d=D();
-    if(dd.yes){e.stopPropagation();answer(dd.yes,'ok');return true;}
-    if(dd.no){e.stopPropagation();answer(dd.no,'no');return true;}
-    if(dd.contacts!==undefined){d.done('contacts');d.go('contacts');return true;}
-    if(dd.ctv&&!e.target.closest('button')){d.S.vac=+dd.ctv;d.ev('просмотр вакансии','вакансия '+dd.ctv+' · из «Моих контактов»');d.go('vacancy');return true;}
+    if(dd.ans){answered(dd.ans);return true;}
+    if(dd.skip!==undefined){d.closeModal();d.ev('шторка пропущена','контакт ждёт ответа');metricB();d.render(true);return true;}
+    if(dd.resurvey){SVC=1;survey(+dd.resurvey);return true;}
+    if(dd.yes){e.stopPropagation();var c=CT.filter(function(x){return x.k===dd.yes;})[0];SVC=1;d.ev('ответ с главной','договорились');
+      if(c.vid){SVID=c.vid;answered('ok');}else{c.st='ok';d.done('ok');d.render(true);}return true;}
+    if(dd.no){e.stopPropagation();var c2=CT.filter(function(x){return x.k===dd.no;})[0];SVC=1;d.ev('ответ с главной','не договорились');
+      if(c2.vid)survey(c2.vid,1);else{c2.st='no';d.render(true);}return true;}
+    if(dd.contacts!==undefined){d.go('contacts');return true;}
+    if(dd.ctv&&!e.target.closest('button')){d.S.vac=+dd.ctv;d.ev('просмотр вакансии','вакансия '+dd.ctv);d.go('vacancy');return true;}
     return false;
   },
   TASKX:function(t){
     var d=D();
-    if(t==='vacphone'){d.S.vac=1;d.go('vacancy');d.toast('Нажмите «Телефон» в правой колонке');return true;}
-    if(t==='contacts'){d.go('home');d.toast('Нажмите «Мои контакты» в шапке или «Все контакты» на главной');return true;}
-    var tip={call:'Нажмите «Телефон» в любой карточке ленты',ok:'Нажмите «Да» в карточке «Мои контакты»',no:'Нажмите «Нет» в карточке «Мои контакты»',apply1:'Нажмите «Отклик» — имя и телефон уже есть в аккаунте'}[t];
+    if(t==='vacphone'||t==='trace'){d.S.vac=1;d.go('vacancy');d.toast(t==='trace'?'На странице вакансии видно: вы звонили — договорились?':'Нажмите «Телефон» в правой колонке, затем на номер');return true;}
+    var tip={call:'Нажмите «Телефон» в карточке, затем на номер — после звонка спросим, как он прошёл',ok:'Нажмите «Да» в карточке «Мои контакты» или «Договорились о встрече» после звонка',cb:'Позвоните и выберите «Перезвонить позже»',no:'Нажмите «Нет» в карточке «Мои контакты»',contacts:'Нажмите «Мои контакты» в шапке',apply1:'Нажмите «Отклик» — имя и телефон уже есть в аккаунте'}[t];
     d.go('home');if(tip)d.toast(tip);return true;
   },
   INITX:function(){setTimeout(metricB,0);}

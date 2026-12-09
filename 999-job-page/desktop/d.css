@@ -385,3 +385,99 @@ p,h1,h2,h3,h4{margin:0}
 .ctc .cr .cm{align-self:flex-start}
 .vc{padding:19px 23px}
 .vt-card{padding:15px}
+
+/* поле поиска: крестик сброса (по просьбе, в макете его нет) */
+.fld .fx{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--text-secondary);flex:none;margin-right:-4px}
+.fld .fx:hover{background:#e4e4ea;color:var(--text-primary)}
+/* окно «Все фильтры»: оболочка как у окна подписки 84:12995, чипы как быстрые фильтры, выбранный — как «Раз в день» */
+.btn .fcnt{font-style:normal;min-width:20px;height:20px;border-radius:10px;background:var(--bg-brand);color:#fff;font-size:12px;line-height:20px;text-align:center;padding:0 6px;font-weight:600}
+.modal.fmodal{width:720px;border-radius:12px;padding:0;gap:0;max-height:calc(100vh - 64px);overflow:hidden;box-shadow:none}
+.modal.fmodal .mh{padding:20px 24px 16px;border-bottom:1px solid var(--border-subtle)}
+.modal.fmodal .mh h3{font-size:20px;line-height:24px;font-weight:700}
+.fbody{overflow-y:auto;padding:20px 24px 24px;display:flex;flex-direction:column;gap:24px}
+.fsec{display:flex;flex-direction:column;gap:8px}
+.fsec>span{font-size:14px;line-height:20px;font-weight:500;color:var(--text-secondary)}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchips .chip .ic{margin-left:-4px}
+.fbar{display:flex;justify-content:space-between;gap:12px;padding:16px 24px;border-top:1px solid var(--border-default);background:#fff}
+.fbar .btn.pri{min-width:240px}
+.btn[disabled]{opacity:.5;cursor:default}
+.dim.fmodal{background:rgba(0,0,0,.45)}
+
+/* окно отклика (как шторка «Откликнуться» в мобильном; оболочка — как окно 84:12995) */
+.modal.apply{width:520px;border-radius:12px;padding:24px;gap:16px;box-shadow:none}
+.modal.apply .mh{align-items:flex-start}
+.modal.apply .mh>div{flex:1;display:flex;flex-direction:column;gap:4px}
+.modal.apply .mh p,.modal .mh p{font-size:14px;line-height:20px;color:var(--text-secondary)}
+.dim.apply,.dim.survey{background:rgba(0,0,0,.45)}
+.numbox{background:var(--bg-subtle);border:1px solid var(--border-subtle);border-radius:8px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.numbox small{font-size:12px;line-height:16px;font-weight:500;color:var(--text-secondary)}
+.numbox b{font-size:16px;line-height:22px;font-weight:600}
+.letter{display:flex;flex-direction:column;gap:8px}
+.letter-h{display:flex;justify-content:space-between;font-size:14px;line-height:20px;font-weight:500;color:var(--text-secondary)}
+.letter-h small{font-weight:400;color:var(--text-muted);font-size:14px}
+.letter textarea{width:100%;resize:vertical;min-height:120px;border:0;border-radius:8px;background:var(--bg-muted);padding:12px 16px;font:400 16px/22px var(--f);color:var(--text-primary);outline:none}
+.letter textarea:focus{box-shadow:inset 0 0 0 1.5px var(--border-brand)}
+.letter textarea::placeholder{color:var(--text-muted)}
+.letter-c{align-self:flex-end;font-size:12px;line-height:16px;color:var(--text-muted)}
+.macts.row{flex-direction:row}.macts.row .btn{flex:1}
+/* меню сортировки */
+.sortw{position:relative}
+.sortm{position:absolute;right:0;top:42px;z-index:20;background:#fff;border:1px solid var(--border-default);border-radius:12px;padding:4px 0;box-shadow:0 8px 24px rgba(23,26,33,.12);min-width:280px}
+.sortm button{display:flex;align-items:center;justify-content:space-between;width:100%;height:44px;padding:0 16px;font-size:16px;line-height:22px}
+.sortm button:hover,.sortm button.on{background:var(--bg-brand-soft)}
+.sortm button.on{color:var(--text-brand);font-weight:500}
+.btn.ghost-l{color:var(--text-brand);padding:0 12px}
+.btn.ghost-l:hover{background:var(--bg-brand-soft)}
+.btn.phone-on:hover{border-color:var(--text-brand);color:var(--text-brand)}
+.ibtn.on{background:var(--bg-brand-soft);color:var(--text-brand)}
+/* страница вакансии: дополнения из мобильного прототипа */
+.crumbs{display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;color:var(--text-secondary);margin-bottom:-16px}
+.crumbs a{color:var(--text-brand)}.crumbs a:hover{text-decoration:underline}
+.crumbs .ic{color:var(--text-muted)}
+.vt-h{display:flex;align-items:flex-start;gap:12px}.vt-h h1{flex:1}
+.vt-a{display:flex;gap:4px;align-items:center}
+button.pay2{display:inline-flex;align-items:center;gap:4px}
+button.pay2 .ic{color:var(--text-secondary);transition:transform .15s}button.pay2.open .ic{transform:rotate(180deg)}
+.vh-per{font-size:14px;line-height:20px;color:var(--text-secondary);margin-top:2px}
+.vdl{display:grid;grid-template-columns:200px 1fr;gap:8px 16px;margin:0;font-size:16px;line-height:22px}
+.vdl dt{color:var(--text-secondary)}.vdl dd{margin:0}
+.vsec.author{flex-direction:row;align-items:center;gap:12px;border:1px solid var(--border-default);border-radius:12px;padding:15px}
+.vsec.author .lg,.thread .lg{width:44px;height:44px;border-radius:8px;background:var(--bg-brand-soft);color:var(--text-brand);display:grid;place-items:center;font-weight:600;font-size:18px;flex:none}
+.vsec.author>div{display:flex;flex-direction:column;gap:2px}
+.vsec.author .sp{flex:1}
+.report{font-size:14px;line-height:20px;color:var(--text-danger)}
+/* сообщения и пустые состояния */
+.threads{display:flex;flex-direction:column;border:1px solid var(--border-default);border-radius:12px;overflow:hidden}
+.thread{display:flex;align-items:center;gap:12px;padding:15px 16px;border-bottom:1px solid var(--border-subtle);text-align:left}
+.thread:last-child{border-bottom:0}.thread:hover{background:var(--bg-subtle)}
+.thread>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.thread b{font-size:16px;line-height:22px;font-weight:600;display:flex;gap:8px;align-items:center}
+.thread em{font-style:normal;font-size:12px;line-height:16px;font-weight:500;color:var(--text-success);background:var(--bg-success-soft,#e7f6ec);border-radius:6px;padding:2px 8px}
+.thread span{font-size:14px;line-height:20px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thread small{font-size:12px;line-height:16px;color:var(--text-muted)}
+.empty>.ic{width:32px;height:32px;color:var(--text-muted)}
+/* B: след звонка и опрос */
+.trace{align-self:flex-start;font-size:14px;line-height:20px;font-weight:500;border-radius:8px;padding:4px 10px;background:var(--bg-brand-soft);color:var(--text-brand)}
+.trace.ok{background:#e7f6ec;color:var(--text-success)}
+.trace.no{background:var(--bg-muted);color:var(--text-secondary)}
+.vtrace{border-radius:12px;padding:16px;background:var(--bg-brand-soft);display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.vtrace.ok{background:#e7f6ec}.vtrace.no{background:var(--bg-muted)}
+.vtrace b{font-size:16px;line-height:22px;font-weight:600}
+.vtrace span{font-size:14px;line-height:20px;color:var(--text-secondary)}
+.vtrace .cr{display:flex;gap:8px;margin-top:6px}
+.link-m{font-size:14px;line-height:20px;color:var(--text-brand);font-weight:500;align-self:center}
+.vtrace .link-m{align-self:flex-start;margin-top:4px}
+.link-m:hover{text-decoration:underline}
+.modal.survey{width:440px;border-radius:12px;padding:24px 16px;gap:16px;box-shadow:none}
+.modal.survey .mh{align-items:flex-start}.modal.survey .mh>div{flex:1;display:flex;flex-direction:column;gap:4px}
+/* C: «Мои поиски» */
+.ms{background:var(--bg-brand-soft);border-radius:12px;padding:20px 24px;display:flex;align-items:center;gap:24px}
+.ms>div:first-child{flex:1;display:flex;flex-direction:column;gap:4px}
+.ms small{font-size:12px;line-height:16px;font-weight:500;color:var(--text-secondary)}
+.ms b{font-size:16px;line-height:22px;font-weight:600}
+.ms .acts{display:flex;gap:8px}
+button.ava{cursor:pointer}
+/* окна не заходят под полосу прототипа */
+.modal{top:calc(50% + var(--strip)/2);max-height:calc(100vh - var(--strip) - 48px)}
+.modal.fmodal{max-height:calc(100vh - var(--strip) - 48px)}

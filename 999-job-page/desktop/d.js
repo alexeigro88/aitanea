@@ -19,6 +19,7 @@ document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="
  '<symbol id="i-verified" viewBox="0 0 14 14"><path d="m4.96 7 1.46 1.46 2.62-2.92M7 1.17 8.4 2.33l1.8-.17.6 1.75 1.57.93-.58 1.75.58 1.75-1.57.93-.6 1.75-1.8-.17L7 12.83l-1.4-1.16-1.8.17-.6-1.75-1.57-.93.58-1.75-.58-1.75 1.57-.93.6-1.75 1.8.17z"/></symbol>'+
  '<symbol id="i-grid4" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>'+
  '<symbol id="i-list" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></symbol>'+
+ '<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></symbol>'+
  '<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>'+
  '<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>'+
  '<symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="14" rx="2"/><path d="M3 9.5h18M15.5 14.5h2"/></symbol>'+
@@ -80,6 +81,10 @@ var FACT={zp:0.62,ne:0.34,rm:0.07};
 var FSCHED=[['full','Полный день',.58],['shift','Сменный',.27],['flex','Гибкий',.1],['rm','Удалённо',FACT.rm]];
 var FEMP=[['full','Полная',.7],['part','Частичная',.18],['side','Подработка',.12]];
 var FCITY=[['Вся Молдова',1],['Кишинёв',.71],['Бельцы',.08],['Другие города',.16],['За рубежом',.05]];
+var FPAY=[['Любая',1],['от 8 000',.82],['от 12 000',.55],['от 15 000',.3],['от 20 000',.14]];
+var FEXP=[['Любой',1],['Без опыта',FACT.ne],['1–3 года',.41],['Больше 3 лет',.25]];
+var FDATE=[['За всё время',1],['Сегодня',.06],['За 3 дня',.17],['За неделю',.35]];
+var FRUB=[['Все рубрики',4896],['Транспорт',1304],['Продажи',427],['Производство',401],['HoReCa, кухня',268],['Офис, колл-центр',214],['Бухгалтерия, финансы',132],['Охрана',96]];
 function fdef(){return {city:0,pay:0,exp:0,sched:{},emp:{},date:0};}
 
 // ---------- состояние ----------
@@ -116,7 +121,7 @@ function header(){
    '<button class="ibtn" data-hfav aria-label="Избранное">'+ico('heart')+'<i class="nb" id="nbFav" hidden></i></button>'+
    '<button class="ibtn" data-stub="уведомления" aria-label="Уведомления">'+ico('bell')+'</button>'+
    '<button class="ibtn" data-hmsg aria-label="Сообщения">'+ico('chat')+'<i class="nb" id="nbMsg" hidden></i></button>'+
-   '<span class="wallet">'+ico('wallet')+'0 MDL</span><span class="ava" aria-label="Аккаунт">ИП</span></div></div>'+
+   '<span class="wallet">'+ico('wallet')+'0 MDL</span><button class="ava" data-ava aria-label="Аккаунт">ИП</button></div></div>'+
    '<div class="hdr-m"><button class="brand" data-go="home"><svg viewBox="0 0 48 31"><use href="#logo999"/></svg>Работа</button>'+
    '<nav class="nav"><a class="on" data-go="home">Вакансии</a><a data-stub="резюме">Резюме</a><a data-stub="компании">Компании</a><a data-chipnav="ab">За рубежом</a><a data-map="nav">На карте</a></nav>'+
    '<span class="sp"></span><div class="entry"><button class="btn sec" data-cv>Создать CV</button><button class="btn pri" data-post>Разместить вакансию</button></div></div></header>';
@@ -129,7 +134,7 @@ function tagHtml(x){return '<span class="tag'+(x==='Без опыта'?' ok':'')
 function actBtns(v,big){
   var ap=S.applied[v.id];
   var a=ap?'<button class="btn done'+(big?' wide':' w200')+'" data-apply="'+v.id+'">Отклик отправлен</button>':'<button class="btn pri'+(big?' wide':' w200')+'" data-apply="'+v.id+'">Отклик</button>';
-  var p=S.phone[v.id]?'<button class="btn phone-on'+(big?' wide':'')+'" data-phone="'+v.id+'">'+phoneNum(v.id)+'</button>':'<button class="btn sec'+(big?' wide':'')+'" data-phone="'+v.id+'">Телефон</button>';
+  var p=S.phone[v.id]?'<button class="btn phone-on'+(big?' wide':'')+'" data-dial="'+v.id+'" title="Позвонить">'+phoneNum(v.id)+'</button>':'<button class="btn sec'+(big?' wide':'')+'" data-phone="'+v.id+'">Телефон</button>';
   return a+p;
 }
 function payHtml(v){return v.pay?'<div class="pay">'+esc(v.pay)+' <small>'+esc(v.per)+'</small></div>':'<div class="pay none">Зарплата не указана</div>';}
@@ -182,10 +187,16 @@ function vOf(id){return V.filter(function(x){return x.id===id;})[0];}
 // ---------- фильтры (та же модель, что в мобильном) ----------
 var CHIPS=[['zp','Зарплата указана','1 240'],['ne','Без опыта'],['rm','Удалённо'],['sh','Сменный график'],['side','Подработка'],['ab','За рубежом','1 620']];
 function filterV(list){var c=S.chips;return list.filter(function(v){return (!c.zp||v.zp)&&(!c.ne||v.ne)&&(!c.rm||v.rm)&&(!c.sh||v.sh)&&(!c.side||v.side)&&(!c.ab||v.ab);});}
-function scaled(n){var c=S.chips;if(c.zp)n*=FACT.zp;if(c.ne)n*=FACT.ne;
-  var sch=(c.sh?FSCHED[1][2]:0)+(c.rm?FSCHED[3][2]:0);if(sch)n*=Math.min(1,sch);
-  if(c.side)n*=FEMP[2][2];if(c.ab)n*=FCITY[4][1];return Math.max(0,Math.round(n));}
-function activeFilters(){var c=S.chips,k,n=0;for(k in c)n+=c[k]?1:0;return n+(S.rubric?1:0);}
+// быстрые фильтры и окно «Все фильтры» — одно состояние: «Сменный график» = график «Сменный», «Подработка» = занятость, «За рубежом» = город, «Без опыта» = опыт
+function fCity(){return S.chips.ab?4:(S.f.city===4?0:S.f.city);}
+function fExp(){return S.chips.ne?1:(S.f.exp===1?0:S.f.exp);}
+function schedOn(k){return k==='shift'?S.chips.sh:k==='rm'?S.chips.rm:S.f.sched[k];}
+function empOn(k){return k==='side'?S.chips.side:S.f.emp[k];}
+function fsum(list,on){var sel=list.filter(function(x){return on(x[0]);});return sel.length?Math.min(1,sel.reduce(function(a,x){return a+x[2];},0)):1;}
+function scaled(n){var c=S.chips,f=S.f;if(c.zp)n*=FACT.zp;n*=FEXP[fExp()][1];n*=fsum(FSCHED,schedOn);n*=fsum(FEMP,empOn);
+  n*=FCITY[fCity()][1]*FPAY[f.pay][1]*FDATE[f.date][1];return Math.max(0,Math.round(n));}
+function activeFilters(){var c=S.chips,f=S.f;return (c.zp?1:0)+(fExp()?1:0)+FSCHED.filter(function(x){return schedOn(x[0]);}).length+FEMP.filter(function(x){return empOn(x[0]);}).length+(fCity()?1:0)+(f.pay?1:0)+(f.date?1:0)+(S.rubric?1:0);}
+function resetF(){S.chips={zp:0,ne:0,rm:0,sh:0,side:0,ab:0};S.f=fdef();S.rubric=null;}
 function matchList(){var p=S.p,q=S.q.toLowerCase();
   var list=V.filter(function(v){return p?v.p===p:(!q||v.t.toLowerCase().indexOf(q)>=0||v.co.toLowerCase().indexOf(q)>=0);});
   if(!p&&!q)list=HOMEIDS.map(vOf).concat(V.filter(function(v){return HOMEIDS.indexOf(v.id)<0&&!v.hide;}));
@@ -204,11 +215,11 @@ function hero(mode){
   else if(res)h+='<h1>Работа в Молдове</h1><div class="hero-sub">'+vacW(n)+'</div>';
   else h+='<h1>Работа в Молдове</h1><div class="hero-sub"><span>5 423 вакансии и резюме</span><b>312 новых сегодня</b></div>';
   h+='</div><div class="tabs"><span class="tab on"><span>Вакансии<small>4 896</small></span><i></i></span><button class="tab" data-stub="резюме"><span>Резюме<small>527</small></span><i></i></button></div></div>';
-  h+='<div class="sbar"><div class="fields"><label class="fld q'+(S.sugOpen?' focus':'')+'" id="qbox">'+ico('search')+'<input id="q" autocomplete="off" placeholder="Профессия, должность или компания" value="'+esc(S.typed)+'">'+'</label>'+
+  h+='<div class="sbar"><div class="fields"><label class="fld q'+(S.sugOpen?' focus':'')+'" id="qbox">'+ico('search')+'<input id="q" autocomplete="off" placeholder="Профессия, должность или компания" value="'+esc(S.typed)+'">'+(S.typed?'<button class="fx" data-clear aria-label="Очистить поиск">'+ico('x','s16')+'</button>':'')+'</label>'+
      '<button class="fld region" data-stub="регион"><span>Кишинёв</span>'+ico('down','s16')+'</button><button class="fld salary" data-stub="зарплата"><span>Зарплата от</span>'+ico('down','s16')+'</button>'+
      '<button class="btn pri h48" data-submit>Показать '+vacW(res?n:(S.typed.trim()?rcountTyped():scaled(TOTAL)))+'</button>'+
      '<div class="sugg" id="sugg" hidden></div></div>';
-  h+='<div class="qf">'+CHIPS.map(function(c){return '<button class="chip'+(S.chips[c[0]]?' on':'')+'" data-chip="'+c[0]+'">'+c[1]+(c[2]?'<small>'+c[2]+'</small>':'')+'</button>';}).join('')+'<span class="sp"></span><button class="btn sec h40" data-allf>Все фильтры</button></div></div>';
+  h+='<div class="qf">'+CHIPS.map(function(c){return '<button class="chip'+(S.chips[c[0]]?' on':'')+'" data-chip="'+c[0]+'">'+c[1]+(c[2]?'<small>'+c[2]+'</small>':'')+'</button>';}).join('')+'<span class="sp"></span>'+(activeFilters()?'<button class="btn ghost-l h40" data-fclear>Сбросить</button>':'')+'<button class="btn sec h40" data-allf>Все фильтры'+(activeFilters()?'<i class="fcnt">'+activeFilters()+'</i>':'')+'</button></div></div>';
   if(!res&&X.RUBRICS!==false&&!X.POPHOME)h+='<div class="rubrics"><span>Рубрики:</span>'+RUBRICS.map(function(r,i){return '<a data-rub="'+i+'">'+r[0]+' <small>'+fmt(r[1])+'</small></a>';}).join('')+'<a data-allf>Все 12 рубрик</a></div>';
   else h+='<div class="rubrics"><span>Часто ищут:</span>'+POPQ.map(function(x){return '<a data-sq="'+x+'">'+x+'</a>';}).join('')+'</div>';
   return h+'</section>';
@@ -230,7 +241,8 @@ function renderSugg(){
 // ---------- лента и выдача ----------
 function feedHead(title,sub){
   return '<div class="fhead"><h2>'+title+'</h2>'+(sub?'<span class="fsub">'+sub+'</span>':'')+'<span class="sp"></span>'+
-   '<button class="sortc" data-sort>'+(S.sort==='pay'?'Сначала с большей зарплатой':'Сначала новые')+ico('down','s14')+'</button>'+
+   '<div class="sortw"><button class="sortc" data-sort aria-expanded="'+!!S.sortOpen+'">'+(S.sort==='pay'?'Сначала с большей зарплатой':'Сначала новые')+ico('down','s14')+'</button>'+
+   (S.sortOpen?'<div class="sortm" role="menu">'+[['new','Сначала новые'],['pay','Сначала с большей зарплатой']].map(function(o){return '<button role="menuitemradio" aria-checked="'+(S.sort===o[0])+'" class="'+(S.sort===o[0]?'on':'')+'" data-sortby="'+o[0]+'">'+o[1]+(S.sort===o[0]?ico('check','s16'):'')+'</button>';}).join('')+'</div>':'')+'</div>'+
    '<div class="vt" role="group" aria-label="Вид"><button class="'+(S.tile?'':'on')+'" data-viewmode="list" aria-label="Списком">'+ico('list','s16')+'</button><button class="'+(S.tile?'on':'')+'" data-viewmode="tile" aria-label="Плиткой">'+ico('grid4','s16')+'</button></div></div>';
 }
 var SAVEB='<div class="savesearch"><span class="bx">'+'<svg class="ic s22"><use href="#i-bell"/></svg>'+'</span><div class="tx"><b>Получайте новые вакансии по этому поиску</b><span>Пришлём в приложение или на e-mail — без регистрации резюме</span></div><button class="btn ghost" data-savesearch>Сохранить поиск</button></div>';
@@ -267,16 +279,21 @@ function results(){
 // ---------- страница вакансии D · B-2 ----------
 var REL={'водитель':['курьер'],'курьер':['водитель'],'кладовщик':['водитель'],'продавец':['оператор'],'оператор':['продавец'],'бухгалтер':['оператор'],'охранник':['кладовщик'],'повар':['продавец']};
 function vacancy(){
-  var v=vOf(S.vac);if(X.VACX)X.VACX(v);
-  var cond=v.cond||(v.desc===STD?STD.replace(/\.$/,'').split('. '):null);
-  var h='<div class="body vbody"><main class="main vmain"><section class="vtitle"><h1>'+esc(v.t)+'</h1>'+
+  var v=vOf(S.vac);
+  var cond=v.cond||(v.desc===STD?STD.replace(/\.$/,'').split('. '):null),trace=X.VACX?X.VACX(v):'';
+  var CAT={'водитель':['Транспорт','Водители'],'курьер':['Транспорт','Курьеры'],'продавец':['Продажи','Продавцы'],'оператор':['Офис, колл-центр','Операторы'],'повар':['HoReCa, кухня','Повара'],'бухгалтер':['Бухгалтерия, финансы','Бухгалтеры'],'кладовщик':['Производство','Кладовщики'],'рабочий':['Производство','Рабочие'],'упаковщик':['Производство','Упаковщики'],'инженер':['Производство','Инженеры'],'автомеханик':['Транспорт','Автомеханики']}[v.p]||['Работа',''];
+  var h='<div class="body vbody"><main class="main vmain"><nav class="crumbs"><a data-go="home">Работа</a>'+ico('chev','s14')+'<span>'+esc(CAT[0])+'</span>'+(CAT[1]?ico('chev','s14')+'<a data-crumb="'+esc(v.p)+'">'+esc(CAT[1])+'</a>':'')+'</nav><section class="vtitle"><div class="vt-h"><h1>'+esc(v.t)+'</h1><div class="vt-a"><button class="ibtn" data-share aria-label="Поделиться" title="Поделиться">'+ico('share')+'</button>'+favBtn(v.id)+'</div></div>'+
    '<div class="vco"><div class="co big">'+esc(v.co)+(v.v?'<span class="ver">'+ico('verified','s16')+'Проверено</span>':'')+'</div><div class="city2">'+esc(v.city)+' · '+esc(v.fresh)+'</div></div>'+
-   (v.pay?'<div class="pay2">'+esc(v.pay)+'<small> '+esc(v.per)+'</small></div>':'<div class="pay none">Зарплата не указана</div>')+
-   '<div class="tags">'+(X.TAGX?X.TAGX(v):'')+(v.ptags||v.tags).map(function(x){return '<span class="tag">'+esc(x)+'</span>';}).join('')+'</div></section>';
+   (v.pay?'<div><button class="pay2" data-paymore aria-label="Подробнее о зарплате">'+esc(v.pay)+'<small> '+esc(v.per)+'</small>'+ico('down','s16')+'</button><div class="vh-per" hidden>'+esc(v.per.charAt(0).toUpperCase()+v.per.slice(1))+', до вычета налогов</div></div>':'<div class="pay none">Зарплата не указана</div>')+
+   '<div class="tags">'+(X.TAGX?X.TAGX(v):'')+(v.ptags||v.tags).map(function(x){return '<span class="tag">'+esc(x)+'</span>';}).join('')+'</div></section>'+(trace||'');
   if(cond)h+='<section class="vsec"><h3>Условия</h3><ul class="cond">'+cond.map(function(x){return '<li>'+ico('check','s14')+'<span>'+esc(x)+'</span></li>';}).join('')+'</ul></section>';
   if(v.job)h+='<section class="vsec"><h3>Что нужно делать</h3><p class="desc">'+esc(v.job)+'</p></section>';
   else if(v.desc&&v.desc!==STD)h+='<section class="vsec"><h3>Что нужно делать</h3><p class="desc">'+esc(v.desc)+'</p></section>';
   h+='<section class="vsec"><h3>Где работать</h3><button class="wmap w358" data-map="vac"><span class="pin" style="left:50px;top:31px">8</span><span class="pin" style="left:179px;top:95px">48</span><span class="pin" style="left:286px;top:28px">67</span><span class="pin" style="left:107px;top:101px">21</span><span class="cta">Вакансии на карте</span></button><span class="city2">'+esc(v.city)+'</span></section>';
+  var exp=(v.ptags||v.tags).filter(function(x){return /Опыт/.test(x);})[0];
+  h+='<section class="vsec"><h3>Требования к кандидату</h3><dl class="vdl"><dt>Образование</dt><dd>Не требуется или не указано</dd><dt>Опыт работы</dt><dd>'+(exp?esc(exp.replace('Опыт ','')):(v.ne?'Нет опыта':'Не указан'))+'</dd><dt>Знание языков</dt><dd>Румынский, русский</dd><dt>Дополнительно</dt><dd>Вакансия напрямую от работодателя</dd></dl></section>';
+  h+='<section class="vsec"><h3>Спросить работодателя</h3><div class="fchips">'+['Какой график работы?','Какая зарплата?','Можно без опыта?','Где находится место работы?'].map(function(q){return '<button class="chip" data-ask="'+q+'">'+q+'</button>';}).join('')+'</div></section>';
+  h+='<section class="vsec author"><span class="lg">'+esc(v.co.charAt(0))+'</span><div><div class="co big">'+esc(v.co)+(v.v?'<span class="ver">'+ico('verified','s16')+'Проверено</span>':'')+'</div>'+(v.cm?'<a class="more" data-co="'+esc(v.co)+'">'+esc(v.cm)+'</a>':'')+'</div><span class="sp"></span><a class="report" data-report>Пожаловаться</a></section>';
   var key=(S.back==='results'&&S.p)?S.p:v.p;
   var same=V.filter(function(x){return x.id!==v.id&&x.p===key&&!x.hide;}),rel=V.filter(function(x){return x.id!==v.id&&x.p!==key&&!x.hide&&(REL[key]||[]).indexOf(x.p)>=0;});
   var sim=same.concat(rel);if(sim.length<3)sim=sim.concat(HOMEIDS.map(vOf).filter(function(x){return x.id!==v.id&&sim.indexOf(x)<0;}));
@@ -286,15 +303,22 @@ function vacancy(){
 }
 
 // ---------- навигация и история ----------
-var VIEWS={home:home,results:results,vacancy:vacancy};
+function pageWrap(title,sub,inner){return '<div class="body"><main class="main"><div class="pghead"><h1>'+title+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div>'+inner+'</main>'+rail()+'</div>';}
+function favs(){var l=V.filter(function(v){return S.fav[v.id];});
+  return pageWrap('Избранное',l.length?vacW(l.length):'',l.length?'<section class="feed">'+l.map(card).join('')+'</section>':'<div class="empty">'+ico('heart')+'<b>Здесь пока пусто</b><span>Нажмите на сердечко в карточке вакансии, чтобы сохранить её</span><button class="btn neutral" data-go="home">К вакансиям</button></div>');}
+function msgs(){S.msgs.forEach(function(m){m.unread=0;});setTimeout(function(){badge('nbMsg',0);},0);
+  return pageWrap('Сообщения','',S.msgs.length?'<section class="threads">'+S.msgs.map(function(m){return '<button class="thread" data-vac="'+m.id+'"><span class="lg">'+esc(m.co.charAt(0))+'</span><div><b>'+esc(m.co)+(m.st?'<em>'+esc(m.st)+'</em>':'')+'</b><span>'+esc(m.t)+' · '+esc(m.text)+'</span></div><small>'+m.tm+'</small></button>';}).join('')+'</section>'
+   :'<div class="empty">'+ico('chat')+'<b>Сообщений пока нет</b><span>Здесь появятся отклики, звонки и вопросы работодателям</span><button class="btn neutral" data-go="home">К вакансиям</button></div>');}
+var VIEWS={home:home,results:results,vacancy:vacancy,favs:favs,msgs:msgs};
 if(X.VIEWSX)for(var vk in X.VIEWSX)VIEWS[vk]=X.VIEWSX[vk];
 var KEYS=['view','q','typed','p','corr','cnt','sub','vac','back','tile'];
 function snap(){var o={};KEYS.forEach(function(k){o[k]=S[k];});return o;}
 function render(keep){
   var hd=$('hdr');if(hd)hd.innerHTML=header();
   view.innerHTML=VIEWS[S.view]();if(!keep)window.scrollTo(0,0);
-  document.querySelectorAll('.nav a').forEach(function(a){a.classList.toggle('on',a.dataset.go==='home'&&S.view!=='contacts');});
-  badge('nbFav',Object.keys(S.fav).length);badge('nbMsg',S.msgs.length);
+  document.querySelectorAll('.nav a').forEach(function(a){a.classList.toggle('on',a.dataset.go==='home'&&['home','results','vacancy'].indexOf(S.view)>=0);});
+  var hf=document.querySelector('[data-hfav]'),hm=document.querySelector('[data-hmsg]');if(hf)hf.classList.toggle('on',S.view==='favs');if(hm)hm.classList.toggle('on',S.view==='msgs');
+  badge('nbFav',Object.keys(S.fav).length);badge('nbMsg',unread());
   renderSugg();
 }
 function go(v,keep,noPush){
@@ -321,7 +345,26 @@ function runQuery(raw){
   S.q=raw.trim();go('results');
 }
 
-window.__D.go=go;window.__D.render=render;window.__D.runQuery=runQuery;window.__D.vOf=vOf;window.__D.scaled=scaled;window.__D.feedHead=feedHead;window.__D.feedItems=feedItems;window.__D.rail=rail;window.__D.hero=hero;window.__D.matchList=matchList;window.__D.badge=badge;window.__D.loadMore=loadMore;
+window.__D.go=go;window.__D.addMsg=addMsg;window.__D.apply=apply;window.__D.pageWrap=pageWrap;window.__D.render=render;window.__D.runQuery=runQuery;window.__D.vOf=vOf;window.__D.scaled=scaled;window.__D.feedHead=feedHead;window.__D.feedItems=feedItems;window.__D.rail=rail;window.__D.hero=hero;window.__D.matchList=matchList;window.__D.badge=badge;window.__D.loadMore=loadMore;
+// ---------- окно «Все фильтры» (на десктопе нет макета: разделы и цифры — из мобильного прототипа, вид — из компонентов десктопа) ----------
+function fCount(){return S.view==='results'?rcount():scaled(S.rubric?S.rubric[1]:TOTAL);}
+function filtersModal(){
+  var c=S.chips,f=S.f;
+  function one(k,list,cur){return '<div class="fchips">'+list.map(function(x,i){return '<button class="chip'+(cur===i?' on':'')+'" data-fk="'+k+'" data-fv="'+i+'" aria-pressed="'+(cur===i)+'">'+x[0]+(x.length>2||k!=='rub'||!i?'':'<small>'+fmt(x[1])+'</small>')+'</button>';}).join('')+'</div>';}
+  function many(k,list,on){return '<div class="fchips">'+list.map(function(x){var o=!!on(x[0]);return '<button class="chip'+(o?' on':'')+'" data-fm="'+k+'" data-fv="'+x[0]+'" aria-pressed="'+o+'">'+(o?ico('check','s16'):'')+x[1]+'</button>';}).join('')+'</div>';}
+  var ri=S.rubric?FRUB.map(function(r){return r[0];}).indexOf(S.rubric[0]):0,n=fCount(),a=activeFilters();
+  openModal('<div class="mh"><h3>Все фильтры</h3><button class="x" data-close aria-label="Закрыть">'+ico('x')+'</button></div>'+
+   '<div class="fbody">'+
+   '<section class="fsec"><span>Город</span>'+one('city',FCITY,fCity())+'</section>'+
+   '<section class="fsec"><span>Рубрика</span>'+one('rub',FRUB,ri<0?0:ri)+'</section>'+
+   '<section class="fsec"><span>Зарплата, MDL в месяц</span>'+one('pay',FPAY,f.pay)+'<div class="fchips"><button class="chip'+(c.zp?' on':'')+'" data-fzp aria-pressed="'+!!c.zp+'">'+(c.zp?ico('check','s16'):'')+'Только с указанной зарплатой<small>1 240</small></button></div></section>'+
+   '<section class="fsec"><span>Опыт работы</span>'+one('exp',FEXP,fExp())+'</section>'+
+   '<section class="fsec"><span>График</span>'+many('sched',FSCHED,schedOn)+'</section>'+
+   '<section class="fsec"><span>Занятость</span>'+many('emp',FEMP,empOn)+'</section>'+
+   '<section class="fsec"><span>Опубликовано</span>'+one('date',FDATE,f.date)+'</section></div>'+
+   '<div class="fbar"><button class="btn neutral" data-freset'+(a?'':' disabled')+'>Сбросить'+(a?' ('+a+')':'')+'</button><button class="btn pri" data-fshow>Показать '+vacW(n)+'</button></div>','fmodal');
+}
+function refreshF(){var b=modal.querySelector('.fbody'),st=b?b.scrollTop:0;filtersModal();var b2=modal.querySelector('.fbody');if(b2)b2.scrollTop=st;render(true);}
 // ---------- действия ----------
 function toggleFav(id){
   var on=!S.fav[id];if(on)S.fav[id]=1;else delete S.fav[id];
@@ -333,21 +376,36 @@ function toggleFav(id){
 function showPhone(id){
   if(S.phone[id])return;S.phone[id]=1;
   ev('тап «Позвонить»','вакансия '+id+' · номер показан на кнопке «Телефон»');done('call');
-  document.querySelectorAll('[data-phone="'+id+'"]').forEach(function(b){b.classList.remove('sec');b.classList.add('phone-on');b.textContent=phoneNum(id);});
+  document.querySelectorAll('[data-phone="'+id+'"]').forEach(function(b){b.classList.remove('sec');b.classList.add('phone-on');b.textContent=phoneNum(id);b.removeAttribute('data-phone');b.dataset.dial=id;b.title='Позвонить';});
   if(X.ONPHONE)X.ONPHONE(id);
 }
+function addMsg(id,text,st){var v=vOf(id),d=new Date();S.msgs.unshift({id:id,co:v.co,t:v.t,text:text,st:st||'',tm:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2),unread:1});badge('nbMsg',unread());}
+function unread(){return S.msgs.filter(function(m){return m.unread;}).length;}
 function apply(id){
-  if(S.applied[id]){toast('Вы уже откликнулись — ответ придёт в «Сообщения»');return;}
-  S.applied[id]=1;ev('тап «Откликнуться»','вакансия '+id);ev('отклик отправлен','в один клик: имя и телефон из аккаунта');done('apply');
-  S.msgs.unshift({id:id,st:'Отклик отправлен'});badge('nbMsg',S.msgs.length);
-  if(X.ONAPPLY)X.ONAPPLY(id);
-  toast('Отклик отправлен — ответ придёт в «Сообщения»');render(true);
+  if(S.applied[id]){toast('Вы уже откликнулись — ответ придёт в «Сообщения»',['Открыть',function(){go('msgs');}]);return;}
+  S.applyId=id;ev('тап «Откликнуться»','вакансия '+id);
+  var v=vOf(id);
+  openModal('<div class="mh"><div><h3>Откликнуться</h3><p>'+esc(v.t)+' · '+esc(v.co)+'</p></div><button class="x" data-close aria-label="Закрыть">'+ico('x')+'</button></div>'+
+   '<div class="numbox"><small>Отправим работодателю</small><b>Имя и телефон из вашего аккаунта</b></div>'+
+   '<label class="letter"><span class="letter-h"><span>Сопроводительное письмо</span><small>необязательно</small></span><textarea id="letter" rows="5" maxlength="500" placeholder="Коротко о себе: опыт, когда готовы выйти, удобное время для звонка"></textarea><span class="letter-c" id="letterC">0 / 500</span></label>'+
+   '<div class="macts row"><button class="btn neutral" data-close>Отмена</button><button class="btn pri" data-sendapply>Отправить отклик</button></div><p class="mhint">Имя и телефон уже есть в аккаунте</p>','apply');
+  var ta=$('letter'),lc=$('letterC');ta.addEventListener('input',function(){lc.textContent=ta.value.length+' / 500';});setTimeout(function(){ta.focus();},30);
 }
+function sendApply(){
+  var id=S.applyId,lt=$('letter'),txt=lt?lt.value.trim():'',ln=txt.length;
+  S.applied[id]=1;addMsg(id,ln?txt:'Отклик без письма','Отклик отправлен');closeModal();
+  ev('отклик отправлен',ln?'с письмом, '+ln+' симв.':'без письма');done('apply');if(ln)done('letter');
+  if(X.ONAPPLY)X.ONAPPLY(id);
+  toast('Отклик отправлен — ответ придёт в «Сообщения»',['Открыть',function(){go('msgs');}]);render(true);
+}
+function dial(id){ev('звонок начат','вакансия '+id);addMsg(id,'Вы звонили','Звонок');done('call');
+  if(X.ONDIAL&&X.ONDIAL(id))return;toast('Прототип: звонок не совершается');}
 function setChip(k,on){S.chips[k]=on?1:0;}
 
 document.addEventListener('click',function(e){
   var t=e.target.closest('button,a,[data-vac],[data-ctv],[data-was]');
   if(!e.target.closest('#qbox,#sugg')&&S.sugOpen){S.sugOpen=0;S.sugI=-1;renderSugg();}
+  if(S.sortOpen&&!e.target.closest('.sortw')){S.sortOpen=0;var sm=document.querySelector('.sortm');if(sm)sm.remove();}
   if(!t||t.closest('#tasks')||t.closest('.strip')||t.closest('.hpanel'))return;
   var d=t.dataset;
   if(X.HYP&&X.HYP(t,d,e))return;
@@ -355,21 +413,44 @@ document.addEventListener('click',function(e){
   if(d.fav){e.stopPropagation();toggleFav(+d.fav);return;}
   if(d.phone){e.stopPropagation();showPhone(+d.phone);return;}
   if(d.apply){e.stopPropagation();apply(+d.apply);return;}
+  if(d.sendapply!==undefined){sendApply();return;}
+  if(d.dial){e.stopPropagation();dial(+d.dial);return;}
+  if(d.ask){ev('вопрос работодателю',d.ask);addMsg(S.vac,d.ask,'Вопрос отправлен');done('ask');toast('Вопрос «'+d.ask+'» отправлен в «Сообщения»',['Открыть',function(){go('msgs');}]);return;}
+  if(d.share!==undefined){ev('поделиться вакансией');toast('Ссылка на вакансию скопирована');return;}
+  if(d.report!==undefined){toast('Прототип: жалоба не отправляется');return;}
+  if(d.paymore!==undefined){t.classList.toggle('open');var pr=t.parentNode.querySelector('.vh-per');if(pr)pr.hidden=!pr.hidden;return;}
+  if(d.crumb){S.p=d.crumb;S.q=d.crumb;S.typed=d.crumb;S.corr=null;S.cnt=null;S.sub=null;go('results');return;}
+  if(d.sortby){S.sort=d.sortby;S.sortOpen=0;ev('сортировка',d.sortby==='pay'?'по зарплате':'сначала новые');render(true);return;}
+  if(d.fclear!==undefined){resetF();ev('фильтры сброшены','из ленты');toast('Фильтры сброшены');render(true);return;}
   if(d.co){e.preventDefault();S.q=d.co;S.typed=d.co;S.p=null;S.cnt=null;S.sub=null;S.corr=null;ev('вакансии компании',d.co);go('results');return;}
   if(d.sugg!==undefined){ev('подсказка выбрана',d.sq);S.q=d.sq;S.typed=d.sq;S.p=d.sp;S.cnt=+d.sc;S.corr=null;S.sub=d.sq;S.rubric=null;done('sugg');go('results');return;}
   if(d.sq){S.typed=d.sq;runQuery(d.sq);return;}
   if(d.submit!==undefined){runQuery(S.typed);return;}
-  if(d.clear!==undefined){e.preventDefault();S.typed='';S.sugOpen=1;var q=$('q');q.value='';t.remove();renderSugg();q.focus();return;}
+  if(d.clear!==undefined){e.preventDefault();e.stopPropagation();ev('поиск очищен',S.typed);S.typed='';S.sugOpen=1;var q=$('q');q.value='';t.remove();renderSugg();q.focus();return;}
   if(d.literal!==undefined){var c=S.corr;S.corr=null;S.p=null;S.cnt=null;S.q=c;S.typed=c;ev('поиск без исправления',c);go('results');return;}
-  if(d.qreset!==undefined){var was=S.q;S.q='';S.typed='';S.p=null;S.sub=null;S.corr=null;S.cnt=TOTAL;S.chips={zp:0,ne:0,rm:0,sh:0,side:0,ab:0};S.rubric=null;ev('поиск и фильтры сброшены',was||'—');toast('Показаны все вакансии');go('results');return;}
+  if(d.qreset!==undefined){var was=S.q;S.q='';S.typed='';S.p=null;S.sub=null;S.corr=null;S.cnt=TOTAL;resetF();ev('поиск и фильтры сброшены',was||'—');toast('Показаны все вакансии');go('results');return;}
   if(d.chip){var k=d.chip;setChip(k,!S.chips[k]);ev('фильтр',(S.chips[k]?'вкл ':'выкл ')+t.firstChild.textContent.trim());if(k==='ne'&&S.chips.ne)done('chip');done('chips');render(true);history.replaceState(snap(),'');return;}
   if(d.chipnav){setChip('ab',1);ev('фильтр','вкл За рубежом');S.q='';S.typed='';S.p=null;S.cnt=TOTAL;S.corr=null;S.sub=null;go('results');return;}
   if(d.rub!==undefined){var r=RUBRICS[+d.rub];S.corr=null;S.sub=null;S.typed='';ev('фильтры применены',r[0]);done('rubric');
     if(r[2]==='ab'){S.chips.ab=1;S.q='';S.p=null;S.cnt=TOTAL;}else{S.p=r[2];S.q=r[0];S.cnt=r[1];}S.rubric=null;go('results');return;}
-  if(d.allf!==undefined){ev('тап «Все фильтры»');toast('Прототип: окно всех фильтров на десктопе не нарисовано — используйте быстрые фильтры');return;}
+  if(d.allf!==undefined){ev('тап «Все фильтры»');filtersModal();return;}
+  if(d.fk){var fk=d.fk,fv=+d.fv;
+    if(fk==='rub')S.rubric=fv?FRUB[fv]:null;
+    else if(fk==='city'){S.f.city=fv;S.chips.ab=fv===4?1:0;}
+    else if(fk==='exp'){S.f.exp=fv;S.chips.ne=fv===1?1:0;if(fv===1)done('chip');}
+    else S.f[fk]=fv;
+    ev('фильтр',t.firstChild.textContent.trim());refreshF();return;}
+  if(d.fm){var k2=d.fv;
+    if(d.fm==='sched'){if(k2==='shift')S.chips.sh=S.chips.sh?0:1;else if(k2==='rm')S.chips.rm=S.chips.rm?0:1;else S.f.sched[k2]=S.f.sched[k2]?0:1;}
+    else{if(k2==='side')S.chips.side=S.chips.side?0:1;else S.f.emp[k2]=S.f.emp[k2]?0:1;}
+    ev('фильтр',t.firstChild.textContent.trim());refreshF();return;}
+  if(d.fzp!==undefined){S.chips.zp=S.chips.zp?0:1;ev('фильтр',(S.chips.zp?'вкл ':'выкл ')+'только с зарплатой');refreshF();return;}
+  if(d.freset!==undefined){resetF();ev('фильтры сброшены','в фильтрах');refreshF();return;}
+  if(d.fshow!==undefined){closeModal();done('chips');if(S.rubric)done('rubric');ev('фильтры применены',S.rubric?S.rubric[0]:'все рубрики');
+    if(S.view!=='results'){S.q='';S.typed='';S.p=null;S.cnt=null;S.sub=null;S.corr=null;}go('results');return;}
   if(d.allprof!==undefined){toast('Прототип: каталог профессий вне сценария');return;}
   if(d.prof){var pr=PROFS.filter(function(x){return x.k===d.prof;})[0];S.p=pr.k;S.q=pr.k;S.typed=pr.k;S.corr=null;S.cnt=null;S.sub=null;ev('профессия с главной',pr.n);if(pr.k==='продавец')done('prof');go('results');return;}
-  if(d.sort!==undefined){S.sort=S.sort==='pay'?'new':'pay';ev('сортировка',S.sort==='pay'?'по зарплате':'сначала новые');render(true);return;}
+  if(d.sort!==undefined){S.sortOpen=S.sortOpen?0:1;render(true);return;}
   if(d.viewmode){var tl=d.viewmode==='tile'?1:0;if(tl!==S.tile){S.tile=tl;ev('вид выдачи',tl?'плитка':'список');done('view');render(true);history.replaceState(snap(),'');}return;}
   if(d.more){var pr2=d.more.split('/');toast('Прототип: показаны все '+pr2[0]+' вакансий из примера');return;}
   if(d.savesearch!==undefined){ev('тап «Сохранить поиск»');toast('Прототип: сохранение поиска вне этой гипотезы');return;}
@@ -377,8 +458,9 @@ document.addEventListener('click',function(e){
   if(d.buyad!==undefined){toast('Прототип: покупка рекламы не открывается');return;}
   if(d.post!==undefined){ev('тап «Разместить»');toast('Прототип: размещение вакансии вне сценария');return;}
   if(d.cv!==undefined){ev('тап «Создать CV»');toast('Прототип: создание CV вне сценария');return;}
-  if(d.hfav!==undefined){toast(Object.keys(S.fav).length?'Прототип: в избранном '+Object.keys(S.fav).length+' — раздел вне сценария':'Прототип: раздел «Избранное» вне сценария');return;}
-  if(d.hmsg!==undefined){toast(S.msgs.length?'Прототип: сообщений — '+S.msgs.length+', раздел вне сценария':'Прототип: раздел «Сообщения» вне сценария');return;}
+  if(d.hfav!==undefined){go('favs');return;}
+  if(d.hmsg!==undefined){go('msgs');return;}
+  if(d.ava!==undefined){toast('Прототип: профиль вне сценария');return;}
   if(d.stub){toast('Прототип: «'+d.stub+'» вне сценария');return;}
   if(d.go){e.preventDefault();if(d.go==='home'){S.typed='';}go(d.go);return;}
   if(d.vac&&!e.target.closest('button,a')){S.vac=+d.vac;ev('просмотр вакансии','вакансия '+d.vac);go('vacancy');return;}
@@ -390,7 +472,7 @@ document.addEventListener('keydown',function(e){
 });
 document.addEventListener('focusin',function(e){if(e.target.id==='q'){S.sugOpen=1;renderSugg();}});
 document.addEventListener('input',function(e){if(e.target.id!=='q')return;S.typed=e.target.value;S.sugOpen=1;S.sugI=0;
-  renderSugg();});
+  var qb=$('qbox'),fx=qb.querySelector('.fx');if(S.typed&&!fx)qb.insertAdjacentHTML('beforeend','<button class="fx" data-clear aria-label="Очистить поиск">'+ico('x','s16')+'</button>');if(!S.typed&&fx)fx.remove();renderSugg();});
 document.addEventListener('keydown',function(e){
   if(e.target.id!=='q')return;var l=suggList();
   if(e.key==='ArrowDown'&&l.length){e.preventDefault();S.sugI=Math.min(l.length-1,S.sugI+1);renderSugg();}
@@ -407,10 +489,10 @@ document.querySelector('.strip').addEventListener('click',function(e){var b=e.ta
 $('hpClose').onclick=function(){hp.classList.remove('on');document.querySelectorAll('.strip [data-hp]').forEach(function(x){x.classList.remove('on');});};
 $('tasks').addEventListener('click',function(e){
   var li=e.target.closest('li');if(!li)return;var t=li.dataset.t;
-  closeModal();S.chips={zp:0,ne:0,rm:0,sh:0,side:0,ab:0};S.rubric=null;S.tile=0;S.q='';S.typed='';S.p=null;S.corr=null;S.cnt=null;S.sub=null;
+  closeModal();resetF();S.tile=0;S.q='';S.typed='';S.p=null;S.corr=null;S.cnt=null;S.sub=null;
   if(X.TASKX&&X.TASKX(t))return;
   go('home');
-  var tip={sugg:'Начните вводить в поиске «водит»',typo:'Введите в поиске «вадитель» и нажмите Enter',empty:'Оставьте поиск пустым и нажмите «Показать 4 896 вакансий»',prof:'Нажмите «Продавец» в «Популярных профессиях»',chip:'Нажмите быстрый фильтр «Без опыта»',chips:'Нажмите любой быстрый фильтр под поиском',view:'Переключите «список / плитка» над лентой',apply:'Нажмите «Отклик» в любой карточке',call:'Нажмите «Телефон» в любой карточке',rubric:'Нажмите рубрику в строке «Рубрики»'}[t];
+  var tip={sugg:'Начните вводить в поиске «водит»',typo:'Введите в поиске «вадитель» и нажмите Enter',empty:'Оставьте поиск пустым и нажмите «Показать 4 896 вакансий»',prof:'Нажмите «Продавец» в «Популярных профессиях»',chip:'Нажмите быстрый фильтр «Без опыта»',chips:'Нажмите любой быстрый фильтр под поиском',view:'Переключите «список / плитка» над лентой',apply:'Нажмите «Отклик» в любой карточке и напишите письмо',call:'Нажмите «Телефон», затем на номер',ask:'Откройте вакансию и задайте вопрос в «Спросить работодателя»',rubric:'Нажмите рубрику в строке «Рубрики»'}[t];
   if(tip)toast(tip);
   if(t==='sugg'||t==='typo'||t==='empty'){var q=$('q');if(q)q.focus();}
 });

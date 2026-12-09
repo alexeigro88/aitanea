@@ -13,7 +13,7 @@
 <div class="dim" id="dim"></div><div class="modal" id="modal" role="dialog" aria-modal="true"></div><div class="toast" id="toast" role="status"></div>
 <aside class="hpanel" id="hp" aria-label="Панель прототипа"><div class="hp-top"><b>Панель прототипа</b><button id="hpClose" aria-label="Закрыть панель">✕</button></div>
 <section class="hcard" id="hp-about"><h1>C · Новое с прошлого визита</h1><p>Вернувшемуся — новое по его поиску и подписка на обновления.</p><dl class="facts"><div><dt>Метрика</dt><dd>Просмотры вакансий у вернувшихся, +5%</dd></div><div><dt>Видна за дни</dt><dd>Клики «Показать новые», подписки</dd></div><div><dt>Не должно упасть</dt><dd>Клики по рекламе на главной</dd></div><div><dt>Проверка</dt><dd>A/B в приложении, 2 недели, отдельно от B</dd></div></dl></section>
-<section class="hcard" id="hp-tasks"><div class="ph">Попробуйте</div><ol class="tasks" id="tasks"><li data-t="shownew">«Показать 12 новых»</li><li data-t="opennew">Открыть новую вакансию</li><li data-t="was">Ссылка из «Вы искали»</li><li data-t="sub">Подписаться на поиск</li><li data-t="freq">Выбрать, как часто присылать</li><li data-t="unsub">Отписаться</li></ol></section>
+<section class="hcard" id="hp-tasks"><div class="ph">Попробуйте</div><ol class="tasks" id="tasks"><li data-t="shownew">«Показать 12 новых»</li><li data-t="opennew">Открыть новую вакансию</li><li data-t="was">Ссылка из «Вы искали»</li><li data-t="sub">Подписаться на поиск</li><li data-t="freq">Выбрать, как часто присылать</li><li data-t="mysearch">Найти подписку в «Мои поиски»</li><li data-t="unsub">Отписаться</li></ol></section>
 <section class="hcard grow" id="hp-log"><div class="ph">События аналитики</div><div class="log" id="log"><div>Здесь появятся события — как в мобильном прототипе</div></div></section></aside>
 <script>
 // C · Новое с прошлого визита — блок «С прошлого визита» (макет D · C-1, 131:9798) и окно подписки (D · C-2, 84:12995)
@@ -40,7 +40,12 @@ function renderSub(){
    '<div class="macts">'+(SUB?'<button class="btn pri" data-subsave>Сохранить</button><button class="btn neutral" data-unsub>Отписаться</button>':'<button class="btn pri" data-subsave>Подписаться</button><button class="btn neutral" data-close>Не сейчас</button>')+'</div>'+
    '<p class="mhint">Уведомления придут в приложении. Отписаться можно в любой момент.</p>','sub');
 }
+function mysearch(){var d=D();d.done('mysearch');
+  return d.pageWrap('Мои поиски','Поиски сохраняются сами, когда вы ищете из аккаунта. Здесь — подписки и отписка.',
+   '<section class="ms"><div><small>'+(SUB?'Подписка: '+SUB.freq.charAt(0).toLowerCase()+SUB.freq.slice(1):'Без подписки')+'</small><b>'+SAVED.line+'</b></div>'+
+   '<div class="acts"><button class="btn sec" data-shownew>Открыть</button>'+(SUB?'<button class="btn sec" data-subsheet>Изменить</button><button class="btn neutral" data-unsub>Отписаться</button>':'<button class="btn pri" data-subsheet>Подписаться</button>')+'</div></section>');}
 window.HYPX={
+  VIEWSX:{mysearch:mysearch},
   POPHOME:true,
   HOMEMAIN:since,
   FEEDTITLE:function(){return ['Новые для вас','обновлено 2 минуты назад'];},
@@ -50,20 +55,23 @@ window.HYPX={
     var d=D(),S=d.S;
     if(dd.shownew!==undefined){d.ev('клик «Показать новые»',SAVED.n+' новых');d.done('shownew');NEWS=1;
       S.q=SAVED.q;S.typed=SAVED.q;S.p='водитель';S.cnt=SAVED.cnt;S.sub=null;S.corr=null;d.go('results');return true;}
+    if(dd.ava!==undefined){d.go('mysearch');return true;}
     if(dd.was){NEWS=0;d.done('was');S.typed=dd.was;d.runQuery(dd.was);return true;}
     if(dd.subsheet!==undefined||dd.savesearch!==undefined){subModal();return true;}
     if(dd.freq){TMP.freq=dd.freq;renderSub();return true;}
     if(dd.subsave!==undefined){var first=!SUB;SUB={freq:TMP.freq,line:TMP.line};d.closeModal();d.done('sub');if(SUB.freq!==FREQ[1])d.done('freq');
-      d.ev(first?'подписка оформлена':'подписка изменена',SUB.freq);d.toast(first?'Подписка оформлена — новые вакансии придут в приложение':'Подписка сохранена');d.render(true);return true;}
+      d.ev(first?'подписка оформлена':'подписка изменена',SUB.freq);d.toast(first?'Подписка оформлена — новые вакансии придут в приложение':'Подписка сохранена',['Мои поиски',function(){d.go('mysearch');}]);d.render(true);return true;}
     if(dd.unsub!==undefined){SUB=null;d.closeModal();d.done('unsub');d.ev('отписка от поиска');d.toast('Подписка отключена');d.render(true);return true;}
     if(dd.vac&&!e.target.closest('button,a')&&(NEWS&&S.view==='results'&&S.p==='водитель'||NEWHOME.indexOf(+dd.vac)>=0&&S.view==='home'))d.done('opennew');
     if(dd.go==='home'||dd.sq||dd.submit!==undefined||dd.sugg!==undefined||dd.prof||dd.co)NEWS=0;
     return false;
   },
   TASKX:function(t){
-    var d=D();d.go('home');
+    var d=D();
+    if(t==='mysearch'){d.go('mysearch');return true;}
+    d.go('home');
     if(t==='unsub'&&!SUB){d.toast('Сначала подпишитесь: «Подписаться» в блоке «С прошлого визита»');return true;}
-    var tip={shownew:'Нажмите «Показать 12 новых» в блоке «С прошлого визита»',opennew:'Откройте карточку с меткой «Новая» или из «Показать 12 новых»',was:'Нажмите «Кассир» или «Курьер» в строке «Вы искали»',sub:'Нажмите «Подписаться» в блоке «С прошлого визита»',freq:'Откройте подписку и выберите «Сразу, как появятся»',unsub:'Нажмите «Подписка» и затем «Отписаться»'}[t];
+    var tip={shownew:'Нажмите «Показать 12 новых» в блоке «С прошлого визита»',opennew:'Откройте карточку с меткой «Новая» или из «Показать 12 новых»',was:'Нажмите «Кассир» или «Курьер» в строке «Вы искали»',sub:'Нажмите «Подписаться» в блоке «С прошлого визита»',freq:'Откройте подписку и выберите «Сразу, как появятся»',unsub:'Нажмите «Подписка» и затем «Отписаться» — или в «Мои поиски» (аватар в шапке)'}[t];
     if(tip)d.toast(tip);return true;
   },
   INITX:function(){setTimeout(function(){D().ev('вернувшийся пользователь','новое по поиску с '+SAVED.since);},0);}
