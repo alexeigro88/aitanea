@@ -207,7 +207,7 @@ p,h1,h2,h3,h4{margin:0}
 .loadmore{display:flex;justify-content:center;padding:8px 0}
 
 /* правая колонка */
-.wmap{height:180px;border-radius:12px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(149.04deg,#eef0f4 0%,#e1e5eb 71.429%)}
+.wmap{height:180px;border-radius:12px;position:relative;display:grid;place-items:center;overflow:hidden;background:#eceef1 url("../img/map.svg") center/cover no-repeat}
 .wmap .cta{height:44px;padding:0 16px;border-radius:8px;background:#fff;box-shadow:0 3px 7px rgba(15,23,51,.07);display:flex;align-items:center;font-size:16px;line-height:22px;font-weight:500;color:var(--text-brand);position:relative;z-index:1}
 .wmap .pin{position:absolute;width:36px;height:36px;border-radius:18px;background:var(--bg-brand);color:#fff;display:grid;place-items:center;font-size:14px;line-height:20px;font-weight:600}
 .bemp{background:var(--bg-brand-soft);border:1px solid var(--border-brand-soft);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
@@ -339,7 +339,7 @@ p,h1,h2,h3,h4{margin:0}
 .cond{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .cond li{display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:22px}
 .cond li .ic{color:var(--text-success);margin-top:4px}
-.wmap.w358{width:358px;height:140px;background:linear-gradient(158.64deg,#eef0f4 0%,#e1e5eb 71.429%)}
+.wmap.w358{width:358px;height:140px}
 .wmap{width:100%;border:0;cursor:pointer}
 .vacts{display:flex;flex-direction:column;gap:8px}
 .vbox{display:flex;flex-direction:column;gap:12px}
