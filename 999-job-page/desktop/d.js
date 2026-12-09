@@ -301,6 +301,7 @@ function vacancy(){
   var key=(S.back==='results'&&S.p)?S.p:v.p;
   var same=V.filter(function(x){return x.id!==v.id&&x.p===key&&!x.hide;}),rel=V.filter(function(x){return x.id!==v.id&&x.p!==key&&!x.hide&&(REL[key]||[]).indexOf(x.p)>=0;});
   var sim=same.concat(rel);if(sim.length<3)sim=sim.concat(HOMEIDS.map(vOf).filter(function(x){return x.id!==v.id&&sim.indexOf(x)<0;}));
+  if(X.FEEDX)sim=X.FEEDX(sim);
   h+='<section class="feed"><div class="fhead"><h2>Похожие вакансии</h2></div>'+sim.slice(0,3).map(card).join('')+'</section>';
   var pay=v.pay?'<div class="vpay"><button class="pay2" data-paymore aria-label="Подробнее о зарплате">'+esc(v.pay)+ico('down','s16')+'</button><div class="vh-per">'+esc(v.per.charAt(0).toUpperCase()+v.per.slice(1))+'<span hidden>, до вычета налогов</span></div></div>':'<div class="vpay"><div class="pay2 none">Зарплата не указана</div></div>';
   var top='<div class="vbox">'+pay+'<div class="vacts">'+actBtns(v,1)+'</div>'+(X.VACRAIL?X.VACRAIL(v):'')+'</div>'+
@@ -382,7 +383,7 @@ function toggleFav(id){
 }
 function showPhone(id){
   if(S.phone[id])return;S.phone[id]=1;
-  ev('тап «Позвонить»','вакансия '+id+' · номер показан на кнопке «Телефон»');done('call');
+  ev('тап «Телефон»','вакансия '+id+' · номер показан на кнопке');done('call');
   document.querySelectorAll('[data-phone="'+id+'"]').forEach(function(b){b.classList.remove('sec');b.classList.add('phone-on');b.textContent=phoneNum(id);b.removeAttribute('data-phone');b.dataset.dial=id;b.title='Позвонить';});
   if(X.ONPHONE)X.ONPHONE(id);
 }

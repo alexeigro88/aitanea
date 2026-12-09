@@ -295,6 +295,31 @@ main h1{line-height:1.14}
 .me a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.19,1,.22,1)}
 .me a:hover::after{transform:scaleX(1)}
 .me a:focus{outline:none}.me a:focus-visible{box-shadow:0 0 0 3px rgba(143,176,255,.45)}
+
+/* первый экран без ссылок: гипотезы коротко и приглашение читать; пайплайн */
+.hyps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hyps li{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:8px;align-content:start}
+.hyps small{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--label)}
+.hyps b{font-size:21px;line-height:1.25}
+.hyps span{font-size:16px;line-height:1.45;color:var(--muted)}
+.hyps em{font-style:normal;font-size:15px;color:var(--text);padding-top:10px;border-top:1px solid var(--line);margin-top:6px}
+.cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.cta .go.read{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 24px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;font-size:17px}
+.cta .go.read:hover{background:var(--blue-h)}
+.cta .rt{font-size:15px;color:var(--soft)}
+.cta .skip{margin-left:auto;font-size:15px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.cta .skip:hover{color:var(--text)}
+.pipe{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.pipe li{display:grid;grid-template-columns:minmax(220px,1fr) 2.2fr;gap:32px;padding:28px 0;border-bottom:1px solid var(--line)}
+.ph{display:grid;gap:6px;align-content:start}
+.ph small{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--label)}
+.ph b{font-size:20px;line-height:1.3}
+.pd{display:grid;gap:12px}
+.pd p{margin:0;font-size:17px;line-height:1.55;color:var(--muted);max-width:780px}
+.pd .out{color:var(--text)}
+.pd .out span{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--label);margin-bottom:4px}
+.st .bar{margin:0}
+@media (max-width:980px){.hyps{grid-template-columns:1fr}.pipe li{grid-template-columns:1fr;gap:12px}.cta .skip{margin-left:0}}
 </style>
 </head>
 <body>
@@ -303,22 +328,22 @@ main h1{line-height:1.14}
 
   <div class="head">
     <h1>Главная «Работы»: три гипотезы, <br>которые можно потрогать</h1>
-    <p class="lead">Разобрал сайт и приложение 999, нашёл, где люди теряются по пути к вакансии, и предложил три гипотезы с метриками. Каждую можно открыть в Figma или потрогать в прототипе.</p>
+    <p class="lead">Разобрал сайт и приложение 999, нашёл, где люди теряются по пути к вакансии, и предложил три гипотезы с метриками. Ниже — как я к ним пришёл. Прототипы и макеты в Figma — в конце.</p>
   </div>
 
+  <ol class="hyps">
+    <li><small>Гипотеза A · недели 1–3</small><b>Найти быстрее</b><span>Запрос сразу ведёт к вакансиям, рубрика не выбрана за человека.</span><em>Визиты с просмотром вакансии +3%</em></li>
+    <li><small>Гипотеза B · недели 6–14 · главная ставка</small><b>Контакт не теряется</b><span>После звонка спрашиваем «Как прошёл звонок?» — и звонок оставляет след.</span><em>≥25% ответов на шторку</em></li>
+    <li><small>Гипотеза C · недели 8–12</small><b>Новое с прошлого визита</b><span>Вернувшемуся — новое по его поиску и подписка на обновления.</span><em>Просмотры у вернувшихся +5%</em></li>
+  </ol>
 
-  <div class="bar">
-    <h2>Выберите гипотезу</h2>
-    <div class="seg" role="group" aria-label="Устройство">
-      <button data-dev="mobile" class="on">Мобилка 390 px</button>
-      <button data-dev="desktop">Десктоп 1440 px</button>
-    </div>
+  <div class="cta">
+    <a class="go read" href="#story">Читать, как я пришёл к гипотезам <span>↓</span></a>
+    <span class="rt">7 шагов · около 5 минут</span>
+    <a class="skip" href="#open">Сразу к прототипам</a>
   </div>
-
-  <div class="grid" id="grid"></div>
 
   <div class="foot">
-    <a class="down" href="#story">Как я пришёл к этим гипотезам <span>↓</span></a>
     <span>Alexei Grosul · Product Designer · декабрь 2026</span>
   </div>
 </main>
@@ -327,14 +352,16 @@ main h1{line-height:1.14}
 
   <section class="st">
     <p class="eyebrow">01. Задача и подход</p>
-    <h2>Как я работал</h2>
-    <p class="sl">Задача — три варианта главной раздела «Работа». Я начал не с экранов, а с вопроса: где сейчас человек теряется по пути от главной до звонка работодателю — и какое изменение даст измеримый результат.</p>
-    <ol class="proc">
-      <li><b>Цель и данные</b><span>Метрика 999, доли трафика и обращений, что нельзя ухудшать</span></li>
-      <li><b>Путь соискателя</b><span>Прошёл поиск на мобильном сайте, десктопе и в приложении</span></li>
-      <li><b>Конкуренты</b><span>lucru.md, rabota.md, robota.ua, hh.ru — что работает у них</span></li>
-      <li><b>Гипотезы</b><span>Каждая — с метрикой, порогом и планом на случай ошибки</span></li>
-      <li><b>Макеты и прототип</b><span>Figma на компонентах и кликабельный прототип</span></li>
+    <h2>Как я пришёл к трём гипотезам</h2>
+    <p class="sl">Задача — три варианта главной раздела «Работа». Я начал не с экранов, а с вопроса: где сейчас человек теряется по пути от главной до звонка работодателю — и какое изменение даст измеримый результат. Работа шла в два круга: быстрый разбор дал направления, второй ресерч их проверил и отсеял.</p>
+    <ol class="pipe">
+      <li><div class="ph"><small>Шаг 1</small><b>Бриф и рамки</b></div><div class="pd"><p>Взял метрику 999 — переход «главная “Работы” → вакансия → отклик или звонок», доли трафика и обращений и то, что нельзя ухудшать.</p><p class="out"><span>Вывод</span>88% трафика — телефон, 80% обращений — звонок. Реклама, SEO-трафик и скорость не должны падать.</p></div></li>
+      <li><div class="ph"><small>Шаг 2 · 4–5 декабря</small><b>Первый круг: эвристический разбор</b></div><div class="pd"><p>Прошёл страницу на мобильном (390 px) и десктопе (1440 px), записал 12 проблем, описал четыре сегмента как рабочее предположение и сформулировал 8 гипотез в формате «Если… то… потому что…» — каждую с метрикой.</p><p class="out"><span>Вывод</span>Три направления: «Поиск за 1 экран», «Навигатор», «Лента-подбор». Без данных 999 и интервью — поэтому нужен второй круг.</p></div></li>
+      <li><div class="ph"><small>Шаг 3 · 6–7 декабря</small><b>Второй круг: путь соискателя</b></div><div class="pd"><p>Прошёл сценарии «Знаю, что ищу» и «Не знаю, что ищу» на мобильном сайте, десктопе и в приложении на iPhone: подсказку, Enter, опечатку, фильтр зарплаты, путь до звонка, вход и cookies.</p><p class="out"><span>Вывод</span>7 из 8 находок первого круга подтвердились, исправленных нет. Дороже всего теряем на первом шаге и после звонка.</p></div></li>
+      <li><div class="ph"><small>Шаг 4 · 7 декабря</small><b>Конкуренты</b></div><div class="pd"><p>Сравнил первые экраны и поиск rabota.md, lucru.md, hh.ru и robota.ua на телефоне: чипы «Только новые» и «С зарплатой», исправление опечаток.</p><p class="out"><span>Вывод</span>Поиск и фильтры — это догнать рынок, а не изобрести новое. Подписки без лишних шагов и «нового с прошлого визита» я не увидел ни у кого — здесь 999 может выиграть.</p></div></li>
+      <li><div class="ph"><small>Шаг 5</small><b>Починки отдельно от гипотез</b></div><div class="pd"><p>То, что просто сломано, вынес в 9 исправлений: рубрика по умолчанию, Enter и подсказка, опечатка, зарплата и валюта, «Позвонить» главной кнопкой, вход, cookies.</p><p class="out"><span>Вывод</span>Это не эксперименты: чиним до запуска гипотез и сравниваем до и после.</p></div></li>
+      <li><div class="ph"><small>Шаг 6</small><b>Три гипотезы</b></div><div class="pd"><p>Оставил то, что починкой не решить: человек не доходит до вакансии (A), звонок не оставляет следа (B), главная не помнит прошлый поиск (C). Каждой задал метрику, порог, защитную метрику, план отката и сроки.</p><p class="out"><span>Вывод</span>Сначала A — дёшево и быстро, главная ставка — B, затем C. Ещё две идеи ушли в бэклог.</p></div></li>
+      <li><div class="ph"><small>Шаг 7</small><b>Макеты и прототипы</b></div><div class="pd"><p>Собрал макеты в Figma на компонентах и переменных и сделал кликабельные прототипы для мобильного (390 px) и десктопа (1440 px). В каждом — панель гипотезы, задания и журнал событий, как их увидит аналитика.</p><p class="out"><span>Вывод</span>Гипотезу можно не только прочитать, но и пройти руками — ссылки в конце страницы.</p></div></li>
     </ol>
   </section>
 
@@ -452,9 +479,13 @@ main h1{line-height:1.14}
     <p class="so"><b>Первый результат — через 3 недели:</b> исправленный поиск A на мобильном сайте и база для решения по B.</p>
   </section>
 
-  <section class="st end">
+  <section class="st end" id="open">
     <p class="eyebrow">Гипотезы</p>
-    <h2>Открыть прототип или макет</h2>
+    <div class="bar"><h2>Открыть прототип или макет</h2>
+      <div class="seg" role="group" aria-label="Устройство">
+        <button data-dev="mobile" class="on">Мобилка 390 px</button>
+        <button data-dev="desktop">Десктоп 1440 px</button>
+      </div></div>
     <div class="grid" id="grid2"></div>
   </section>
 
@@ -492,10 +523,11 @@ function render(){
       +'<div class="acts">'+(url?'<a class="go" href="'+url+'">Открыть прототип</a>':'<span class="go">Прототип в работе</span>')
       +'<a class="fig" href="'+(dev==='desktop'&&h.figmaD?h.figmaD:h.figma)+'" target="_blank" rel="noopener"><svg viewBox="0 0 38 57" aria-hidden="true"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>Figma</a></div></div>';
   }).join('');
-  document.getElementById('grid').innerHTML=html;var g2=document.getElementById('grid2');if(g2)g2.innerHTML=html;
+  document.getElementById('grid2').innerHTML=html;
 }
 document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;dev=b.dataset.dev;history.replaceState(null,'','#'+dev);render();});
 render();
+if(/^#(desktop|mobile)$/.test(location.hash))setTimeout(function(){document.getElementById('open').scrollIntoView();},0);
 </script>
 <script>
 /* Сквиркл со сглаживанием 60% — алгоритм Figma Corner Smoothing (как figma-squircle) */
