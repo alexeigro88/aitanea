@@ -186,7 +186,7 @@ p,h1,h2,h3,h4{margin:0}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{height:28px;padding:0 10px;border-radius:8px;background:var(--bg-muted);display:inline-flex;align-items:center;gap:4px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap}
 .tag.ok{background:#e7f6ec;color:var(--text-success)}
-.tag.new{background:var(--bg-brand-soft);color:var(--text-brand)}
+.tag.new{background:#fff1e0;color:#a14f00}
 .desc{font-size:16px;line-height:22px}
 .more{font-size:14px;line-height:20px;color:var(--text-brand);align-self:flex-start}
 .more:hover{text-decoration:underline}
