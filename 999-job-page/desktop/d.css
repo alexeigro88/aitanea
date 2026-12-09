@@ -507,7 +507,7 @@ button.ava{cursor:pointer}
 .ddchk i{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--border-default);display:grid;place-items:center;flex:none}
 .ddchk.on i{background:var(--bg-brand);border-color:var(--bg-brand);color:#fff}
 .ddchk small{margin-left:auto;font-size:14px;line-height:20px;color:var(--text-muted)}
-.ddm .ddchk.on{background:none;color:inherit;font-weight:400}
+.ddm .ddchk.on{background:var(--bg-brand-soft);color:var(--text-brand);font-weight:500}.ddm .ddchk.on small{color:var(--text-brand)}
 
 /* страница вакансии: шапка-карточка и правая колонка как на 999.md */
 .vtitle{flex-direction:row;align-items:flex-start;gap:20px;background:var(--bg-brand-soft);border-radius:16px;padding:24px}
