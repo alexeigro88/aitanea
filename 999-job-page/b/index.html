@@ -285,6 +285,8 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .log em{font-style:normal;color:var(--blue)}
 .log .z{color:var(--red)}
 .ptop{display:flex;justify-content:space-between;gap:12px}
+.psw{display:flex;align-items:center;gap:8px;margin-top:12px;padding-bottom:4px}.psw-l{font-size:13px;color:var(--meta)}.seg{display:inline-flex;background:var(--chip);border-radius:8px;padding:2px}.seg a{min-width:32px;height:28px;padding:0 8px;border-radius:6px;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none}.seg a.on{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08)}.psw-d{margin-left:auto;white-space:nowrap;font-size:14px;font-weight:500;color:var(--blue);text-decoration:none}
+
 .facts{margin:4px 0 0;display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
 .facts dt{font-size:13px;line-height:18px;color:var(--meta)}
 .facts dd{margin:0;font-size:14px;line-height:20px;font-weight:500}
@@ -383,7 +385,7 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 
 <div class="stage">
   <div class="phone" id="phone">
-    <div class="hbar"><span>Прототип · B · Контакт не теряется</span><button class="help" id="help" aria-label="Гипотеза и сценарии">?</button></div>
+    <div class="hbar"><span>Прототип B: Контакт не теряется</span><button class="help" id="help" aria-label="Гипотеза и сценарии">?</button></div>
     <div class="screen" id="screen"></div>
     <nav class="mnav" aria-label="Навигация приложения">
       <button class="on" data-nav="home" aria-label="Главная"><svg><use href="#i-home"/></svg></button>
@@ -399,8 +401,9 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 
   <aside class="panel" id="panel">
     <div class="card">
-      <div class="ptop"><a class="backlink" href="../index.html">← Все гипотезы</a><a class="backlink" href="https://www.figma.com/design/DyqsawpNHQ9CmVi7dZWJis/999?node-id=128-13631" target="_blank" rel="noopener">Макет в Figma</a></div>
-      <h1>B · Контакт не теряется</h1>
+      <div class="ptop"><a class="backlink" href="../index.html">← Все гипотезы</a><a class="backlink" href="https://www.figma.com/design/DyqsawpNHQ9CmVi7dZWJis/999?node-id=128-13631" target="_blank" rel="noopener">Макет в Figma</a> </div>
+      <nav class="psw" aria-label="Другие прототипы"><span class="psw-l">Гипотеза</span><span class="seg"><a href="../a/index.html" title="A: Найти быстрее">A</a><a class="on" aria-current="page">B</a><a href="../c/index.html" title="C: Новое с прошлого визита">C</a></span><a class="psw-d" href="desktop/index.html">Десктоп →</a></nav>
+      <h1>B: Контакт не теряется</h1>
       <p>После звонка спрашиваем «Как прошёл звонок?» — и звонок оставляет след.</p>
       <dl class="facts"><div><dt>Метрика</dt><dd>≥25% ответов на шторку<div class="mlive" id="mlive"></div></dd></div><div><dt>Видна за дни</dt><dd>Доля ответов «Как прошёл звонок?»</dd></div><div><dt>Не должно упасть</dt><dd>Число звонков</dd></div><div><dt>Проверка</dt><dd>Шторка на Android, 2 недели → «Мои контакты» при ≥25%</dd></div></dl>
     </div>
