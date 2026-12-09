@@ -341,9 +341,9 @@ p,h1,h2,h3,h4{margin:0}
 .wmap.w358{width:358px;height:140px;background:linear-gradient(158.64deg,#eef0f4 0%,#e1e5eb 71.429%)}
 .wmap{width:100%;border:0;cursor:pointer}
 .vacts{display:flex;flex-direction:column;gap:8px}
-.hint1{background:var(--bg-brand-soft);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px}
-.hint1 b{font-size:16px;line-height:22px;font-weight:600}
-.hint1 span{font-size:14px;line-height:20px;color:var(--text-secondary)}
+.vbox{display:flex;flex-direction:column;gap:12px}
+.hint1{font-size:14px;line-height:20px;color:var(--text-secondary);text-align:center}
+.hint1 b{font-weight:500;color:var(--text-primary)}
 /* SEO 14:1347 */
 .seo{padding:0 72px 56px;display:flex;flex-direction:column;gap:32px}
 .seo section{display:flex;flex-direction:column;gap:16px}
@@ -492,3 +492,48 @@ button.ava{cursor:pointer}
 .ad600,.adnative{background-color:#f7f7f9;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2229%2014.5%2019%2029%22%3E%3Cpath%20fill%3D%22%23ebebf0%22%20%20d%3D%22M37.734%2015c3.031%200%205.425%201.005%207.19%203.017%201.761%202.011%202.645%204.696%202.645%208.046%200%203.317-1.243%206.537-3.728%209.68l-.076.096c-2.6%203.29-6.125%205.637-10.576%207.04-.625.221-1.12.14-1.485-.243a221%20221%200%200%201-2.04-2.157c-.5-.557-.315-1.113.55-1.659%203.622-2.264%205.781-5.098%206.483-8.508-3.781-.485-6.703-3.714-6.703-7.624%200-4.203%203.378-7.62%207.568-7.686z%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2229%2014.5%2019%2029%22%3E%3Cpath%20fill%3D%22%23ebebf0%22%20transform%3D%22rotate%28180%2038.5%2029%29%22%20d%3D%22M37.734%2015c3.031%200%205.425%201.005%207.19%203.017%201.761%202.011%202.645%204.696%202.645%208.046%200%203.317-1.243%206.537-3.728%209.68l-.076.096c-2.6%203.29-6.125%205.637-10.576%207.04-.625.221-1.12.14-1.485-.243a221%20221%200%200%201-2.04-2.157c-.5-.557-.315-1.113.55-1.659%203.622-2.264%205.781-5.098%206.483-8.508-3.781-.485-6.703-3.714-6.703-7.624%200-4.203%203.378-7.62%207.568-7.686z%22/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:300px auto,360px auto}
 .ad600{background-position:-150px -255px,calc(100% + 170px) calc(100% + 280px)}
 .adnative{background-size:260px auto,320px auto;background-position:-110px -265px,calc(100% + 150px) calc(100% + 330px)}
+
+/* выпадающие «Регион» и «Зарплата от» — как список подсказок 176:10111 */
+.ddw{position:relative;flex:none}
+.fld.salary.set{color:var(--text-primary)}
+.fld.focus .ic{transform:rotate(180deg)}
+.ddm{position:absolute;left:0;top:54px;z-index:33;min-width:100%;width:max-content;background:#fff;border:1px solid var(--border-default);border-radius:12px;padding:4px 0;box-shadow:0 8px 24px rgba(23,26,33,.12)}
+.ddm>button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;height:44px;padding:0 16px;font-size:16px;line-height:22px;white-space:nowrap}
+.ddm>button:hover{background:var(--bg-subtle)}
+.ddm>button.on{background:var(--bg-brand-soft);color:var(--text-brand);font-weight:500}
+.ddsep{height:1px;background:var(--border-subtle);margin:4px 0}
+.ddm .ddchk{justify-content:flex-start;gap:10px}
+.ddchk i{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--border-default);display:grid;place-items:center;flex:none}
+.ddchk.on i{background:var(--bg-brand);border-color:var(--bg-brand);color:#fff}
+.ddchk small{margin-left:auto;font-size:14px;line-height:20px;color:var(--text-muted)}
+.ddm .ddchk.on{background:none;color:inherit;font-weight:400}
+
+/* страница вакансии: шапка-карточка и правая колонка как на 999.md */
+.vtitle{flex-direction:row;align-items:flex-start;gap:20px;background:var(--bg-brand-soft);border-radius:16px;padding:24px}
+.vlogo{width:104px;height:104px;border-radius:12px;background:#fff;color:var(--text-brand);display:grid;place-items:center;font-size:40px;line-height:48px;font-weight:700;flex:none}
+.vt-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.vtitle h1{font-size:28px;line-height:36px}
+.vco{display:flex;flex-direction:column;gap:2px}
+.vtitle .tags{margin-top:4px}.vtitle .tag{background:#fff}
+.vt-a{display:flex;gap:8px;flex:none}
+.ibtn.rnd{width:40px;height:40px;border-radius:50%;background:#fff}
+.vbox,.vcomp{border:1px solid var(--border-default);border-radius:16px;padding:19px;display:flex;flex-direction:column;gap:12px}
+.vpay{margin-bottom:4px}
+.vbox .pay2{font-size:28px;line-height:36px}
+.vbox .pay2.none{font-size:20px;line-height:28px;color:var(--text-secondary)}
+.vbox .vh-per{margin-top:0}
+.vbox .hint1{text-align:left}
+.vc-h{display:flex;align-items:center;gap:12px}
+.vc-h .lg{width:48px;height:48px;border-radius:50%;background:var(--bg-brand-soft);color:var(--text-brand);display:grid;place-items:center;font-weight:600;font-size:18px;flex:none}
+.vc-h>div{display:flex;flex-direction:column;gap:2px}.vc-h b{font-size:16px;line-height:22px;font-weight:600}
+.vc-h .ver{font-size:14px;line-height:20px}
+.vcomp .more{font-size:14px;line-height:20px;color:var(--text-brand)}
+.vc-ask{display:flex;flex-direction:column;gap:8px;padding-top:4px}
+.vc-ask h3{font-size:16px;line-height:22px;font-weight:600}
+.vc-ask .fchips{display:flex;flex-wrap:wrap;gap:8px}
+.vcomp .report{font-size:14px;line-height:20px;color:var(--text-secondary)}
+.vc-h .ver{display:inline-flex;align-items:center;gap:4px;color:var(--text-success)}.vc-h .ver .ic{width:14px;height:14px}
+.vt-a .fav{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.vbox .pay2{font-size:24px;line-height:32px;white-space:nowrap}
+.vc-ask .chip{height:32px;padding:0 12px;font-size:14px;line-height:20px;border-radius:8px}
+.vbody .rail{margin-top:36px}
