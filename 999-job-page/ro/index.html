@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototipuri · pagina principală Lucru · 999.md</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+/* Оформление — как обложка презентации: тёмный фон, голубой надзаголовок, крупный заголовок, серый лид */
+:root{--ink:#17181c;--text:#f3f4f7;--muted:#b9bdc9;--soft:#9ea3b1;--eyebrow:#8fb0ff;
+  --panel:#23252c;--line:#33363f;--blue:#2f63e6;--blue-h:#4a78ee;--amber:#ffcf8a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ink);color:var(--text);font-family:'Onest',Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.wrap{max-width:1440px;margin:0 auto;padding:clamp(40px,6.6vw,96px) clamp(20px,6.6vw,96px) 64px;display:flex;flex-direction:column;gap:clamp(36px,4vw,56px)}
+.eyebrow{margin:0;font-size:clamp(13px,1.25vw,18px);font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--eyebrow)}
+.brand{display:flex;align-items:center;gap:18px}
+.logo{width:clamp(40px,3.4vw,52px);height:auto;flex:none}
+.head{display:flex;flex-direction:column;gap:clamp(16px,2vw,28px)}
+h1{margin:0;font-size:clamp(36px,5.8vw,84px);font-weight:700;line-height:1.04;letter-spacing:-.018em;max-width:1200px}
+.lead{margin:0;font-size:clamp(17px,1.6vw,23px);line-height:1.45;color:var(--muted);max-width:980px}
+
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0;padding:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;font-size:15px;line-height:1.45;color:var(--muted)}
+.how li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--text)}
+.how b{color:var(--text);font-weight:600}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.bar h2{margin:0;font-size:clamp(22px,2vw,28px);font-weight:700}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;min-width:300px}
+.seg button{height:42px;border-radius:9px;font-weight:600;font-size:15px;color:var(--soft);padding:0 18px}
+.seg button.on{background:var(--text);color:var(--ink)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--blue-h);transform:translateY(-2px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--soft);font-weight:500}
+.letter{width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
+.card.off .letter{background:var(--line);color:var(--muted)}
+.card h3{margin:4px 0 0;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.if{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+.if b{color:var(--text);font-weight:600}
+dl{margin:4px 0 0;display:grid;gap:8px;font-size:14px;line-height:1.4;padding-top:14px;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:92px 1fr;gap:10px}
+dt{color:var(--soft)}dd{margin:0;color:var(--text)}
+.badge{font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;background:rgba(255,207,138,.14);color:var(--amber)}
+.go{margin-top:auto;height:50px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;font-size:16px;display:grid;place-items:center}
+a.card:hover .go{background:var(--blue-h)}
+.card.off .go{background:transparent;border:1px dashed var(--line);color:var(--soft)}
+
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--soft);padding-top:8px}
+@media (max-width:980px){.grid,.how{grid-template-columns:1fr}.seg{width:100%}}
+
+/* один экран без скролла */
+html,body{height:100%}
+body{overflow:auto}
+.wrap{height:100vh;box-sizing:border-box;padding:clamp(24px,5vh,64px) clamp(20px,5vw,80px) clamp(20px,3.5vh,40px);gap:clamp(14px,3vh,32px)}
+.head{gap:clamp(8px,1.6vh,16px)}
+h1{font-size:clamp(30px,min(4.6vw,6.6vh),68px);max-width:none}
+.lead{font-size:clamp(15px,min(1.4vw,2.2vh),20px)}
+.bar{margin:0}
+.bar h2{font-size:clamp(18px,2.6vh,24px)}
+.seg button{height:clamp(34px,4.6vh,42px)}
+.grid{margin-top:0;align-items:start}
+.card{padding:clamp(16px,2.2vh,22px);gap:clamp(8px,1.2vh,10px);border-radius:16px}
+.card h3{font-size:clamp(18px,2.3vh,21px);margin:0}
+.top{justify-content:flex-start;gap:10px}
+.num{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--text)}
+.card:not(.off) .num{background:var(--blue);border-color:var(--blue);color:#fff}
+.go{margin-top:6px}
+.if{font-size:16px;line-height:1.45;color:var(--text);min-height:2.9em}
+dl{padding-top:clamp(10px,1.6vh,14px);gap:8px;font-size:15px;line-height:1.4}
+dl div{grid-template-columns:96px 1fr}
+.grid{align-items:stretch}
+dl{margin-bottom:clamp(6px,1.2vh,12px)}
+.go{margin-top:auto}
+.go{height:clamp(38px,4.8vh,44px);font-size:15px}
+.foot{padding-top:0}
+@media (max-width:980px){body{overflow:auto}.wrap{height:auto}}
+.card h3{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.card h3 .n{color:var(--soft);font-weight:600}
+.card:not(.off) h3 .n{color:var(--eyebrow)}
+.card h3 .badge{font-size:12px;font-weight:600;letter-spacing:0}
+/* карточки: больше воздуха */
+.grid{gap:20px}
+.card{padding:clamp(22px,3.4vh,32px);gap:0;border-radius:16px}
+.card h3{font-size:clamp(19px,2.5vh,22px);line-height:1.25;gap:10px}
+.card .if{margin-top:clamp(8px,1.2vh,12px);min-height:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.facts{margin-top:clamp(16px,2.6vh,24px);padding-top:clamp(16px,2.6vh,24px);border-top:1px solid var(--line);display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(12px,2vh,18px) 20px}
+.fact{display:grid;gap:4px;align-content:start}
+.fact.wide{grid-column:1/-1}
+.fact span{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.fact b{font-size:15px;line-height:1.4;font-weight:500;color:var(--text)}
+.card .go{margin-top:auto}
+.card .facts{margin-bottom:clamp(20px,3vh,28px)}
+.wrap{display:flex;flex-direction:column}
+.foot{margin-top:auto}
+.acts{margin-top:auto;display:flex;gap:10px}
+.acts .go{flex:1;margin:0}
+a.go:hover{background:var(--blue-h)}
+.fig{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;height:clamp(38px,4.8vh,44px);border-radius:12px;border:1px solid var(--line);color:var(--text);font-weight:600;font-size:15px;transition:border-color .15s,background .15s}
+.fig:hover{border-color:#5a5f6c;background:rgba(255,255,255,.04)}
+.fig svg{width:12px;height:18px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(4px,1vh,8px)}
+.lk{display:inline-flex;align-items:center;gap:8px;height:clamp(38px,4.8vh,44px);padding:0 18px;border-radius:12px;border:1px solid var(--line);color:var(--text);font-weight:600;font-size:15px;transition:border-color .15s,background .15s}
+.lk:hover{border-color:#5a5f6c;background:rgba(255,255,255,.04)}
+.lk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lk.pri{background:var(--text);color:var(--ink);border-color:var(--text)}
+.lk.pri:hover{background:#fff}
+h1{font-size:clamp(28px,min(4.4vw,5.6vh),64px)}
+.wrap{gap:clamp(12px,2.6vh,28px)}
+.head{gap:clamp(8px,1.4vh,14px)}
+/* лендинг: история под первым экраном */
+html{scroll-behavior:smooth}
+.down{color:var(--eyebrow);font-weight:600}
+.down span{display:inline-block;margin-left:6px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+.story{max-width:1440px;margin:0 auto;padding:0 clamp(20px,5vw,80px) 48px}
+.st{padding:clamp(56px,8vh,96px) 0 0;display:grid;gap:20px}
+.st h2{margin:0;font-size:clamp(28px,3vw,40px);line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.sl{margin:0;font-size:18px;line-height:1.5;color:var(--muted);max-width:820px}
+.stats,.finds,.order{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+.stat,.find,.ord,.seg2,.pl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:8px;align-content:start}
+.stat b,.find b{font-size:44px;line-height:1;font-weight:700;color:var(--text)}
+.stat span{font-size:17px;font-weight:600}
+.stat small{font-size:15px;color:var(--soft);line-height:1.45}
+.find p,.seg2 p,.ord p,.pl p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.find strong{color:var(--text);font-weight:600}
+.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:8px}
+.seg2 b{font-size:18px}
+.tag{justify-self:start;margin-top:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:8px;background:rgba(47,99,230,.18);color:#a9c1ff}
+.tag.dim{background:rgba(255,255,255,.06);color:var(--soft)}
+.funnel,.mt{margin-top:12px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fr{display:grid;grid-template-columns:220px 1fr 80px;gap:16px;padding:16px 24px;border-top:1px solid var(--line);font-size:16px;line-height:1.45;color:var(--muted)}
+.fr span:first-child{color:var(--text);font-weight:600}
+.fr .h{justify-self:start;font-weight:700;color:#a9c1ff}
+.fh,.mh{border-top:0;background:rgba(255,255,255,.03);font-size:13px!important;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)!important}
+.fh span,.mh span{color:var(--soft)!important}
+.ord small,.pl small{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.ord b{font-size:20px}
+.ord.main{border-color:var(--blue);background:linear-gradient(180deg,rgba(47,99,230,.14),var(--panel) 70%)}
+.mr{display:grid;grid-template-columns:200px repeat(3,1fr);gap:16px;padding:16px 24px;border-top:1px solid var(--line);font-size:16px;line-height:1.45;color:var(--muted)}
+.mr span:first-child{color:var(--soft)}
+.mh span{text-transform:none;letter-spacing:0;font-size:15px}
+.mh span:not(:first-child){color:var(--text)!important}
+.mr .hl{color:var(--text);font-weight:500;font-size:20px}
+.plan{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:8px}
+.pl b{font-size:17px}
+.pl p{font-size:15px}
+.end{padding-bottom:24px}
+.end .grid{width:100%;margin-top:8px}
+.up{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;font-size:16px}
+.up:hover{background:var(--blue-h)}
+.foot2{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+@media (max-width:1100px){.plan{grid-template-columns:repeat(3,1fr)}.segs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.stats,.finds,.order,.segs,.plan{grid-template-columns:1fr}.fr{grid-template-columns:1fr;gap:4px}.mr{grid-template-columns:1fr;gap:4px}}
+.proc{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:pc}
+.proc li{counter-increment:pc;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:6px;align-content:start}
+.proc li::before{content:counter(pc,decimal-leading-zero);font-size:13px;font-weight:600;color:var(--eyebrow);letter-spacing:.06em}
+.proc b{font-size:17px}
+.proc span{font-size:15px;line-height:1.45;color:var(--muted)}
+.so{margin:8px 0 0;padding:16px 20px;border-left:3px solid var(--blue);background:rgba(47,99,230,.08);border-radius:0 12px 12px 0;font-size:17px;line-height:1.5;color:var(--muted);max-width:980px}
+.so b{color:var(--text)}
+.bench{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+.bc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:8px;align-content:start}
+.bc small,.win small{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.bc b{font-size:19px}
+.bc p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.win{margin-top:4px;background:linear-gradient(180deg,rgba(47,99,230,.14),var(--panel) 80%);border:1px solid var(--blue);border-radius:16px;padding:24px;display:grid;gap:8px}
+.win p{margin:0;font-size:18px;line-height:1.5;color:var(--text);max-width:1000px}
+@media (max-width:1100px){.proc{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){.proc,.bench{grid-template-columns:1fr}}
+/* воздух и радиусы под сквирклы */
+.grid{gap:24px}
+.card{padding:clamp(24px,3.6vh,34px);border-radius:24px}
+.stats,.finds,.order,.bench,.segs{gap:24px}
+.stat,.find,.ord,.seg2,.bc,.win{padding:32px;border-radius:24px;gap:12px}
+.proc{gap:16px}
+.proc li{padding:24px;border-radius:20px;gap:8px}
+.plan{grid-template-columns:repeat(3,1fr);gap:16px}
+.pl{padding:28px;border-radius:20px;gap:8px}
+.pl p{font-size:16px}
+.funnel,.mt{border-radius:24px}
+.fr,.mr{padding:20px 32px}
+.st{gap:24px}
+.go,.fig,.up{border-radius:14px}
+.seg{border-radius:14px}.seg button{border-radius:10px}
+.tag{border-radius:8px;padding:5px 12px}
+@media (max-width:1100px){.plan{grid-template-columns:repeat(2,1fr)}}
+.acts{flex-wrap:wrap}.acts .go{white-space:nowrap;min-width:160px;padding:0 16px}.fig{white-space:nowrap}
+@media (max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{padding:22px}.facts{grid-template-columns:1fr}}
+@media (max-width:860px){.plan{grid-template-columns:1fr}}
+.find{gap:0}
+.find b{margin-bottom:20px}
+.ft{display:block;font-size:19px;line-height:1.3;font-weight:600;color:var(--text);margin-bottom:10px}
+.find p{font-size:16px;line-height:1.55;color:var(--soft)}
+.chg{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.chg li{position:relative;padding-left:18px;font-size:15px;line-height:1.45;color:var(--text)}
+.chg li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--eyebrow)}
+.chk{margin:6px 0 0!important;padding-top:12px;border-top:1px solid var(--line);font-size:14px!important;color:var(--muted)!important}
+.chk span{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}
+.fr{grid-template-columns:220px 1fr 90px}
+/* акцент из логотипа 999 — приглушённый жёлтый, только в надзаголовках и порогах */
+:root{--accent:#abb352}
+.eyebrow{color:var(--accent)}
+.fact b em{font-style:normal;color:var(--accent);font-weight:600}
+/* превью экранов в таблице аудита */
+.fr{grid-template-columns:300px 1fr 90px;align-items:center}
+.fr.has{transition:background .15s}
+.fr.has .stp{cursor:zoom-in;justify-self:start}
+.fr.has .stp:hover{color:#fff}
+.fr.has:focus-visible{background:rgba(255,255,255,.035);outline:none}
+.stp{display:flex;align-items:center;gap:12px}
+.th{width:26px;height:26px;flex:none;border-radius:7px;object-fit:cover;object-position:top;border:0;filter:brightness(.7) saturate(.85);transition:transform .2s ease,filter .2s ease}
+.fr.has .stp:hover .th,.fr.has:focus-visible .th{transform:scale(1.08);filter:none}
+.pv{position:fixed;z-index:100;left:0;top:0;pointer-events:none;will-change:transform}
+.pv-in{background:#fff;padding:5px;border-radius:16px;box-shadow:0 30px 70px -14px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);opacity:0;filter:blur(8px);transform:translateY(26px) scale(.55) rotate(-7deg);transform-origin:50% 100%;transition:opacity .25s ease,filter .35s ease,transform .6s cubic-bezier(.34,1.56,.64,1)}
+.pv.below .pv-in{transform-origin:50% 0;transform:translateY(-26px) scale(.55) rotate(7deg)}
+.pv.on .pv-in{opacity:1;filter:none;transform:none}
+.pv.out .pv-in{transition:opacity .16s ease,filter .16s ease,transform .22s ease}
+.pv-img{overflow:hidden;border-radius:11px;clip-path:inset(0 0 100% 0 round 11px);transition:clip-path .65s cubic-bezier(.65,0,.35,1) .06s}
+.pv.on .pv-img{clip-path:inset(0 0 0 0 round 11px)}
+.pv img{display:block;transform:scale(1.14);transition:transform .9s cubic-bezier(.16,1,.3,1) .06s}
+.pv.on img{transform:none}
+.pv p{margin:0;padding:9px 8px 4px;font-size:13px;line-height:1.4;color:#5c5c64;opacity:0;transform:translateY(6px);transition:opacity .3s ease .22s,transform .4s cubic-bezier(.16,1,.3,1) .22s}
+.pv.on p{opacity:1;transform:none}
+.pv.out .pv-img,.pv.out img,.pv.out p{transition:none}
+@media (max-width:860px){.fr{grid-template-columns:1fr}}
+.pl small{font-size:15px;letter-spacing:.02em;text-transform:none;font-weight:600;color:var(--muted)}
+/* плавное наведение на карточки гипотез */
+.grid .card{transition:transform .9s cubic-bezier(.19,1,.22,1),background-color .7s ease;will-change:transform;backface-visibility:hidden}
+@media (hover:hover){.grid .card:hover{transform:translateY(-3px) scale(1.015);background-color:#25272e}}
+@media (prefers-reduced-motion:reduce){.grid .card{transition:background-color .3s}.grid .card:hover{transform:none}}
+.acts .go,.acts .fig{border-radius:10px}
+.seg button:focus{outline:none}.seg button:focus-visible{box-shadow:inset 0 0 0 2px var(--eyebrow)}
+main h1{line-height:1.14}
+/* лейблы — сине-голубые */
+:root{--label:#8fb0ff}
+.fact span,.pl small,.ord small,.chk span,.bc small,.win small,.proc li::before,.fh span,.mh span:first-child{color:var(--label)!important;opacity:1}
+/* мобильная раскладка — последней, чтобы перебивать всё выше */
+@media (max-width:980px){
+  .grid{grid-template-columns:1fr;gap:14px}
+  .card{padding:22px}
+  .facts{grid-template-columns:1fr 1fr}
+  .bar{flex-wrap:wrap;gap:12px}
+  .seg{width:100%}
+  .stats,.finds,.order,.segs,.bench,.proc,.plan{grid-template-columns:1fr}
+  .fr,.mr{grid-template-columns:1fr;gap:6px;padding:16px 20px}
+  .mh,.fh{display:none}
+  .mr span:first-child{color:var(--label);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  .mr span:nth-child(2)::before{content:"A · ";color:var(--soft)}
+  .mr span:nth-child(3)::before{content:"B · ";color:var(--soft)}
+  .mr span:nth-child(4)::before{content:"C · ";color:var(--soft)}
+  .foot{flex-direction:column;align-items:flex-start;gap:10px}
+  .stat,.find,.ord,.seg2,.bc,.win,.pl,.proc li{padding:22px}
+  .st{padding-top:56px}
+  .sl,.win p,.so{font-size:16px}
+  main h1 br{display:none}
+}
+.brand .eyebrow{font-size:clamp(12px,1.05vw,15px)}
+.foot2{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.me{display:flex;gap:24px}
+.me a{display:inline-flex;align-items:center;color:var(--blue-h);font-weight:600;transition:color .2s}
+.me a:hover{color:#8fb0ff}
+.me svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.me svg.li{fill:currentColor;stroke:none}
+/* Переключатель языка — справа в шапке */
+.lang{margin-left:auto;display:inline-flex;gap:2px;padding:3px;background:var(--panel);border:1px solid var(--line);border-radius:11px;flex:none}
+.lang a{min-width:40px;height:30px;display:grid;place-items:center;padding:0 10px;border-radius:8px;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--soft);transition:color .2s,background .2s}
+.lang a:hover{color:var(--text)}
+.lang a.on{background:var(--text);color:var(--ink)}
+.lang a:focus{outline:none}.lang a:focus-visible{box-shadow:inset 0 0 0 2px var(--eyebrow)}
+@media (max-width:600px){.brand{flex-wrap:wrap;row-gap:12px}.brand .eyebrow{order:3;flex-basis:100%}}
+/* Ссылка «Как я пришёл…»: при наведении текст светлеет, снизу проявляется линия, стрелка опускается */
+.down{position:relative;display:inline-flex;align-items:center;padding:4px 0;border-radius:6px;transition:color .35s cubic-bezier(.19,1,.22,1)}
+.down::after{content:"";position:absolute;left:0;right:22px;bottom:0;height:1.5px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.19,1,.22,1)}
+.down:hover{color:#c3d3ff}
+.down:hover::after{transform:scaleX(1)}
+.down:hover span{animation-play-state:paused;transform:translateY(3px)}
+.down span{transition:transform .35s cubic-bezier(.19,1,.22,1)}
+.down:focus{outline:none}.down:focus-visible{box-shadow:0 0 0 3px rgba(143,176,255,.45)}
+/* Сегменты: строка «Are nevoie de» прижата к низу карточки, метка гипотезы под ней */
+.seg2{display:flex;flex-direction:column}
+.seg2 .need{margin:auto 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--text)}
+.seg2 .need span{display:block;margin-bottom:4px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--label)}
+.seg2 .tag{margin-top:14px}
+/* «Unde 999 e mai puternic» и карточка B — без отдельной подсветки, как остальные блоки */
+.ord.main,.win{background:var(--panel);border-color:var(--line)}
+/* Ссылки в футере: при наведении светлеют и снизу проявляется линия — как у «Как я пришёл…» */
+.me a{position:relative;padding:4px 0;border-radius:6px;transition:color .35s cubic-bezier(.19,1,.22,1)}
+.me a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.19,1,.22,1)}
+.me a:hover::after{transform:scaleX(1)}
+.me a:focus{outline:none}.me a:focus-visible{box-shadow:0 0 0 3px rgba(143,176,255,.45)}
+</style>
+</head>
+<body>
+<main class="wrap" id="top">
+  <div class="brand"><svg class="logo" aria-label="999" role="img" xmlns="http://www.w3.org/2000/svg" width="48" height="31" fill="none" viewBox="0 0 48 31"><path fill="#f0432b" fill-rule="evenodd" d="M22.958 0c3.356 0 6.007 1.113 7.962 3.34 1.949 2.227 2.928 5.199 2.928 8.908 0 3.673-1.377 7.238-4.128 10.718l-.084.106q-4.318 5.464-11.71 7.794-1.038.367-1.644-.269-1.125-1.176-2.26-2.388c-.553-.617-.348-1.232.61-1.837 4.01-2.507 6.401-5.644 7.178-9.419-4.187-.538-7.422-4.112-7.422-8.441 0-4.654 3.74-8.436 8.38-8.51z" clip-rule="evenodd"/><path fill="#f7ad1e" fill-rule="evenodd" d="M6.117 4.771q3.331 0 5.271 2.212c1.29 1.474 1.939 3.441 1.939 5.898 0 2.431-.912 4.791-2.733 7.096l-.056.07q-2.859 3.616-7.753 5.16-.687.242-1.088-.178-.744-.78-1.497-1.581-.547-.614.405-1.217 3.98-2.488 4.752-6.235a5.64 5.64 0 0 1-4.914-5.59 5.64 5.64 0 0 1 5.548-5.634z" clip-rule="evenodd"/><path fill="#abb352" fill-rule="evenodd" d="M40.79 4.771q3.331 0 5.272 2.212Q47.999 9.195 48 12.88c0 2.431-.912 4.791-2.733 7.096l-.055.07q-2.858 3.616-7.754 5.16-.686.242-1.088-.178a232 232 0 0 1-1.496-1.581q-.548-.614.404-1.217 3.981-2.488 4.752-6.235a5.64 5.64 0 0 1-4.914-5.59 5.64 5.64 0 0 1 5.548-5.634z" clip-rule="evenodd"/></svg><p class="eyebrow">Sarcină de test 999.md/work</p><nav class="lang" aria-label="Limba"><a href="/" hreflang="ru" lang="ru">RU</a><a class="on" href="/ro/" hreflang="ro" aria-current="page">RO</a></nav></div>
+
+  <div class="head">
+    <h1>Pagina principală Lucru: trei ipoteze <br>pe care le poți încerca</h1>
+    <p class="lead">Am analizat site-ul și aplicația 999, am găsit unde se pierd oamenii în drum spre un post vacant și am propus trei ipoteze cu metrici. Fiecare poate fi deschisă în Figma sau încercată în prototip.</p>
+  </div>
+
+
+  <div class="bar">
+    <h2>Alegeți ipoteza</h2>
+    <div class="seg" role="group" aria-label="Dispozitiv">
+      <button data-dev="mobile" class="on">Mobil 390 px</button>
+      <button data-dev="desktop">Desktop 1440 px</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="foot">
+    <a class="down" href="#story">Cum am ajuns la aceste ipoteze <span>↓</span></a>
+    <span>Alexei Grosul · Product Designer · decembrie 2026</span>
+  </div>
+</main>
+
+<div class="story" id="story">
+
+  <section class="st">
+    <p class="eyebrow">01. Sarcina și abordarea</p>
+    <h2>Cum am lucrat</h2>
+    <p class="sl">Sarcina — trei variante ale paginii principale Lucru. Nu am început cu ecranele, ci cu întrebarea: unde se pierde acum omul pe drumul de la pagina principală până la apelul către angajator — și ce schimbare dă un rezultat măsurabil.</p>
+    <ol class="proc">
+      <li><b>Scop și date</b><span>Metrica 999, ponderea traficului și a contactărilor, ce nu avem voie să înrăutățim</span></li>
+      <li><b>Drumul candidatului</b><span>Am parcurs căutarea pe site-ul mobil, pe desktop și în aplicație</span></li>
+      <li><b>Concurenți</b><span>lucru.md, rabota.md, robota.ua, hh.ru — ce funcționează la ei</span></li>
+      <li><b>Ipoteze</b><span>Fiecare — cu metrică, prag și plan pentru cazul în care greșesc</span></li>
+      <li><b>Machete și prototip</b><span>Figma pe componente și prototip interactiv</span></li>
+    </ol>
+  </section>
+
+  <section class="st">
+    <p class="eyebrow">02. Context</p>
+    <h2>Ce considerăm succes</h2>
+    <p class="sl">Metrica principală 999 — drumul „pagina principală → vizualizarea postului → contactare”. Pentru angajator — numărul de publicări.</p>
+    <div class="stats">
+      <div class="stat"><b>88%</b><span>din traficul Lucru — de pe telefon</span><small>≈50% aplicația, 38% site-ul mobil, 12% desktop</small></div>
+      <div class="stat"><b>80%</b><span>din contactări — apel</span><small>≈11% formularul de aplicare, ≈7% chat</small></div>
+      <div class="stat"><b>4 896</b><span>posturi vacante în secțiune</span><small>Limită: veniturile din publicitate, traficul SEO și viteza nu scad</small></div>
+    </div>
+  </section>
+
+  <section class="st">
+    <p class="eyebrow">03. Pentru cine</p>
+    <h2>În Lucru se vine cu scopuri diferite</h2>
+    <div class="segs">
+      <div class="seg2"><b>„Știu ce caut”</b><p>Șofer cat. C în Chișinău. Să găsească rapid și să compare după bani și loc.</p><p class="need"><span>Are nevoie de</span>Căutare cu oraș, posturi proaspete, salariul în anunț</p><span class="tag">Ipoteza A</span></div>
+      <div class="seg2"><b>„Caut activ”</b><p>Sună la mai multe posturi, așteaptă răspuns, revine în fiecare zi.</p><p class="need"><span>Are nevoie de</span>Urma apelului, memento, noutăți după propria căutare</p><span class="tag">Ipotezele B și C</span></div>
+      <div class="seg2"><b>„Nu știu ce anume”</b><p>Student, după concediul de maternitate, se gândește să plece. Alege după situație, nu după profesie.</p><p class="need"><span>Are nevoie de</span>Intrare după situație: fără experiență, part-time, în străinătate</p><span class="tag dim">Mai târziu</span></div>
+      <div class="seg2"><b>„Caut angajat”</b><p>Magazin, service auto, cafenea. Să publice postul și să primească apeluri de la oameni potriviți.</p><p class="need"><span>Are nevoie de</span>Intrare vizibilă spre publicare și pași clari de pe telefon</p><span class="tag dim">Publicarea postului</span></div>
+    </div>
+    <p class="so"><b>Concluzie.</b> Pagina principală lucrează pentru primele două segmente: ele aduc cele mai multe apeluri. Segmentele sunt o presupunere de lucru: le verificăm după ponderea vizitelor cu căutare și a vizitelor repetate, le precizăm cu loguri de căutare și interviuri.</p>
+  </section>
+
+  <section class="st">
+    <p class="eyebrow">04. Audit</p>
+    <h2>Unde se pierd oamenii acum</h2>
+    <p class="sl">Am parcurs drumul candidatului pe site-ul mobil, pe desktop și în aplicația de pe iPhone — ca utilizator autentificat, 6–7 decembrie. Trei constatări care costă cel mai mult:</p>
+    <div class="finds">
+      <div class="find"><b>26%</b><strong class="ft">Rubrica e aleasă în locul omului</strong><p>„Auto-business” e selectat implicit: 1&nbsp;281 din 4&nbsp;896 de posturi, nu poate fi deselectat. Până la primul buton „Sună” — 1,4&nbsp;ecrane.</p></div>
+      <div class="find"><b>1 literă</b><strong class="ft">Căutarea pierde cererea</strong><p>Pe site-ul mobil sugestia „șofer” deschide tot „Auto-business”, iar greșeala „sofr” duce în căutarea generală 999.</p></div>
+      <div class="find"><b>3 pași</b><strong class="ft">Apel fără urmă</strong><p>„Sună” e al doilea buton, apoi o fereastră cu numărul și o întrebare de sistem. După apel aplicația nu întreabă nimic.</p></div>
+    </div>
+    <div class="funnel">
+      <div class="fr fh"><span>Pas</span><span>Ce împiedică</span><span>Repară</span></div>
+      <div class="fr has" tabindex="0" data-img="/audit/1-see.jpg" data-cap="Site-ul mobil: „Auto-business” selectat implicit, pe buton 1 286 de anunțuri"><span class="stp"><img class="th" src="/audit/1-see.jpg" alt="" loading="lazy">Să vadă posturile</span><span>Rubrica e aleasă în locul omului, lista abia după 1,4 ecrane</span><span class="h">A</span></div>
+      <div class="fr has" tabindex="0" data-img="/audit/2-search.jpg" data-cap="Telefon: sugestia „șofer” → nimic → tot „Auto-business”"><span class="stp"><img class="th" src="/audit/2-search.jpg" alt="" loading="lazy">Să găsească unul potrivit</span><span>Site-ul mobil pierde cererea, o greșeală duce în 999 general</span><span class="h">A</span></div>
+      <div class="fr has" tabindex="0" data-img="/audit/3-filter.jpg" data-cap="Filtrul „de la 15 000”: 1 283 → 386 de anunțuri în „Auto-business”"><span class="stp"><img class="th" src="/audit/3-filter.jpg" alt="" loading="lazy">Să filtreze</span><span>„De la 15 000” elimină tacit 70% din posturile rubricii</span><span class="h">A</span></div>
+      <div class="fr has" tabindex="0" data-img="/audit/4-feed.jpg" data-cap="Lista „Posturi vacante”: un serviciu și un CV în loc de posturi, patru carduri fără salariu"><span class="stp"><img class="th" src="/audit/4-feed.jpg" alt="" loading="lazy">Să se decidă</span><span>4 din 16 carduri din listă nu sunt posturi, 5 din 12 nu au salariu. Reparăm la publicare: salariul e obligatoriu sau „negociabil”</span><span class="h">Publicare</span></div>
+      <div class="fr has" tabindex="0" data-img="/audit/5-contact.jpg" data-cap="Site-ul mobil, postul: „Aplică” e principal, „Sună” — secundar"><span class="stp"><img class="th" src="/audit/5-contact.jpg" alt="" loading="lazy">Să contacteze</span><span>„Sună” și „Aplică” concurează, telefonul e ascuns după un clic</span><span class="h">B</span></div>
+      <div class="fr has" tabindex="0" data-img="/audit/6-after-call.jpg" data-cap="Aplicația, revenire după apel: același post, nicio întrebare, nicio urmă"><span class="stp"><img class="th" src="/audit/6-after-call.jpg" alt="" loading="lazy">Să ajungă la rezultat</span><span>După apel aplicația nu întreabă nimic</span><span class="h">B</span></div>
+      <div class="fr has" tabindex="0" data-img="/audit/7-return.jpg" data-cap="Pagina principală a aplicației, utilizator autentificat: nici căutarea anterioară, nici posturi noi după ea"><span class="stp"><img class="th" src="/audit/7-return.jpg" alt="" loading="lazy">Să revină</span><span>Pagina principală nu ține minte căutarea anterioară, noutățile nu se văd</span><span class="h">C</span></div>
+    </div>
+    <p class="so"><b>Concluzie.</b> Cel mai mult pierdem la primul pas și după apel. Aplicația deja caută corect — site-ul mobil are nevoie de paritate, nu de o căutare nouă.</p>
+  </section>
+
+  <section class="st">
+    <p class="eyebrow">05. Concurenți</p>
+    <h2>Ce funcționează la alții și unde poate câștiga 999</h2>
+    <div class="bench">
+      <div class="bc"><small>lucru.md</small><b>Profesii cu numărul de posturi</b><p>Intrarea pe profesie arată imediat volumul pieței. Filtrul „Salariu indicat” direct pe pagina principală.</p><span class="tag">Preluat în A</span></div>
+      <div class="bc"><small>robota.ua</small><b>Filtre rapide după situație</b><p>„Fără experiență”, „Pentru studenți”, „Part-time” — intrare pentru cei care încă nu știu profesia.</p><span class="tag">Preluat în A, mai târziu — intrare după situație</span></div>
+      <div class="bc"><small>hh.ru</small><b>Intervalul și perioada salariului</b><p>Intervalul în cardul profesiei și „pe lună / pe tură” în anunț — mai ușor de comparat.</p><span class="tag">Preluat în card</span></div>
+    </div>
+    <div class="win"><small>Unde 999 e mai puternic</small><p>Un public mare care nu caută activ de lucru, un cont gata făcut cu telefon și chat și harta posturilor — pe paginile principale rabota.md și lucru.md ea nu se vede. Contul e baza ipotezei B: apelul poate lăsa urmă.</p></div>
+  </section>
+
+  <section class="st">
+    <p class="eyebrow">06. Soluția</p>
+    <h2>Întâi A, pariul principal — B, apoi C</h2>
+    <div class="order">
+      <div class="ord"><small>Săptămânile 1–3 · imediat</small><b>A · Găsește mai repede</b><p>Repară ce e deja stricat. Risc aproape zero — sunt corecturi de erori.</p><ul class="chg"><li>Sugestia deschide direct posturile</li><li>Rubrica nu e selectată implicit</li><li>Greșeala de tastare se corectează în Lucru</li></ul><p class="chk"><span>Verificare</span>înainte/după + A/B pe listă, 2 săptămâni</p></div>
+      <div class="ord main"><small>Săptămânile 6–14 · pariul principal</small><b>B · Contactul nu se pierde</b><p>Pentru prima dată face vizibile 80% din contactări — pentru om, angajator și 999.</p><ul class="chg"><li>Panoul „Cum a decurs apelul?”</li><li>„Contactele mele” cu mementouri</li><li>Aplicare dintr-un clic</li></ul><p class="chk"><span>Verificare</span>doar panoul, întâi pe Android: pondere mare și revenire rapidă, 2 săptămâni</p></div>
+      <div class="ord"><small>Săptămânile 8–12</small><b>C · Nou de la ultima vizită</b><p>Consolidează revenirile pe care le pornește B. Testăm pe alt grup.</p><ul class="chg"><li>Blocul „De la ultima vizită”</li><li>Numărul celor noi după căutarea anterioară</li><li>Abonare la căutare</li></ul><p class="chk"><span>Verificare</span>A/B în aplicație, 2 săptămâni, separat de B</p></div>
+    </div>
+  </section>
+
+  <section class="st">
+    <p class="eyebrow">07. Metrici</p>
+    <h2>Cum vom ști că a funcționat</h2>
+    <p class="sl">Fiecare ipoteză are pragul stabilit dinainte: a trecut — o dezvoltăm, n-a trecut — revenim. Creșterea o calculăm față de baza săptămânii 0.</p>
+    <div class="mt">
+      <div class="mr mh"><span></span><span>A · Găsește mai repede</span><span>B · Contactul nu se pierde</span><span>C · Nou de la ultima vizită</span></div>
+      <div class="mr"><span>Metrica principală</span><span>Ponderea vizitelor cu vizualizarea unui post</span><span>Reveniri în 7 zile, contactări per vizită</span><span>Vizualizări de posturi la cei care revin</span></div>
+      <div class="mr"><span>Vizibilă în câteva zile</span><span>Ponderea căutărilor cu un post deschis</span><span>Ponderea răspunsurilor la „Cum a decurs apelul?”</span><span>Clicuri pe „Arată noile”, abonări</span></div>
+      <div class="mr"><span>Prag</span><span class="hl">+3%</span><span class="hl">≥25% răspunsuri</span><span class="hl">+5%</span></div>
+      <div class="mr"><span>Nu trebuie să scadă</span><span>Veniturile din publicitate, traficul SEO</span><span>Numărul de apeluri</span><span>Clicuri pe publicitate pe pagina principală</span></div>
+      <div class="mr"><span>Beneficiul pentru 999</span><span>Mai multe contactări către angajatori</span><span>Rezultatul vizibil al apelurilor, publicări repetate</span><span>Reveniri fără costuri de trafic</span></div>
+    </div>
+  </section>
+
+  <section class="st">
+    <p class="eyebrow">08. Plan</p>
+    <h2>Ce facem pe săptămâni</h2>
+    <div class="plan">
+      <div class="pl"><small>Săptămânile 0–1</small><b>Marcarea evenimentelor</b><p>Căutare, cerere salvată, plecare în 999 general, tipul contactului</p></div>
+      <div class="pl"><small>Săptămânile 1–3</small><b>Corecturi A</b><p>Căutare, rubrica implicită, contor, filtrul de salariu</p></div>
+      <div class="pl"><small>Săptămânile 3–8</small><b>Teste A/B</b><p>Lista mai sus, „Sună” versus „Aplică”</p></div>
+      <div class="pl"><small>Săptămânile 4–10</small><b>Listă curată</b><p>La publicare: salariu obligatoriu sau „negociabil”, tipul anunțului, perioada; fără dubluri</p></div>
+      <div class="pl"><small>Săptămânile 6–14</small><b>MVP B</b><p>Panou după apel, „Contactele mele”, memento</p></div>
+      <div class="pl"><small>Săptămânile 8–12</small><b>Varianta C</b><p>„De la ultima vizită” și abonare</p></div>
+    </div>
+  </section>
+
+  <section class="st">
+    <p class="eyebrow">09. Ipoteze de lucru</p>
+    <h2>Pe ce se sprijină totul și ce fac dacă greșesc</h2>
+    <div class="order">
+      <div class="ord"><b>Majoritatea sunt autentificați</b><p>Jumătate din trafic vine din aplicație, contul e comun pentru tot 999. Dacă sunt sub 50% — întâi mecanica pentru vizitatori, iar B se amână cu un trimestru.</p></div>
+      <div class="ord"><b>Apelul rămâne principal</b><p>80% din contactări sunt apeluri. Dacă aplicarea dintr-un clic le ajunge din urmă, butonul principal pe telefon îl schimbăm după date.</p></div>
+      <div class="ord"><b>Efectele sunt estimări</b><p>Nu am date interne. De aceea fiecare ipoteză are dinainte un prag de decizie și un plan de revenire.</p></div>
+    </div>
+  </section>
+
+  <section class="st">
+    <p class="eyebrow">10. Start</p>
+    <h2>Ce e nevoie pentru a începe</h2>
+    <div class="order">
+      <div class="ord"><b>Datele săptămânii 0</b><p>Conversia actuală „pagina principală → post → contactare” — față de ea calculăm creșterea și ajustăm pragurile.</p></div>
+      <div class="ord"><b>Marcarea evenimentelor</b><p>Căutare, zero rezultate, atingere pe număr, răspuns în panou — lista există deja în prototip.</p></div>
+      <div class="ord"><b>Decizia pentru B</b><p>Aprobarea testului cu panoul pe Android, apoi iOS: e pariul principal și cel mai rapid semnal.</p></div>
+    </div>
+    <p class="so"><b>Primul rezultat — peste 3 săptămâni:</b> căutarea A reparată pe site-ul mobil și baza pentru decizia privind B.</p>
+  </section>
+
+  <section class="st end">
+    <p class="eyebrow">Ipoteze</p>
+    <h2>Deschideți prototipul sau macheta</h2>
+    <div class="grid" id="grid2"></div>
+  </section>
+
+  <footer class="foot2"><span>Alexei Grosul · Product Designer · decembrie 2026</span><nav class="me">
+    <a href="https://grosul.design" target="_blank" rel="noopener">grosul.design</a>
+    <a href="https://www.linkedin.com/in/alexei-grosul-63aa6a73" target="_blank" rel="noopener">LinkedIn</a>
+  </nav></footer>
+</div>
+<script>
+var H=[
+  {n:1,t:'Găsește mai repede',w:'Săptămânile 1–3',
+   d:'Căutarea duce direct la posturi, rubrica nu e aleasă în locul omului.',
+   m:'Vizite cu vizualizarea unui post <em>+3%</em>',
+   p:'Sugestie, greșeală de tastare, filtre, apel',
+   href:{mobile:'/a/',desktop:'/a/desktop/'},figmaD:'https://www.figma.com/design/DyqsawpNHQ9CmVi7dZWJis/999?node-id=128-12246',figma:'https://www.figma.com/design/cHHbp4uF2JKnirOxKAifTu/999-Lucru-%E2%80%94-%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F--3-%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%D0%B0?node-id=48-12010'},
+  {n:2,t:'Contactul nu se pierde',w:'Săptămânile 6–14',main:1,
+   d:'După apel întrebăm „Cum a decurs apelul?” — și apelul lasă urmă.',
+   m:'<em>25%</em> răspunsuri în panou',
+   p:'Apel, panou, „Contactele mele”',
+   href:{mobile:'/b/',desktop:'/b/desktop/'},figmaD:'https://www.figma.com/design/DyqsawpNHQ9CmVi7dZWJis/999?node-id=128-13822',figma:'https://www.figma.com/design/cHHbp4uF2JKnirOxKAifTu/999-Lucru-%E2%80%94-%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F--3-%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%D0%B0?node-id=48-12485'},
+  {n:3,t:'Nou de la ultima vizită',w:'Săptămânile 8–12',
+   d:'Celui care revine — noutăți după căutarea lui și abonare la actualizări.',
+   m:'Vizualizări la cei care revin <em>+5%</em>',
+   p:'„De la ultima vizită”, abonare',
+   href:{mobile:'/c/',desktop:'/c/desktop/'},figmaD:'https://www.figma.com/design/DyqsawpNHQ9CmVi7dZWJis/999?node-id=84-12072',figma:'https://www.figma.com/design/cHHbp4uF2JKnirOxKAifTu/999-Lucru-%E2%80%94-%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F--3-%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%D0%B0?node-id=48-12920'}
+];
+var dev=(location.hash.slice(1)==='desktop')?'desktop':'mobile';
+function render(){
+  document.querySelectorAll('.seg button').forEach(function(b){b.classList.toggle('on',b.dataset.dev===dev);});
+  var html=H.map(function(h){
+    var url=h.href[dev];
+    return '<div class="card'+(url?'':' off')+'">'
+      +'<h3>'+h.t+'</h3><p class="if">'+h.d+'</p>'
+      +'<div class="facts"><div class="fact wide"><span>Metrica de succes</span><b>'+h.m+'</b></div><div class="fact"><span>Ce verificăm</span><b>'+h.p+'</b></div><div class="fact"><span>Termene</span><b>'+h.w+'</b></div></div>'
+      +'<div class="acts">'+(url?'<a class="go" href="'+url+'">Deschide prototipul</a>':'<span class="go">Prototip în lucru</span>')
+      +'<a class="fig" href="'+(dev==='desktop'&&h.figmaD?h.figmaD:h.figma)+'" target="_blank" rel="noopener"><svg viewBox="0 0 38 57" aria-hidden="true"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>Figma</a></div></div>';
+  }).join('');
+  document.getElementById('grid').innerHTML=html;var g2=document.getElementById('grid2');if(g2)g2.innerHTML=html;
+}
+document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;dev=b.dataset.dev;history.replaceState(null,'','#'+dev);render();});
+render();
+</script>
+<script>
+/* Сквиркл со сглаживанием 60% — алгоритм Figma Corner Smoothing (как figma-squircle) */
+(function(){
+  var SEL='.lang,.lang a,.th,.card,.go,.fig,.seg,.seg button,.stat,.find,.ord,.seg2,.bc,.win,.proc li,.pl,.funnel,.mt,.up,.tag';
+  var rad=function(d){return d*Math.PI/180;};
+  function params(r,s,budget){
+    var p=(1+s)*r;
+    var max=budget/r-1; s=Math.max(0,Math.min(s,max)); p=Math.min(p,budget);
+    var arc=90*(1-s), arcLen=Math.sin(rad(arc/2))*r*Math.SQRT2, alpha=(90-arc)/2;
+    var p34=r*Math.tan(rad(alpha/2)), beta=45*s, c=p34*Math.cos(rad(beta)), d=c*Math.tan(rad(beta));
+    var b=(p-arcLen-c-d)/3, a=2*b;
+    return {a:a,b:b,c:c,d:d,p:p,L:arcLen,r:r};
+  }
+  function path(w,h,r,s){
+    if(r<=0)return 'M0 0H'+w+'V'+h+'H0Z';
+    var q=params(r,s,Math.min(w,h)/2),a=q.a,b=q.b,c=q.c,d=q.d,p=q.p,L=q.L,R=q.r,f=function(n){return +n.toFixed(3);};
+    return ['M',f(w-p),0,'c',f(a),0,f(a+b),0,f(a+b+c),f(d),'a',R,R,0,0,1,f(L),f(L),'c',f(d),f(c),f(d),f(b+c),f(d),f(a+b+c),
+      'L',w,f(h-p),'c',0,f(a),0,f(a+b),f(-d),f(a+b+c),'a',R,R,0,0,1,f(-L),f(L),'c',f(-c),f(d),f(-(b+c)),f(d),f(-(a+b+c)),f(d),
+      'L',f(p),h,'c',f(-a),0,f(-(a+b)),0,f(-(a+b+c)),f(-d),'a',R,R,0,0,1,f(-L),f(-L),'c',f(-d),f(-c),f(-d),f(-(b+c)),f(-d),f(-(a+b+c)),
+      'L',0,f(p),'c',0,f(-a),0,f(-(a+b)),f(d),f(-(a+b+c)),'a',R,R,0,0,1,f(L),f(-L),'c',f(c),f(-d),f(b+c),f(-d),f(a+b+c),f(-d),'Z'].join(' ');
+  }
+  function shape(el){
+    var ds=el.dataset;
+    if(!ds.sq){
+      var cs=getComputedStyle(el),bw=parseFloat(cs.borderTopWidth)||0;
+      ds.sq=1;ds.r=parseFloat(cs.borderTopLeftRadius)||0;ds.bw=bw;ds.bc=bw?cs.borderTopColor:'';ds.bs=cs.borderTopStyle;
+      ds.bg=cs.backgroundImage==='none'?'':cs.backgroundImage;
+      el.style.borderRadius='0';if(bw)el.style.borderColor='transparent';
+    }
+    var w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
+    var r=Math.min(+ds.r,Math.min(w,h)/2);
+    el.style.clipPath="path('"+path(w,h,r,0.6)+"')";
+    if(ds.bc){
+      var bw=+ds.bw,dash=ds.bs==='dashed'?' stroke-dasharray="5 4"':'';
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><path transform="translate('+bw/2+' '+bw/2+')" d="'+path(w-bw,h-bw,Math.max(0,r-bw/2),0.6)+'" fill="none" stroke="'+ds.bc+'" stroke-width="'+bw+'"'+dash+'/></svg>';
+      el.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")'+(ds.bg?','+ds.bg:'');
+      el.style.backgroundSize='100% 100%'+(ds.bg?',100% 100%':'');
+      el.style.backgroundRepeat='no-repeat';el.style.backgroundOrigin='border-box';
+    }
+  }
+  var ro=new ResizeObserver(function(es){es.forEach(function(e){shape(e.target);});});
+  function apply(){document.querySelectorAll(SEL).forEach(function(el){if(!el.dataset.sqo){el.dataset.sqo=1;ro.observe(el);}shape(el);});}
+  window.applySquircles=apply;
+  new MutationObserver(function(){apply();}).observe(document.body,{childList:true,subtree:true});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(apply);
+  apply();
+})();
+</script>
+<script>
+/* Плавный скролл колесом/тачпадом (инерция как в Lenis). Не включается на тач-устройствах и при «уменьшить движение». */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse)').matches)return;
+  var root=document.documentElement,cur=scrollY,target=scrollY,raf=null,ease=0.055,last=0;
+  root.style.scrollBehavior='auto';
+  function max(){return root.scrollHeight-innerHeight;}
+  function step(ts){ // шаг не зависит от частоты экрана (60/120 Гц)
+    var dt=last?Math.min(48,ts-last):16.7;last=ts;
+    var k=1-Math.pow(1-ease,dt/16.7);
+    cur+=(target-cur)*k;
+    if(Math.abs(target-cur)<0.3){cur=target;raf=null;last=0;}else raf=requestAnimationFrame(step);
+    scrollTo(0,cur);
+  }
+  function go(y){target=Math.max(0,Math.min(max(),y));if(!raf)raf=requestAnimationFrame(step);}
+  addEventListener('wheel',function(e){
+    if(e.ctrlKey)return;
+    e.preventDefault();
+    var d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);
+    if(!raf)cur=scrollY,target=scrollY;
+    go(target+d*0.9);
+  },{passive:false});
+  addEventListener('scroll',function(){if(!raf){cur=target=scrollY;}},{passive:true});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var id=a.getAttribute('href').slice(1),el=id?document.getElementById(id):null;
+    if(!el&&id!=='top')return;
+    e.preventDefault();ease=0.04;cur=scrollY;
+    go(el?el.getBoundingClientRect().top+scrollY:0);
+    setTimeout(function(){ease=0.055;},1800);
+  });
+})();
+</script>
+<script>
+/* Превью экрана при наведении — как Link Preview (Aceternity): над пунктом, пружина, следует за курсором */
+(function(){
+  var pv=document.createElement('div');pv.className='pv';pv.innerHTML='<div class="pv-in"><div class="pv-img"><img alt=""></div><p></p></div>';document.body.appendChild(pv);
+  var img=pv.querySelector('img'),cap=pv.querySelector('p'),row=null,openT,closeT;
+  var ax=0,ay=0,below=false,x=0,v=0,tx=0,raf=null;
+  function frame(){ // пружина: stiffness 100, damping 15
+    var dt=1/60,f=-100*(x-tx)-15*v;v+=f*dt;x+=v*dt;
+    var tilt=Math.max(-6,Math.min(6,v*0.03));pv.style.transform='translate('+Math.round(ax+x-pv.offsetWidth/2)+'px,'+Math.round(below?ay+12:ay-pv.offsetHeight-12)+'px) rotate('+tilt.toFixed(2)+'deg)';
+    if(Math.abs(x-tx)>.2||Math.abs(v)>.2)raf=requestAnimationFrame(frame);else raf=null;
+  }
+  function kick(){if(!raf)raf=requestAnimationFrame(frame);}
+  function anchor(){
+    var a=row.querySelector('.stp').getBoundingClientRect();
+    ax=Math.max(pv.offsetWidth/2+12,Math.min(a.left+a.width/2,innerWidth-pv.offsetWidth/2-12));
+    var h=pv.offsetHeight||320;below=a.top-h-10<12;
+    ay=below?a.bottom:a.top;pv.classList.toggle('below',below);
+  }
+  function open(r,e){
+    clearTimeout(closeT);
+    if(row!==r){row=r;img.src=r.dataset.img;cap.textContent=r.dataset.cap;x=v=tx=0;}
+    pv.classList.remove('out');
+    var go=function(){
+      var r0=img.naturalWidth/img.naturalHeight,A=112000;
+      var w=Math.sqrt(A*r0),h=Math.sqrt(A/r0),mh=Math.min(500,innerHeight*.62),mw=Math.min(540,innerWidth-48);
+      if(h>mh){h=mh;w=h*r0;} if(w>mw){w=mw;h=w/r0;}
+      img.style.width=Math.round(w)+'px';img.style.height=Math.round(h)+'px';cap.style.maxWidth=Math.round(w)+'px';
+      pv.classList.remove('on');void pv.offsetWidth;
+      anchor();kick();void pv.offsetWidth;setTimeout(function(){if(row)pv.classList.add('on');},16);
+    };
+    if(img.complete)go();else img.onload=go;
+  }
+  function close(){
+    clearTimeout(openT);
+    closeT=setTimeout(function(){pv.classList.add('out');pv.classList.remove('on');row=null;},100);
+  }
+  document.querySelectorAll('.fr.has').forEach(function(r){
+    var hot=r.querySelector('.stp');
+    hot.addEventListener('mouseenter',function(e){clearTimeout(openT);openT=setTimeout(function(){open(r,e);},50);});
+    hot.addEventListener('mousemove',function(e){
+      if(row!==r)return;
+      var a=r.querySelector('.stp').getBoundingClientRect();
+      tx=Math.max(-160,Math.min(160,(e.clientX-(a.left+a.width/2))/2));kick();
+    });
+    hot.addEventListener('mouseleave',close);
+    r.addEventListener('focus',function(){open(r);});
+    r.addEventListener('blur',close);
+    hot.addEventListener('click',function(e){if(matchMedia('(hover: none)').matches){row===r?close():open(r,e);}});
+  });
+  addEventListener('scroll',function(){if(row){anchor();kick();}},{passive:true});
+  document.querySelectorAll('.fr.has').forEach(function(r){var i=new Image();i.src=r.dataset.img;});
+})();
+</script>
+<script>
+/* Первый экран всегда целиком в окне: если не помещается — уменьшаем его пропорционально */
+(function(){
+  var m=document.querySelector('main.wrap');
+  function fit(){
+    m.style.zoom='';m.style.height='auto';m.style.minHeight='0';
+    if(innerWidth<=980){m.style.height='';m.style.minHeight='';return;}
+    var need=m.scrollHeight,H=innerHeight;
+    if(need<=H){m.style.height=H+'px';return;}
+    var z=Math.max(.68,H/need);
+    m.style.zoom=z;m.style.height=(H/z)+'px';
+    if(window.applySquircles)applySquircles();
+  }
+  addEventListener('resize',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  setTimeout(fit,50);fit();
+})();
+</script>
+</body>
+</html>
