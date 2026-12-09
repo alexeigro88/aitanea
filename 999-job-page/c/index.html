@@ -232,7 +232,7 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .sheet h3{margin:0;font-size:20px;line-height:24px}
 .sheet .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 /* полные фильтры */
-.chip.clr{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue-line)}
+.chip.clr{background:none;color:var(--blue);font-weight:500;padding:0 8px}
 .chip.clr svg{width:14px;height:14px}
 .sheet .rtools{display:flex;align-items:center;gap:16px}
 .sheet .rtools .link{font-size:15px;font-weight:500;color:var(--blue)}
@@ -478,7 +478,7 @@ function card(v){
 function chipsRow(){
   var c=S.chips,f=S.rubric?1:0;
   var nf=activeFilters();
-  return '<div class="chips">'+(nf?'<button class="chip clr" data-fclear aria-label="Сбросить фильтры">Сбросить ('+nf+')</button>':'')+
+  return '<div class="chips">'+(nf?'<button class="chip clr" data-fclear >Сбросить</button>':'')+
    '<button class="chip'+(c.zp?' on':'')+'" data-chip="zp">'+'Зарплата указана</button>'+
    '<button class="chip'+(c.ne?' on':'')+'" data-chip="ne">'+'Без опыта</button>'+
    '<button class="chip'+(c.rm?' on':'')+'" data-chip="rm">'+'Удалённо</button></div>';

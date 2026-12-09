@@ -370,7 +370,7 @@ function filtersModal(){
    '<section class="fsec"><span>График</span>'+many('sched',FSCHED,schedOn)+'</section>'+
    '<section class="fsec"><span>Занятость</span>'+many('emp',FEMP,empOn)+'</section>'+
    '<section class="fsec"><span>Опубликовано</span>'+one('date',FDATE,f.date)+'</section></div>'+
-   '<div class="fbar"><button class="btn neutral" data-freset'+(a?'':' disabled')+'>Сбросить'+(a?' ('+a+')':'')+'</button><button class="btn pri" data-fshow>Показать '+vacW(n)+'</button></div>','fmodal');
+   '<div class="fbar"><button class="btn neutral" data-freset'+(a?'':' disabled')+'>Сбросить</button><button class="btn pri" data-fshow>Показать '+vacW(n)+'</button></div>','fmodal');
 }
 function refreshF(){var b=modal.querySelector('.fbody'),st=b?b.scrollTop:0;filtersModal();var b2=modal.querySelector('.fbody');if(b2)b2.scrollTop=st;render(true);}
 // ---------- действия ----------
