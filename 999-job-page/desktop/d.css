@@ -444,7 +444,7 @@ button.pay2 .ic{color:var(--text-secondary);transition:transform .15s}button.pay
 .vdl{display:grid;grid-template-columns:200px 1fr;gap:8px 16px;margin:0;font-size:16px;line-height:22px}
 .vdl dt{color:var(--text-secondary)}.vdl dd{margin:0}
 .vsec.author{flex-direction:row;align-items:center;gap:12px;border:1px solid var(--border-default);border-radius:12px;padding:15px}
-.vsec.author .lg,.thread .lg{width:44px;height:44px;border-radius:8px;background:var(--bg-brand-soft);color:var(--text-brand);display:grid;place-items:center;font-weight:600;font-size:18px;flex:none}
+.vsec.author .lg,.thread .lg{width:44px;height:44px;border-radius:8px;background:var(--bg-muted);color:var(--text-primary);display:grid;place-items:center;font-weight:600;font-size:18px;flex:none}
 .vsec.author>div{display:flex;flex-direction:column;gap:2px}
 .vsec.author .sp{flex:1}
 .report{font-size:14px;line-height:20px;color:var(--text-danger)}
@@ -459,10 +459,10 @@ button.pay2 .ic{color:var(--text-secondary);transition:transform .15s}button.pay
 .thread small{font-size:12px;line-height:16px;color:var(--text-muted)}
 .empty>.ic{width:32px;height:32px;color:var(--text-muted)}
 /* B: след звонка и опрос */
-.trace{align-self:flex-start;font-size:14px;line-height:20px;font-weight:500;border-radius:8px;padding:4px 10px;background:var(--bg-brand-soft);color:var(--text-brand)}
+.trace{align-self:flex-start;font-size:14px;line-height:20px;font-weight:500;border-radius:8px;padding:4px 10px;background:var(--bg-muted);color:var(--text-primary)}
 .trace.ok{background:#e7f6ec;color:var(--text-success)}
 .trace.no{background:var(--bg-muted);color:var(--text-secondary)}
-.vtrace{border-radius:12px;padding:16px;background:var(--bg-brand-soft);display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.vtrace{border-radius:12px;padding:16px;background:var(--bg-muted);display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .vtrace.ok{background:#e7f6ec}.vtrace.no{background:var(--bg-muted)}
 .vtrace b{font-size:16px;line-height:22px;font-weight:600}
 .vtrace span{font-size:14px;line-height:20px;color:var(--text-secondary)}
@@ -511,7 +511,7 @@ button.ava{cursor:pointer}
 
 /* страница вакансии: шапка-карточка и правая колонка как на 999.md */
 .vtitle{flex-direction:row;align-items:flex-start;gap:20px;background:var(--bg-brand-soft);border-radius:16px;padding:24px}
-.vlogo{width:104px;height:104px;border-radius:12px;background:#fff;color:var(--text-brand);display:grid;place-items:center;font-size:40px;line-height:48px;font-weight:700;flex:none}
+.vlogo{width:104px;height:104px;border-radius:12px;background:#fff;color:var(--text-primary);display:grid;place-items:center;font-size:40px;line-height:48px;font-weight:700;flex:none}
 .vt-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
 .vtitle h1{font-size:28px;line-height:36px}
 .vco{display:flex;flex-direction:column;gap:2px}
@@ -525,7 +525,7 @@ button.ava{cursor:pointer}
 .vbox .vh-per{margin-top:0}
 .vbox .hint1{text-align:left}
 .vc-h{display:flex;align-items:center;gap:12px}
-.vc-h .lg{width:48px;height:48px;border-radius:50%;background:var(--bg-brand-soft);color:var(--text-brand);display:grid;place-items:center;font-weight:600;font-size:18px;flex:none}
+.vc-h .lg{width:48px;height:48px;border-radius:50%;background:var(--bg-muted);color:var(--text-primary);display:grid;place-items:center;font-weight:600;font-size:18px;flex:none}
 .vc-h>div{display:flex;flex-direction:column;gap:2px}.vc-h b{font-size:16px;line-height:22px;font-weight:600}
 .vc-h .ver{font-size:14px;line-height:20px}
 .vcomp .more{font-size:14px;line-height:20px;color:var(--text-brand)}
