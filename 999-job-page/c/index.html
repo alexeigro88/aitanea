@@ -189,7 +189,7 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .crumbs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:0 17px 12px;font-size:14px;line-height:20px;color:var(--meta)}
 .crumbs svg{width:14px;height:14px;color:var(--hint)}
 .crumbs a{color:var(--meta);cursor:pointer}
-.vhero{background:var(--blue-soft);padding:16px 17px 20px;display:grid;gap:12px}
+.vhero{background:var(--chip);padding:16px 17px 20px;display:grid;gap:12px}
 .vh-top{display:flex;gap:16px;align-items:flex-start}
 .vh-top h2{margin:0;flex:1;font-size:20px;line-height:26px;font-weight:700;padding-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .vh-act{display:flex;gap:10px;flex:none}
@@ -315,7 +315,7 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 }
 
 /* ---------- C: новое с прошлого визита и подписка ---------- */
-.since{margin:0 17px;padding:16px 18px 18px;border-radius:16px;background:var(--blue-soft);display:grid;gap:4px}
+.since{margin:0 17px;padding:16px 18px 18px;border-radius:16px;background:var(--chip);display:grid;gap:4px}
 .since-l{font-size:14px;line-height:20px;color:var(--meta)}
 .since-t{font-size:18px;line-height:24px;font-weight:600;color:var(--text)}
 .since-p{font-size:16px;line-height:22px;color:var(--meta)}
@@ -707,14 +707,14 @@ V.push(
   {id:21,p:'водитель',t:'Водитель кат. C на эвакуатор',co:'Авто Помощь',v:1,pay:'18 000 – 23 000 MDL',per:'в месяц',tags:['Сменный график','Опыт от 2 лет'],d:'Ботаника',fresh:'Вчера',zp:1,ne:0,rm:0,q:['водитель категории c']}
 );
 var NEWIDS=[1,15,16,17,14,4,18,19,7,20,9,21],SEEN=0,SUB=null,TMP=null;
-var SAVED={since:'5 декабря',q:'Водитель кат. C',city:'Кишинёв',pay:'от 15 000 MDL'};
+var SAVED={q:'Водитель кат. C',city:'Кишинёв',pay:'от 15 000 MDL'};
 var FREQ=['Сразу, как появятся','Раз в день'];
 function isNew(id){return NEWIDS.indexOf(id)>=0;}
 function NEWV(){return NEWIDS.map(function(id){return V.filter(function(x){return x.id===id;})[0];});}
 function qText(){return SAVED.q+' · '+SAVED.city+' · '+SAVED.pay;}
 function HOMEX(){
   var n=SEEN?0:NEWIDS.length,h='<div class="sec" style="padding-top:24px"><h4>С прошлого визита</h4></div><div class="since">';
-  h+='<span class="since-l">'+(n?'Новое по вашему поиску с '+SAVED.since:'Новых пока нет — вы всё посмотрели')+'</span><b class="since-t">'+esc(SAVED.q)+'</b><span class="since-p">'+esc(SAVED.city+', '+SAVED.pay)+'</span>';
+  h+='<span class="since-l">'+(n?'Новое по вашему поиску':'Новых пока нет — вы всё посмотрели')+'</span><b class="since-t">'+esc(SAVED.q)+'</b><span class="since-p">'+esc(SAVED.city+', '+SAVED.pay)+'</span>';
   h+='<div class="since-a"><button class="btn pri big grow" data-shownew>'+(n?'Показать '+n+' новых':'Открыть поиск')+'</button><button class="btn sec big grow" data-subsheet>'+(SUB?'Подписка':'Подписаться')+'</button></div></div>';
   h+='<div class="was"><span>Вы искали:</span>'+['Кассир','Курьер'].map(function(x){return '<a data-sq="'+x.toLowerCase()+'">'+x+'</a>';}).join('')+'</div>';
   if(n)h+='<div class="sec" style="padding-top:20px"><h4>Новые для вас</h4></div><div class="list">'+NEWV().slice(0,3).map(card).join('')+'</div><div class="pad" style="padding-top:12px"><button class="btn sec big" style="width:100%" data-shownew>Показать все '+n+' новых</button></div>';
@@ -727,7 +727,7 @@ function CARDMID(v){return '';}
 function VACX(v){if(isNew(v.id))done('opennew');return '';}
 function news(){done('shownew');SEEN=1;var l=NEWV(),h=pageHead('Новое с прошлого визита');
   h+='<div class="qline">'+ico('search')+'<span>'+esc(qText())+'</span></div>';
-  h+='<div class="count"><b>'+l.length+' новых</b><span>с '+SAVED.since+'</span></div>';
+  h+='<div class="count"><b>'+l.length+' новых</b><span>с прошлого визита</span></div>';
   if(!SUB)h+='<div class="subcta"><span>Не пропускайте новые — пришлём, как появятся</span><button class="btn sec" data-subsheet>Подписаться на поиск</button></div>';
   h+='<div class="list">'+l.map(card).join('')+'</div><p class="note" style="text-align:center;padding:14px 24px 24px">Это все новые. Остальные 400 по поиску — <a class="link" data-oldall>в общей выдаче</a></p>';
   return h;}
@@ -757,7 +757,7 @@ function TASKX(t){
   if(t==='mysearch'||t==='unsub'){go('mysearch');if(t==='mysearch')toast('«Мои поиски» — во вкладке профиля');if(t==='unsub'&&!SUB)toast('Сначала подпишитесь, потом отпишитесь');return;}
   go('home');if(t==='sub'||t==='freq')subSheet();
 }
-function INITX(){ev('вернувшийся пользователь','новое по поиску с '+SAVED.since);}
+function INITX(){ev('вернувшийся пользователь','новое по поиску');}
 
 // ---------- навигация ----------
 var VIEWS={home:home,search:search,results:results,nowCat:nowCat,nowGlobal:nowGlobal,vacancy:vacancy,favs:favs,msgs:msgs};

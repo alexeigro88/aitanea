@@ -19,12 +19,12 @@
 // C · Новое с прошлого визита — блок «С прошлого визита» (макет D · C-1, 131:9798) и окно подписки (D · C-2, 84:12995)
 (function(){
 var D=function(){return window.__D;};
-var SAVED={since:'5 декабря',q:'Водитель кат. C',line:'Водитель кат. C · Кишинёв · от 15 000 MDL',n:12,cnt:412};
+var SAVED={q:'Водитель кат. C',line:'Водитель кат. C · Кишинёв · от 15 000 MDL',n:12,cnt:412};
 var FREQ=['Сразу, как появятся','Раз в день'];
 var SUB=null,TMP=null,NEWS=0;
 var NEWHOME=[1];
 function since(){
-  return '<section class="since"><h2>С прошлого визита</h2><div class="ys"><div><small>Новое по вашему поиску с '+SAVED.since+'</small><b>'+SAVED.line+'</b></div>'+
+  return '<section class="since"><h2>С прошлого визита</h2><div class="ys"><div><small>Новое по вашему поиску</small><b>'+SAVED.line+'</b></div>'+
    '<div class="acts"><button class="btn pri" data-shownew>Показать '+SAVED.n+' новых</button><button class="btn ghost" data-subsheet>'+(SUB?'Подписка':'Подписаться')+'</button></div></div>'+
    '<div class="was"><span>Вы искали:</span>'+['Кассир','Курьер'].map(function(x){return '<a data-was="'+x.toLowerCase()+'">'+x+'</a>';}).join('')+'</div></section>';
 }
@@ -48,9 +48,9 @@ window.HYPX={
   VIEWSX:{mysearch:mysearch},
   POPHOME:true,
   HOMEMAIN:since,
-  FEEDTITLE:function(){return ['Новые для вас','обновлено 2 минуты назад'];},
+  FEEDTITLE:function(){return ['Новые для вас',''];},
   TAGX:function(v){var d=D();return (d.S.view==='home'&&NEWHOME.indexOf(v.id)>=0)?'<span class="tag new">Новая</span>':'';},
-  RESHEAD:function(n){return NEWS?[D().vacW(n),'обновлено 2 минуты назад']:null;},
+  RESHEAD:function(n){return NEWS?[D().vacW(n),'']:null;},
   HYP:function(t,dd,e){
     var d=D(),S=d.S;
     if(dd.shownew!==undefined){d.ev('клик «Показать новые»',SAVED.n+' новых');d.done('shownew');NEWS=1;
@@ -74,7 +74,7 @@ window.HYPX={
     var tip={shownew:'Нажмите «Показать 12 новых» в блоке «С прошлого визита»',opennew:'Откройте карточку с меткой «Новая» или из «Показать 12 новых»',was:'Нажмите «Кассир» или «Курьер» в строке «Вы искали»',sub:'Нажмите «Подписаться» в блоке «С прошлого визита»',freq:'Откройте подписку и выберите «Сразу, как появятся»',unsub:'Нажмите «Подписка» и затем «Отписаться» — или в «Мои поиски» (аватар в шапке)'}[t];
     if(tip)d.toast(tip);return true;
   },
-  INITX:function(){setTimeout(function(){D().ev('вернувшийся пользователь','новое по поиску с '+SAVED.since);},0);}
+  INITX:function(){setTimeout(function(){D().ev('вернувшийся пользователь','новое по поиску');},0);}
 };
 })();
 

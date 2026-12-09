@@ -189,7 +189,7 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .crumbs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:0 17px 12px;font-size:14px;line-height:20px;color:var(--meta)}
 .crumbs svg{width:14px;height:14px;color:var(--hint)}
 .crumbs a{color:var(--meta);cursor:pointer}
-.vhero{background:var(--blue-soft);padding:16px 17px 20px;display:grid;gap:12px}
+.vhero{background:var(--chip);padding:16px 17px 20px;display:grid;gap:12px}
 .vh-top{display:flex;gap:16px;align-items:flex-start}
 .vh-top h2{margin:0;flex:1;font-size:20px;line-height:26px;font-weight:700;padding-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .vh-act{display:flex;gap:10px;flex:none}
@@ -327,7 +327,7 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .cty,.ctn{height:36px;padding:0 16px;border-radius:8px;font-size:15px;font-weight:500}
 .cty{background:var(--blue-soft);color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue-line)}.ctn{background:var(--chip);color:var(--text)}
 .ct{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 14px;background:#fff}
-.ct.cb,.ct.na{border-color:var(--blue-line);background:var(--blue-soft)}
+.ct.cb,.ct.na{border-color:var(--line);background:var(--chip)}
 .ctmain{flex:1;min-width:0;display:grid;gap:2px;text-align:left}
 .ctmain b{font-size:15px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctmain span{font-size:14px;line-height:20px;color:var(--text)}
@@ -721,9 +721,9 @@ var tt;function toast(t,act){
 // ---------- гипотеза B · Контакт не теряется ----------
 // контакты из макета (как в десктопном прототипе): вопрос, итог, напоминание. Дат и времени, которых нет в макете, не показываем.
 var CT=[
-  {k:'c1',vid:1,st:'pend',when:'Вы звонили вчера',title:'Водитель кат. C · Вектор Транс',base:'Водитель кат. C · Вектор Транс'},
-  {k:'c2',vid:null,st:'ok',when:'Вы звонили 5 декабря',title:'Кладовщик · Метпром'},
-  {k:'c3',vid:6,st:'na',when:'Не дозвонились вчера',title:'Перезвонить в «Склад Плюс»'}
+  {k:'c1',vid:1,st:'pend',when:'Вы звонили',title:'Водитель кат. C · Вектор Транс',base:'Водитель кат. C · Вектор Транс'},
+  {k:'c2',vid:null,st:'ok',when:'Вы звонили',title:'Кладовщик · Метпром'},
+  {k:'c3',vid:6,st:'na',when:'Не дозвонились',title:'Перезвонить в «Склад Плюс»'}
 ];
 var SV={shown:0,ans:0};
 var STL={pend:'Вы звонили',ok:'Договорились о встрече',cb:'Перезвонить позже',no:'Не подошло',na:'Не дозвонились',ap:'Отклик отправлен'};
@@ -731,7 +731,7 @@ function vOf(id){return V.filter(function(x){return x.id===id;})[0];}
 function ctOf(vid){return CT.filter(function(c){return c.vid===vid;})[0];}
 function ctByK(k){return CT.filter(function(c){return c.k===k;})[0];}
 function ctLine(c){return {pend:'Вы звонили — договорились?',ok:'Договорились о встрече',cb:'Перезвонить позже',na:'Не дозвонились — набрать ещё раз',no:'Не подошло — скрыли из подборок',ap:'Отклик отправлен, ждём ответа'}[c.st];}
-// когда звонили — не выдумываем: оставляем то, что было в карточке («вчера», «5 декабря»), после нового звонка — просто «Вы звонили»
+// когда звонили — не выдумываем: оставляем то, что было в карточке, после нового звонка — просто «Вы звонили»
 function ctSet(vid,st){var c=ctOf(vid),v=vOf(vid);if(!c){c={k:'v'+vid,vid:vid,when:''};CT.unshift(c);}c.st=st;
   if(st==='ap')c.when='Вы откликнулись';else if(st==='na'){if(c.when.indexOf('Не дозвонились')!==0)c.when='Не дозвонились';}else if(c.when.indexOf('Вы звонили')!==0)c.when='Вы звонили';
   c.title=st==='na'?'Перезвонить в «'+v.co+'»':c.base||v.t.replace('категории','кат.')+' · '+v.co;return c;}

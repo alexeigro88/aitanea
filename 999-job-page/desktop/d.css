@@ -284,7 +284,7 @@ p,h1,h2,h3,h4{margin:0}
 .ctrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .ctc{border:1px solid var(--border-default);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0;cursor:pointer;background:#fff}
 .ctc:hover{border-color:var(--border-brand)}
-.ctc.rem{background:var(--bg-brand-soft);border-color:transparent}
+.ctc.rem{background:var(--bg-muted);border-color:transparent}
 .ctc .cs{font-size:12px;line-height:16px;font-weight:500;color:var(--text-secondary)}
 .ctc .cs.ok{color:var(--text-success)}
 .ctc .ct{font-size:16px;line-height:22px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -294,7 +294,7 @@ p,h1,h2,h3,h4{margin:0}
 .btn.h36{height:36px;font-size:14px;line-height:20px}
 .since{display:flex;flex-direction:column;gap:12px;padding:4px 0 8px}
 .since h2{font-size:24px;line-height:32px;font-weight:600}
-.since .ys{background:var(--bg-brand-soft);border-radius:12px;padding:20px 24px;display:flex;align-items:center;gap:24px}
+.since .ys{background:var(--bg-muted);border-radius:12px;padding:20px 24px;display:flex;align-items:center;gap:24px}
 .since .ys div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .since .ys small{font-size:12px;line-height:16px;font-weight:500;color:var(--text-secondary)}
 .since .ys b{font-size:16px;line-height:22px;font-weight:600}
@@ -510,7 +510,7 @@ button.ava{cursor:pointer}
 .ddm .ddchk.on{background:var(--bg-brand-soft);color:var(--text-brand);font-weight:500}.ddm .ddchk.on small{color:var(--text-brand)}
 
 /* страница вакансии: шапка-карточка и правая колонка как на 999.md */
-.vtitle{flex-direction:row;align-items:flex-start;gap:20px;background:var(--bg-brand-soft);border-radius:16px;padding:24px}
+.vtitle{flex-direction:row;align-items:flex-start;gap:20px;background:var(--bg-muted);border-radius:16px;padding:24px}
 .vlogo{width:104px;height:104px;border-radius:12px;background:#fff;color:var(--text-primary);display:grid;place-items:center;font-size:40px;line-height:48px;font-weight:700;flex:none}
 .vt-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
 .vtitle h1{font-size:28px;line-height:36px}
