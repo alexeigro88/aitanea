@@ -75,7 +75,7 @@ window.HYPX={
   VACX:function(v){var c=ctOf(v.id),d=D();if(!c)return '';d.done('trace');
     var det=c.st==='pend'?'Договорились?':c.st==='ap'?'Ждём ответа работодателя — он придёт в «Сообщения»':STL[c.st];
     return '<div class="vtrace '+c.st+'"><b>'+(c.st==='ap'?'Вы откликнулись':c.when)+'</b><span>'+det+'</span>'+(c.st==='pend'?'<div class="cr"><button class="btn h36 sec" data-yes="'+c.k+'">Да</button><button class="btn h36 neutral" data-no="'+c.k+'">Нет</button></div>':c.st!=='ap'?'<button class="link-m" data-resurvey="'+v.id+'">Изменить итог</button>':'')+'</div>';},
-  VACRAIL:function(){return '<div class="hint1"><b>Неудобно звонить?</b><span>Откликнитесь в одно касание — имя и телефон уже есть в аккаунте.</span></div>';},
+  VACRAIL:function(){return '<div class="hint1"><b>Неудобно звонить?</b><span>Откликнитесь — имя и телефон уже есть в аккаунте.</span></div>';},
   VIEWSX:{contacts:contacts},
   ONPHONE:function(id){var d=D();if(d.S.view==='vacancy')d.done('vacphone');},
   // «набрать» показанный номер: как в мобильном — после возврата со звонка спрашиваем «Как прошёл звонок?»
