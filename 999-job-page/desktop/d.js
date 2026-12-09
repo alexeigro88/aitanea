@@ -185,7 +185,7 @@ V[0].job='Доставка товаров по магазинам сети в К
 function vOf(id){return V.filter(function(x){return x.id===id;})[0];}
 
 // ---------- фильтры (та же модель, что в мобильном) ----------
-var CHIPS=[['zp','Зарплата указана','1 240'],['ne','Без опыта'],['rm','Удалённо'],['sh','Сменный график'],['side','Подработка'],['ab','За рубежом','1 620']];
+var CHIPS=[['zp','Зарплата указана'],['ne','Без опыта'],['rm','Удалённо'],['sh','Сменный график'],['side','Подработка'],['ab','За рубежом']];
 function filterV(list){var c=S.chips;return list.filter(function(v){return (!c.zp||v.zp)&&(!c.ne||v.ne)&&(!c.rm||v.rm)&&(!c.sh||v.sh)&&(!c.side||v.side)&&(!c.ab||v.ab);});}
 // быстрые фильтры и окно «Все фильтры» — одно состояние: «Сменный график» = график «Сменный», «Подработка» = занятость, «За рубежом» = город, «Без опыта» = опыт
 function fCity(){return S.chips.ab?4:(S.f.city===4?0:S.f.city);}
@@ -221,7 +221,7 @@ function hero(mode){
      ddCity()+ddPay()+
      '<button class="btn pri h48" data-submit>Показать '+vacW(res?n:(S.typed.trim()?rcountTyped():scaled(TOTAL)))+'</button>'+
      '<div class="sugg" id="sugg" hidden></div></div>';
-  h+='<div class="qf">'+CHIPS.map(function(c){return '<button class="chip'+(S.chips[c[0]]?' on':'')+'" data-chip="'+c[0]+'">'+c[1]+(c[2]?'<small>'+c[2]+'</small>':'')+'</button>';}).join('')+'<span class="sp"></span>'+(activeFilters()?'<button class="btn ghost-l h40" data-fclear>Сбросить</button>':'')+'<button class="btn sec h40" data-allf>Все фильтры'+(activeFilters()?'<i class="fcnt">'+activeFilters()+'</i>':'')+'</button></div></div>';
+  h+='<div class="qf">'+CHIPS.map(function(c){return '<button class="chip'+(S.chips[c[0]]?' on':'')+'" data-chip="'+c[0]+'">'+c[1]+'</button>';}).join('')+'<span class="sp"></span>'+(activeFilters()?'<button class="btn ghost-l h40" data-fclear>Сбросить</button>':'')+'<button class="btn sec h40" data-allf>Все фильтры'+(activeFilters()?'<i class="fcnt">'+activeFilters()+'</i>':'')+'</button></div></div>';
   if(!res&&X.RUBRICS!==false&&!X.POPHOME)h+='<div class="rubrics"><span>Рубрики:</span>'+RUBRICS.map(function(r,i){return '<a data-rub="'+i+'">'+r[0]+' <small>'+fmt(r[1])+'</small></a>';}).join('')+'<a data-allf>Все 12 рубрик</a></div>';
   else h+='<div class="rubrics"><span>Часто ищут:</span>'+POPQ.map(function(x){return '<a data-sq="'+x+'">'+x+'</a>';}).join('')+'</div>';
   return h+'</section>';
@@ -233,7 +233,7 @@ function ddCity(){var c=fCity(),open=S.dd==='city';
 function ddPay(){var v=S.f.pay,open=S.dd==='pay';
   return '<div class="ddw"><button class="fld salary'+(v||S.chips.zp?' set':'')+(open?' focus':'')+'" data-dd="pay" aria-haspopup="listbox" aria-expanded="'+open+'"><span>'+(v?FPAY[v][0]+' MDL':'Зарплата от')+'</span>'+ico('down','s16')+'</button>'+
    (open?'<div class="ddm" role="listbox">'+FPAY.map(function(x,i){return '<button role="option" aria-selected="'+(v===i)+'" class="'+(v===i?'on':'')+'" data-ddk="pay" data-fv="'+i+'"><span>'+(i?x[0]+' MDL':x[0])+'</span>'+'</button>';}).join('')+
-    '<div class="ddsep"></div><button class="ddchk'+(S.chips.zp?' on':'')+'" data-ddzp role="checkbox" aria-checked="'+!!S.chips.zp+'"><span>Только с указанной зарплатой</span><small>1 240</small></button></div>':'')+'</div>';}
+    '<div class="ddsep"></div><button class="ddchk'+(S.chips.zp?' on':'')+'" data-ddzp role="checkbox" aria-checked="'+!!S.chips.zp+'"><span>Только с указанной зарплатой</span></button></div>':'')+'</div>';}
 function rcountTyped(){var q=S.typed.trim().toLowerCase(),s=SUGG.filter(function(x){return x.q.toLowerCase()===q;})[0];return s?scaled(s.c):scaled(TOTAL);}
 function suggList(){var q=S.typed.trim().toLowerCase();if(q.length<2)return [];return SUGG.filter(function(s){var t=s.q.toLowerCase();return t.indexOf(q)===0||t.indexOf(' '+q)>0;}).slice(0,5);}
 function renderSugg(){
@@ -367,7 +367,7 @@ function filtersModal(){
    '<div class="fbody">'+
    '<section class="fsec"><span>Город</span>'+one('city',FCITY,fCity())+'</section>'+
    '<section class="fsec"><span>Рубрика</span>'+rubChips()+'</section>'+
-   '<section class="fsec"><span>Зарплата, MDL в месяц</span>'+one('pay',FPAY,f.pay)+'<div class="fchips"><button class="chip'+(c.zp?' on':'')+'" data-fzp aria-pressed="'+!!c.zp+'">'+'Только с указанной зарплатой<small>1 240</small></button></div></section>'+
+   '<section class="fsec"><span>Зарплата, MDL в месяц</span>'+one('pay',FPAY,f.pay)+'<div class="fchips"><button class="chip'+(c.zp?' on':'')+'" data-fzp aria-pressed="'+!!c.zp+'">'+'Только с указанной зарплатой</button></div></section>'+
    '<section class="fsec"><span>Опыт работы</span>'+one('exp',FEXP,fExp())+'</section>'+
    '<section class="fsec"><span>График</span>'+many('sched',FSCHED,schedOn)+'</section>'+
    '<section class="fsec"><span>Занятость</span>'+many('emp',FEMP,empOn)+'</section>'+
