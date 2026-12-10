@@ -160,7 +160,7 @@ function tile(v){
 
 // ---------- правая колонка ----------
 function wmap(){return '<button class="wmap" data-map="rail"><span class="pin" style="left:42px;top:40px">8</span><span class="pin" style="left:150px;top:122px">48</span><span class="pin" style="left:240px;top:36px">67</span><span class="pin" style="left:90px;top:130px">21</span><span class="cta">Вакансии на карте</span></button>';}
-function bemp(){return '<div class="bemp"><b>Ищете сотрудников?</b><p>Разместите вакансию за 2 минуты — кандидаты позвонят сами.</p><button class="btn pri" data-post>Разместить вакансию</button><a data-stub="база резюме">Найти в базе резюме</a></div>';}
+function bemp(){return '<div class="bemp"><b>Ищете сотрудников?</b><p>Разместите вакансию за 2 минуты — кандидаты позвонят сами.</p><button class="btn pri" data-post>Разместить вакансию</button><a data-rtab>Найти в базе резюме</a></div>';}
 function ad600(){return '<div class="ad600"><div class="ah"><b>Реклама</b><span>300×600</span></div><div class="am"><p>Здесь может быть ваша реклама</p><button class="btn pri" data-buyad>Купить рекламу</button></div><i></i></div>';}
 var TOPS=[['ЕС','Евро Старт',79,'#dc2626'],['БТ','Биржа Труда',68,'#0369a1'],['АР','Агентство Работы',59,'#1f2937'],['ТС','Труд Сервис',54,'#111827'],['ВТ','Вектор Транс',31,'#e11d48']];
 function rail(top,lean){
@@ -215,7 +215,7 @@ function hero(mode){
   if(res&&S.q)h+='<h1>Вакансии по запросу «'+esc(S.q)+'»</h1><div class="hero-sub">'+vacW(n)+'</div>';
   else if(res)h+='<h1>Работа в Молдове</h1><div class="hero-sub">'+vacW(n)+'</div>';
   else h+='<h1>Работа в Молдове</h1><div class="hero-sub"><span>5 423 вакансии и резюме</span><b>312 новых сегодня</b></div>';
-  h+='</div><div class="tabs"><span class="tab on"><span>Вакансии<small>4 896</small></span><i></i></span><button class="tab" data-stub="резюме"><span>Резюме<small>527</small></span><i></i></button></div></div>';
+  h+='</div><div class="tabs"><span class="tab on"><span>Вакансии<small>4 896</small></span><i></i></span><button class="tab" data-rtab><span>Резюме<small>527</small></span><i></i></button></div></div>';
   h+='<div class="sbar"><div class="fields"><label class="fld q'+(S.sugOpen?' focus':'')+'" id="qbox">'+ico('search')+'<input id="q" autocomplete="off" placeholder="Профессия, должность или компания" value="'+esc(S.typed)+'">'+(S.typed?'<button class="fx" data-clear aria-label="Очистить поиск">'+ico('x','s16')+'</button>':'')+'</label>'+
      ddCity()+ddPay()+
      '<button class="btn pri h48" data-submit>Показать '+vacW(res?n:(S.typed.trim()?rcountTyped():scaled(TOTAL)))+'</button>'+
@@ -320,7 +320,8 @@ function msgs(){S.msgs.forEach(function(m){m.unread=0;});setTimeout(function(){b
    :'<div class="empty">'+ico('chat')+'<b>Сообщений пока нет</b><span>Здесь появятся отклики, звонки и вопросы работодателям</span><button class="btn neutral" data-go="home">К вакансиям</button></div>');}
 var VIEWS={home:home,results:results,vacancy:vacancy,favs:favs,msgs:msgs};
 if(X.VIEWSX)for(var vk in X.VIEWSX)VIEWS[vk]=X.VIEWSX[vk];
-var KEYS=['view','q','typed','p','corr','cnt','sub','vac','back','tile'];
+var RES=window.RESUME?window.RESUME({mode:'d',esc:esc,ico:ico,ev:ev,toast:toast,go:go,S:S,rail:rail}):null;if(RES){VIEWS.resumes=RES.list;VIEWS.resume=RES.page;}
+var KEYS=['view','q','typed','p','corr','cnt','sub','vac','back','tile','res'];
 function snap(){var o={};KEYS.forEach(function(k){o[k]=S[k];});return o;}
 function render(keep){
   var hd=$('hdr');if(hd)hd.innerHTML=header();
@@ -411,12 +412,13 @@ function dial(id){ev('звонок начат','вакансия '+id);addMsg(id
 function setChip(k,on){S.chips[k]=on?1:0;}
 
 document.addEventListener('click',function(e){
-  var t=e.target.closest('button,a,[data-vac],[data-ctv],[data-was]');
+  var t=e.target.closest('button,a,[data-vac],[data-ctv],[data-was],[data-res]');
   if(!e.target.closest('#qbox,#sugg')&&S.sugOpen){S.sugOpen=0;S.sugI=-1;renderSugg();}
   if(S.sortOpen&&!e.target.closest('.sortw')){S.sortOpen=0;var sm=document.querySelector('.sortm');if(sm)sm.remove();}
   if(S.dd&&!e.target.closest('.ddw')){S.dd=null;render(true);}
   if(!t||t.closest('#tasks')||t.closest('.strip')||t.closest('.hpanel'))return;
   var d=t.dataset;
+  if(RES&&RES.click(d))return;
   if(X.HYP&&X.HYP(t,d,e))return;
   if(d.close!==undefined){closeModal();return;}
   if(d.fav){e.stopPropagation();toggleFav(+d.fav);return;}

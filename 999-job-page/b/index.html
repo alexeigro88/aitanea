@@ -418,6 +418,7 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
   </aside>
 </div>
 
+<script src="../res/resume.js"></script>
 <script>
 (function(){
 // ---------- данные (вымышленные) ----------
@@ -802,6 +803,7 @@ function INITX(){document.getElementById('phone').insertAdjacentHTML('beforeend'
 
 // ---------- навигация ----------
 var VIEWS={home:home,search:search,results:results,nowCat:nowCat,nowGlobal:nowGlobal,vacancy:vacancy,favs:favs,msgs:msgs};
+var RES=window.RESUME?window.RESUME({mode:'m',esc:esc,ico:ico,ev:ev,toast:toast,go:go,S:S}):null;if(RES){VIEWS.resumes=RES.list;VIEWS.resume=RES.page;}
 for(var vk in VIEWSX)VIEWS[vk]=VIEWSX[vk];
 function go(view,keepScroll){
   if(S.view!=='vacancy'&&view==='vacancy')S.back=S.view;
@@ -834,15 +836,16 @@ function fit(){
 window.addEventListener('resize',fit);fit();
 
 document.addEventListener('click',function(e){
-  var t=e.target.closest('button,[data-go],[data-vac],a,.cat,.chip');if(!t)return;
+  var t=e.target.closest('button,[data-go],[data-vac],[data-res],[data-resume],a,.cat,.chip');if(!t)return;
   if(t.closest('#tasks'))return;
   var d=t.dataset;
+  if(RES&&RES.click(d))return;
   if(HYP(t,d,e))return;
   if(d.close!==undefined){closeSheet();if(d.show!==undefined){ev('фильтры применены',S.rubric.length?S.rubric.map(function(i){return RUBRICS[i][0];}).join(', '):'все рубрики');go(S.view==='results'?'results':'home');}return;}
   if(d.fav){e.stopPropagation();toggleFav(+d.fav);return;}
   if(d.nav){closeSheet();if(d.nav==='post'){ev('тап «Разместить»');toast('Прототип: размещение вакансии вне гипотезы B');}else if(d.nav==='profile'){toast('Прототип: профиль не входит в сценарий');}else go(d.nav);return;}
   if(d.co){S.q=d.co;S.p=null;S.cnt=null;S.sub=null;S.corr=null;ev('вакансии компании',d.co);go('results');return;}
-  if(d.resume!==undefined){toast('Прототип: раздел «Резюме» вне гипотезы B');return;}
+  if(d.resume!==undefined){ev('раздел резюме','открыт');go('resumes');return;}
   if(d.sort!==undefined){sortSheet();return;}
   if(d.sortby){S.sort=d.sortby;closeSheet();ev('сортировка',d.sortby==='pay'?'по зарплате':'сначала новые');go('results',true);return;}
   if(d.call){S.callId=+d.call;e.stopPropagation();ev('тап «Позвонить»','вакансия '+d.call);callSheet(+d.call);return;}
